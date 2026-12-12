@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>各种新奇的系统机制名词解读</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="各种新奇的系统机制名词解读"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="各种新奇的系统机制名词解读"/><meta name="twitter:description" content="在操作系统（特别是408考研的语境）中，我们经常将底层的系统机制抽象为经典的并发与架构模型。管道通信被描述为“生产者-消费者”模式，是因为它本质上是一个有界缓冲区（Bounded-Buffer），写进程（生产）和读进程（消费）在这个缓冲区上进行同步与互斥。 除了管道通信，408教材和计算机科学中还有许多类似的经典表述。以下为您全面梳理这些表述及其背后的深刻含义： 一、 属于“生产者-消费者”模式的拓展表述 这种模式的核心含义是：解耦与缓冲。一方负责生成数据，另一方负责处理数据，两者通过一个共享的缓冲区（且通常是有界的）进行通信，必须满足“缓冲区满不能生产、缓冲区空不能消费”的同步关系。 1."/><meta property="og:description" content="在操作系统（特别是408考研的语境）中，我们经常将底层的系统机制抽象为经典的并发与架构模型。管道通信被描述为“生产者-消费者”模式，是因为它本质上是一个有界缓冲区（Bounded-Buffer），写进程（生产）和读进程（消费）在这个缓冲区上进行同步与互斥。 除了管道通信，408教材和计算机科学中还有许多类似的经典表述。以下为您全面梳理这些表述及其背后的深刻含义： 一、 属于“生产者-消费者”模式的拓展表述 这种模式的核心含义是：解耦与缓冲。一方负责生成数据，另一方负责处理数据，两者通过一个共享的缓冲区（且通常是有界的）进行通信，必须满足“缓冲区满不能生产、缓冲区空不能消费”的同步关系。 1."/><meta property="og:image:alt" content="在操作系统（特别是408考研的语境）中，我们经常将底层的系统机制抽象为经典的并发与架构模型。管道通信被描述为“生产者-消费者”模式，是因为它本质上是一个有界缓冲区（Bounded-Buffer），写进程（生产）和读进程（消费）在这个缓冲区上进行同步与互斥。 除了管道通信，408教材和计算机科学中还有许多类似的经典表述。以下为您全面梳理这些表述及其背后的深刻含义： 一、 属于“生产者-消费者”模式的拓展表述 这种模式的核心含义是：解耦与缓冲。一方负责生成数据，另一方负责处理数据，两者通过一个共享的缓冲区（且通常是有界的）进行通信，必须满足“缓冲区满不能生产、缓冲区空不能消费”的同步关系。 1."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J计算机操作系统/各种新奇的系统机制名词解读"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J计算机操作系统/各种新奇的系统机制名词解读"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="在操作系统（特别是408考研的语境）中，我们经常将底层的系统机制抽象为经典的并发与架构模型。管道通信被描述为“生产者-消费者”模式，是因为它本质上是一个有界缓冲区（Bounded-Buffer），写进程（生产）和读进程（消费）在这个缓冲区上进行同步与互斥。 除了管道通信，408教材和计算机科学中还有许多类似的经典表述。以下为您全面梳理这些表述及其背后的深刻含义： 一、 属于“生产者-消费者”模式的拓展表述 这种模式的核心含义是：解耦与缓冲。一方负责生成数据，另一方负责处理数据，两者通过一个共享的缓冲区（且通常是有界的）进行通信，必须满足“缓冲区满不能生产、缓冲区空不能消费”的同步关系。 1."/><meta name="generator" content="Quartz"/><link href="../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="考研🤑/学习/408/J计算机操作系统/各种新奇的系统机制名词解读"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-127"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-127" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/">考研🤑</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/">学习</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/J计算机操作系统/">J计算机操作系统</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>各种新奇的系统机制名词解读</a></div></nav><h1 class="article-title">各种新奇的系统机制名词解读</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:32.854Z">2026年12月12日</time><span>8分钟阅读</span></p></div></div><article class="popover-hint"><p>在操作系统（特别是408考研的语境）中，我们经常将底层的系统机制抽象为经典的<strong>并发与架构模型</strong>。管道通信被描述为“生产者-消费者”模式，是因为它本质上是一个有界缓冲区（Bounded-Buffer），写进程（生产）和读进程（消费）在这个缓冲区上进行同步与互斥。</p>
+<p>除了管道通信，408教材和计算机科学中还有许多类似的经典表述。以下为您全面梳理这些表述及其背后的深刻含义：</p>
+<h3 id="一-属于生产者-消费者模式的拓展表述">一、 属于“生产者-消费者”模式的拓展表述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一-属于生产者-消费者模式的拓展表述" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>这种模式的核心含义是：<strong>解耦与缓冲</strong>。一方负责生成数据，另一方负责处理数据，两者通过一个共享的缓冲区（且通常是有界的）进行通信，必须满足“缓冲区满不能生产、缓冲区空不能消费”的同步关系。</p>
+<ul>
+<li>
+<p><strong>1. “SPOOLing（假脱机）技术是一种生产者-消费者模式”</strong></p>
+<ul>
+<li>
+<p><strong>含义：</strong> 在SPOOLing系统中，用户进程是“生产者”，它们将打印输出的数据发送到磁盘上的输出井（缓冲区）；而系统的打印守护进程（Spooling Daemon）是“消费者”，它从输出井中取出数据并交由打印机打印。</p>
+</li>
+<li>
+<p><strong>考点价值：</strong> 这种模式将独占设备改造为了共享的虚拟设备，缓解了CPU高速性与I/O设备低速性之间的矛盾。</p>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>2. “信箱通信（间接消息传递）是一种生产者-消费者模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 发送进程（生产者）将消息投递到特定的信箱（共享缓冲区），接收进程（消费者）从信箱中读取消息。信箱可以缓冲多个消息，允许发送方和接收方在时间上异步执行。</li>
+</ul>
+</li>
+<li>
+<p><strong>3. “中断处理机制中，硬件与OS是生产者-消费者模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 外部硬件设备（如网卡、键盘）是数据的“生产者”，它们将数据放入硬件寄存器或内存缓冲区并发起中断；操作系统的中断处理程序是“消费者”，负责读取并处理这些数据。</li>
+</ul>
+</li>
+</ul>
+<h3 id="二-属于读者-写者模式的表述">二、 属于“读者-写者”模式的表述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二-属于读者-写者模式的表述" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>这种模式的核心含义是：<strong>数据一致性与并发控制</strong>。允许多个实体同时读取共享数据（读读不互斥），但写入数据时必须独占（读写互斥、写写互斥）。</p>
+<ul>
+<li>
+<p><strong>4. “共享内存（Shared Memory）通信需要基于读者-写者模式进行同步”</strong></p>
+<ul>
+<li><strong>含义：</strong> 共享内存是最高效的进程间通信（IPC）方式。多个进程映射到同一块物理内存时，往往有读取数据的进程和更新数据的进程。为了保证数据的一致性，通常需要借助信号量（Semaphore）来实现读者-写者模型的同步机制。</li>
+</ul>
+</li>
+<li>
+<p><strong>5. “文件系统中的文件共享是一种读者-写者模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 当多个用户或进程同时访问同一个文件时，操作系统会提供文件锁（共享锁/排他锁）。允许多个进程同时持有共享锁（读文件），但试图修改文件的进程必须获得排他锁（写文件）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="三-属于客户机-服务器client-server-cs模式的表述">三、 属于“客户机-服务器（Client-Server, C/S）”模式的表述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三-属于客户机-服务器client-server-cs模式的表述" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>这种模式的核心含义是：<strong>请求与响应、服务提供与服务消费</strong>。一方主动发起请求，另一方被动监听并提供服务。</p>
+<ul>
+<li>
+<p><strong>6. “微内核（Microkernel）架构中的进程通信是一种客户机-服务器模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 在微内核OS中，文件系统、设备驱动等都不在内核态，而是作为独立的用户态“服务器进程”运行。普通用户应用（客户机）需要服务时，通过内核的消息传递机制向服务器进程发送请求，服务器处理后返回结果。这是408操作系统第一章和进程管理中的高频考点。</li>
+</ul>
+</li>
+<li>
+<p><strong>7. “套接字（Socket）通信是一种典型的客户机-服务器模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 在网络通信或本地Socket通信中，必须有一个进程先绑定端口并处于监听状态（Server），等待另一个进程发起连接（Client）。这种模式不仅用于跨主机的网络通信，也常用于同一主机内的进程间通信。</li>
+</ul>
+</li>
+<li>
+<p><strong>8. “RPC（远程过程调用）是一种客户机-服务器模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 调用方（Client）发起一个像本地函数一样的调用，底层将参数打包发送给远端执行方（Server），执行方处理完后将结果返回。</li>
+</ul>
+</li>
+</ul>
+<h3 id="四-其他经典并发与架构模式的表述">四、 其他经典并发与架构模式的表述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四-其他经典并发与架构模式的表述" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>
+<p><strong>9. “多线程/多处理机调度中的线程池是一种主从（Master-Worker）模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 主线程（Master）负责监听任务请求、接收数据并进行任务分配；工作线程（Worker）存在于线程池中，负责实际执行主线程分配的计算任务。这种模式实现了任务调度与任务执行的分离。</li>
+</ul>
+</li>
+<li>
+<p><strong>10. “死锁的资源竞争本质上是哲学家进餐模式”</strong></p>
+<ul>
+<li><strong>含义：</strong> 多个进程（哲学家）竞争有限的互斥资源（筷子）。如果不加以合理的资源分配策略（如规定拿筷子的顺序、或者采用银行家算法），就会陷入循环等待的僵局。这在408死锁章节中是用来抽象资源分配的核心模型。</li>
+</ul>
+</li>
+</ul>
+<h3 id="总结与复习建议">总结与复习建议<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#总结与复习建议" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>在学习408时，<strong>抽象能力</strong>非常重要。看到具体的系统调用（如 <code>pipe()</code>、<code>shmget()</code>）或系统机制（如 SPOOLing、微内核），如果能迅速将其映射到这四大经典模型（生产者-消费者、读者-写者、C/S、哲学家进餐）上，对于解答综合题中关于<strong>信号量设计</strong>和<strong>同步互斥代码编写</strong>会有极大的帮助。</p></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-53" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#一-属于生产者-消费者模式的拓展表述" data-for="一-属于生产者-消费者模式的拓展表述">一、 属于“生产者-消费者”模式的拓展表述</a></li><li class="depth-0"><a href="#二-属于读者-写者模式的表述" data-for="二-属于读者-写者模式的表述">二、 属于“读者-写者”模式的表述</a></li><li class="depth-0"><a href="#三-属于客户机-服务器client-server-cs模式的表述" data-for="三-属于客户机-服务器client-server-cs模式的表述">三、 属于“客户机-服务器（Client-Server, C/S）”模式的表述</a></li><li class="depth-0"><a href="#四-其他经典并发与架构模式的表述" data-for="四-其他经典并发与架构模式的表述">四、 其他经典并发与架构模式的表述</a></li><li class="depth-0"><a href="#总结与复习建议" data-for="总结与复习建议">总结与复习建议</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../../postscript.js" type="module" data-persist="true"></script></html>

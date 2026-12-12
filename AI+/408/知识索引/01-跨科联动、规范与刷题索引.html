@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>01-跨科联动、规范与刷题索引</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="01-跨科联动、规范与刷题索引"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="01-跨科联动、规范与刷题索引"/><meta name="twitter:description" content="01 跨科联动、规范与刷题索引（16 篇） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 | 冲刺复习总索引 flowchart TD X0[&quot;跨科联动、规范与刷题 (16篇)&quot;] --> X1[&quot;跨科底层概念辨析 (5篇)&quot;] X0 --> X2[&quot;统考顺序、答题规范与策略 (7篇)&quot;] X0 --> X3[&quot;四科强化选择题错题台账 (4篇)&quot;] 一、跨科底层概念与特殊运算辨析（5 篇，位于 408/ 根） cache与页表 FTC_OPEN:green[虚拟存储核心对比..."/><meta property="og:description" content="01 跨科联动、规范与刷题索引（16 篇） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 | 冲刺复习总索引 flowchart TD X0[&quot;跨科联动、规范与刷题 (16篇)&quot;] --> X1[&quot;跨科底层概念辨析 (5篇)&quot;] X0 --> X2[&quot;统考顺序、答题规范与策略 (7篇)&quot;] X0 --> X3[&quot;四科强化选择题错题台账 (4篇)&quot;] 一、跨科底层概念与特殊运算辨析（5 篇，位于 408/ 根） cache与页表 FTC_OPEN:green[虚拟存储核心对比..."/><meta property="og:image:alt" content="01 跨科联动、规范与刷题索引（16 篇） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 | 冲刺复习总索引 flowchart TD X0[&quot;跨科联动、规范与刷题 (16篇)&quot;] --> X1[&quot;跨科底层概念辨析 (5篇)&quot;] X0 --> X2[&quot;统考顺序、答题规范与策略 (7篇)&quot;] X0 --> X3[&quot;四科强化选择题错题台账 (4篇)&quot;] 一、跨科底层概念与特殊运算辨析（5 篇，位于 408/ 根） cache与页表 FTC_OPEN:green[虚拟存储核心对比..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/AI+/408/知识索引/01-跨科联动、规范与刷题索引"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/AI+/408/知识索引/01-跨科联动、规范与刷题索引"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="01 跨科联动、规范与刷题索引（16 篇） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 | 冲刺复习总索引 flowchart TD X0[&quot;跨科联动、规范与刷题 (16篇)&quot;] --> X1[&quot;跨科底层概念辨析 (5篇)&quot;] X0 --> X2[&quot;统考顺序、答题规范与策略 (7篇)&quot;] X0 --> X3[&quot;四科强化选择题错题台账 (4篇)&quot;] 一、跨科底层概念与特殊运算辨析（5 篇，位于 408/ 根） cache与页表 FTC_OPEN:green[虚拟存储核心对比..."/><meta name="generator" content="Quartz"/><link href="../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="AI+/408/知识索引/01-跨科联动、规范与刷题索引"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-9"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-9" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/">AI+</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/408/知识索引/">知识索引</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>01 跨科联动、规范与刷题索引</a></div></nav><h1 class="article-title">01-跨科联动、规范与刷题索引</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-09T00:00:00.000Z">2026年12月09日</time><span>9分钟阅读</span></p><ul class="tags"><li><a href="../../../tags/考研" class="internal tag-link">考研</a></li><li><a href="../../../tags/408" class="internal tag-link">408</a></li><li><a href="../../../tags/跨科联动" class="internal tag-link">跨科联动</a></li><li><a href="../../../tags/答题规范" class="internal tag-link">答题规范</a></li><li><a href="../../../tags/索引" class="internal tag-link">索引</a></li></ul></div></div><article class="popover-hint"><h1 id="01-跨科联动规范与刷题索引16-篇">01 跨科联动、规范与刷题索引（16 篇）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#01-跨科联动规范与刷题索引16-篇" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>← 返回 <a href="../../../AI+/408/知识索引/00-408笔记总索引" class="internal alias" data-slug="AI+/408/知识索引/00-408笔记总索引">00-408笔记总索引</a> | <a href="../../../AI+/408/408冲刺抽查框架与红黑榜" class="internal alias" data-slug="AI+/408/408冲刺抽查框架与红黑榜">408冲刺抽查框架与红黑榜</a> | <a href="../../../AI+/冲刺复习总索引" class="internal alias" data-slug="AI+/冲刺复习总索引">冲刺复习总索引</a></p>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    X0[\&quot;跨科联动、规范与刷题 (16篇)\&quot;] --> X1[\&quot;跨科底层概念辨析 (5篇)\&quot;]\n    X0 --> X2[\&quot;统考顺序、答题规范与策略 (7篇)\&quot;]\n    X0 --> X3[\&quot;四科强化选择题错题台账 (4篇)\&quot;]&quot;">flowchart TD
+    X0[&quot;跨科联动、规范与刷题 (16篇)&quot;] --> X1[&quot;跨科底层概念辨析 (5篇)&quot;]
+    X0 --> X2[&quot;统考顺序、答题规范与策略 (7篇)&quot;]
+    X0 --> X3[&quot;四科强化选择题错题台账 (4篇)&quot;]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<h2 id="一跨科底层概念与特殊运算辨析5-篇位于-408-根">一、跨科底层概念与特殊运算辨析（5 篇，位于 <code>408/</code> 根）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一跨科底层概念与特殊运算辨析5-篇位于-408-根" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>
+<p><a href="../../../考研🤑/学习/408/cache与页表" class="internal alias" data-slug="考研🤑/学习/408/cache与页表">cache与页表</a> <span class="ftc-color ftc-color-green">[虚拟存储核心对比]</span></p>
+<ul>
+<li>要说明的事：从设计哲学对比 Cache、TLB（纯硬件速度缓存）与页表（容扩、隔离、消碎片、统一视图）。</li>
+<li>核心结论：页表必全相联、缺页毫秒级代价故虚存<span class="ftc-color ftc-color-red">只能回写法</span>；Cache 三种映射与直写/回写皆可；TLB 只读无写策略。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/修改页面-修改页表" class="internal alias" data-slug="考研🤑/学习/408/修改页面-修改页表">修改页面-修改页表</a></p>
+<ul>
+<li>要说明的事：区分用户态改物理页数据（修改页面）与内核态/MMU 改 PTE 映射与状态位（修改页表）。</li>
+<li>核心结论：用户态企图改页表触发保护异常；<span class="ftc-color ftc-color-red">OS 修改页表后必须刷新/使对应 TLB 项失效</span>。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/块" class="internal alias" data-slug="考研🤑/学习/408/块">块</a></p>
+<ul>
+<li>要说明的事：横向区分 Cache 块（16–64B 硬件）、物理页框（4KB RAM）、磁盘块（1–4KB 逻辑外存）与 SSD 闪存块（MB 级物理擦除单位）。</li>
+<li>核心坑点：SSD 按闪存页（4–16KB）读写、按闪存块（MB 级）擦除，磨损均衡针对闪存块 P/E 寿命。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/陌生的运算方法与对应考点-循环进位-模二除法" class="internal alias" data-slug="考研🤑/学习/408/陌生的运算方法与对应考点-循环进位-模二除法">陌生的运算方法与对应考点-循环进位-模二除法</a></p>
+<ul>
+<li>要说明的事：汇总反码加法循环进位（IPv4/TCP/UDP 检验和，与大小端无关）、模二加减异或（CRC/海明/RAID5）、模二除法（CRC 末尾补 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> 个 0）、Booth 一位乘、加减交替除法与三类移位规则。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/1计算机体系结构与组成原理" class="internal alias" data-slug="考研🤑/学习/408/1计算机体系结构与组成原理">1计算机体系结构与组成原理</a></p>
+<ul>
+<li>要说明的事：划清体系结构（What / ISA 对汇编程序员可见）与组成原理（How / 硬件实现对程序员透明）的边界（联动 <a href="../../../考研🤑/学习/408/J计算机组成原理/13-是否属于ISA" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/13-是否属于ISA">13-是否属于ISA</a>）。</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="二考场做题顺序大题规范与解题策略7-篇">二、考场做题顺序、大题规范与解题策略（7 篇）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二考场做题顺序大题规范与解题策略7-篇" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>大题规范三件套分工（互补不重复） </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../../../考研🤑/学习/408/大题回答规范" class="internal alias" data-slug="考研🤑/学习/408/大题回答规范">大题回答规范</a> 管“排版与前缀”；<a href="../../../考研🤑/学习/408/计算机大题大题规范" class="internal alias" data-slug="考研🤑/学习/408/计算机大题大题规范">计算机大题大题规范</a> 管“过程/原因分与禁默写文字公式”；<a href="../../../考研🤑/学习/408/强化——大题/应用题答题-按分答题-按得分点答题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/应用题答题-按分答题-按得分点答题">应用题答题-按分答题-按得分点答题</a> 管“按分控字数与抽象层级防自爆”。</p>
+</div>
+</blockquote>
+<ul>
+<li>
+<p><a href="../../../考研🤑/学习/408/408统考试卷结构与得分结构参考" class="internal alias" data-slug="考研🤑/学习/408/408统考试卷结构与得分结构参考">408统考试卷结构与得分结构参考</a> <span class="ftc-color ftc-color-green">[110 分拆解与做题顺序]</span></p>
+<ul>
+<li>核心要点：选择题是过百生命线（目标 64 分/错 ≤8 题）；推荐顺序 <code>选择(1–40) → 47(计网) → 42(DS应用) → 41(DS代码) → 45/46(OS) → 43/44(计组压轴)</code>；跳题前<span class="ftc-color ftc-color-red">左手点试卷题号、右手点答题卡印刷题号</span>防错位。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/大题回答规范" class="internal alias" data-slug="考研🤑/学习/408/大题回答规范">大题回答规范</a></p>
+<ul>
+<li>核心要点：<code>(1)(2)(3)</code> 顶格分行；名词写“标准名+括号别名”；一问多答加 2–4 字极简前缀，一问一答不加前缀；计算题一律写“简短算式 + 等号 + 结果带单位”。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/计算机大题大题规范" class="internal alias" data-slug="考研🤑/学习/408/计算机大题大题规范">计算机大题大题规范</a></p>
+<ul>
+<li>核心要点：单问 ≥2 分必含过程/原因分（Cache 命中率、缺页/访盘/TLB 次数、异常指令、计算题只写数字必扣分）；<span class="ftc-color ftc-color-red">防自爆铁律</span>：只写带数据的数字算式与数值大小对比（如 <code>24B &lt; 32B</code>），严禁默写中文文字公式，原因 100% 复用题干原词。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化——大题/应用题答题-按分答题-按得分点答题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/应用题答题-按分答题-按得分点答题">应用题答题-按分答题-按得分点答题</a></p>
+<ul>
+<li>核心要点：1 分题 1 句话、2 分题 30–50 字（2 行内）、3–4 分题分条 ①②③；先判抽象层级（软件/ISA/微体系结构）绝不跨层画蛇添足；极简模板“【判断/本质】+【转换手段】”。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化——大题/应用题应对策略" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/应用题应对策略">应用题应对策略</a></p>
+<ul>
+<li>核心要点：内置 8 组高频“题眼→公式”速查表（变长→CISC、代码段总字节、相对寻址、小端、CF/OF、硬件陷阱指令）；戒除考场从零手推，靠“锚点记忆（如 <code>float</code> 24 位有效位/最大指数 127）+ 局部微调”提速，贯彻“摘果子”原则。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/辩证看待‘直觉’与临场‘推理’" class="internal alias" data-slug="考研🤑/学习/408/辩证看待‘直觉’与临场‘推理’">辩证看待‘直觉’与临场‘推理’</a> <span class="ftc-color ftc-color-red">[改答案铁律]</span></p>
+<ul>
+<li>核心要点：概念/协议规范信第一直觉、定量计算/边界绝对服从公式；交卷检查无“审题漏字铁证”或“算式/语法铁证”严禁改初选（已同步纳入 02-学习认知、复盘与考场心法索引）。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化——大题/强化阶段408具体学习方法-九月" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/强化阶段408具体学习方法-九月">强化阶段408具体学习方法-九月</a> <span class="ftc-color ftc-color-orange">[9 月旧方法 · 仅保留两原则]</span></p>
+<ul>
+<li>说明：9 月强化打卡表已过时，仅保留“以题带点不逐字读王道书”与“41 题保暴力解+规范思想和复杂度”原则（同步见 03-前期阶段规划与复盘归档）。</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="三四科强化选择题错题台账4-篇位于-强化选择题整理">三、四科强化选择题错题台账（4 篇，位于 <code>强化选择题整理/</code>）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三四科强化选择题错题台账4-篇位于-强化选择题整理" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>最后 10 天最高 ROI 用法 </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>这四份长台账合计 74 KB，冲刺期绝不按空题号回刷王道模拟题，而是直接<span class="ftc-color ftc-color-green">跳读其中的文字防坑结论与内置汇总表</span>：</p>
+</div>
+</blockquote>
+<ul>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化选择题整理/计算机网络错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机网络错题标记题-题号整理">计算机网络错题标记题-题号整理</a> <span class="ftc-color ftc-color-green">[33.2 KB · 笔记密度最高]</span></p>
+<ul>
+<li>覆盖 1–6 章，内嵌 DHCP 四步表、各层检错与可靠性总览、UDP/CRC/海明对比、首部长度口诀、CSMA/CD-CA 与 RIP 速记，可直接当考前计网总复习讲义通读（注：4-7-15 <code>255</code> 笔误为 4 位全 1，应为 8 位全 1）。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化选择题整理/计算机操作系统选择题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机操作系统选择题-题号整理">计算机操作系统选择题-题号整理</a> <span class="ftc-color ftc-color-green">[7.3 KB · 几乎零空题号]</span></p>
+<ul>
+<li>覆盖 1–5 章，每题号均附 1–3 条凝练防坑点（内核态不可访管、页缓冲命中仍计缺页不读盘、read 前必 open、FCFS 无磁头臂黏着），适合考前 15 分钟全篇速刷（注：3-1-62 页号位数漏 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9386em;vertical-align:-0.2441em;"></span><span class="mop"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span></span></span></span>）。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化选择题整理/计算机组成原理错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机组成原理错题标记题-题号整理">计算机组成原理错题标记题-题号整理</a>（15.1 KB）</p>
+<ul>
+<li>覆盖 1–7 章，优先精背内嵌的 3 张高价值汇总表（C 类型转换溢出/精度表、四周期 vs 五段流水线对照表、各硬件部件位宽决定因素表）及各章“全部真题”区（注：6-2-17 需明确 PCIe 为多通道串行总线）。</li>
+</ul>
+</li>
+<li>
+<p><a href="../../../考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理">计算机数据结构错题标记题-题号整理</a>（18.6 KB）</p>
+<ul>
+<li>覆盖 1–8 章，优先扫读第 5–8 章真题易错文字笔记（循环队列默认牺牲 1 单元、折半判定树必平衡 BST、散列 <code>ASL_fail</code> 分母取模数、初建堆 ≠ 逐个插、败者树自底向上必到根）。</li>
+</ul>
+</li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-3" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#01-跨科联动规范与刷题索引16-篇" data-for="01-跨科联动规范与刷题索引16-篇">01 跨科联动、规范与刷题索引（16 篇）</a></li><li class="depth-1"><a href="#一跨科底层概念与特殊运算辨析5-篇位于-408-根" data-for="一跨科底层概念与特殊运算辨析5-篇位于-408-根">一、跨科底层概念与特殊运算辨析（5 篇，位于 408/ 根）</a></li><li class="depth-1"><a href="#二考场做题顺序大题规范与解题策略7-篇" data-for="二考场做题顺序大题规范与解题策略7-篇">二、考场做题顺序、大题规范与解题策略（7 篇）</a></li><li class="depth-1"><a href="#三四科强化选择题错题台账4-篇位于-强化选择题整理" data-for="三四科强化选择题错题台账4-篇位于-强化选择题整理">三、四科强化选择题错题台账（4 篇，位于 强化选择题整理/）</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../postscript.js" type="module" data-persist="true"></script></html>

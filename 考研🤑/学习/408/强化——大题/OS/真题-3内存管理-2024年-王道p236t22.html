@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>真题-3内存管理-2024年-王道p236t22</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="真题-3内存管理-2024年-王道p236t22"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="真题-3内存管理-2024年-王道p236t22"/><meta name="twitter:description" content="要点整理 计算 对于已知起始地址，求k号元素的地址 间隔思维-例：从0开始的64号，有间隔64个，于是64号的地址为“起始地址+64x单个大小” 具体计算二进制或十六进制加减乘除法时，一定要善于使用左移右移 比如想计算(1011 1000 11）x2^2 + B8C0 0000H ，那么直接将二进制串左移两位后按位相加即可，不用转 十六进制 或 十进制 左移右移二进制 的算法 即快又准 页号/页框号 不需要转成十进制 虽然比如教材或题目里多为十进制，但实际上直接回答 十六进制，即快又不错还符合答案 FTC_OPEN:red注意FTC_CLOSE 页号————虚拟地址 页框号———物理地..."/><meta property="og:description" content="要点整理 计算 对于已知起始地址，求k号元素的地址 间隔思维-例：从0开始的64号，有间隔64个，于是64号的地址为“起始地址+64x单个大小” 具体计算二进制或十六进制加减乘除法时，一定要善于使用左移右移 比如想计算(1011 1000 11）x2^2 + B8C0 0000H ，那么直接将二进制串左移两位后按位相加即可，不用转 十六进制 或 十进制 左移右移二进制 的算法 即快又准 页号/页框号 不需要转成十进制 虽然比如教材或题目里多为十进制，但实际上直接回答 十六进制，即快又不错还符合答案 FTC_OPEN:red注意FTC_CLOSE 页号————虚拟地址 页框号———物理地..."/><meta property="og:image:alt" content="要点整理 计算 对于已知起始地址，求k号元素的地址 间隔思维-例：从0开始的64号，有间隔64个，于是64号的地址为“起始地址+64x单个大小” 具体计算二进制或十六进制加减乘除法时，一定要善于使用左移右移 比如想计算(1011 1000 11）x2^2 + B8C0 0000H ，那么直接将二进制串左移两位后按位相加即可，不用转 十六进制 或 十进制 左移右移二进制 的算法 即快又准 页号/页框号 不需要转成十进制 虽然比如教材或题目里多为十进制，但实际上直接回答 十六进制，即快又不错还符合答案 FTC_OPEN:red注意FTC_CLOSE 页号————虚拟地址 页框号———物理地..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2024年-王道p236t22"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2024年-王道p236t22"/><link rel="icon" href="../../../../../static/icon.png"/><meta name="description" content="要点整理 计算 对于已知起始地址，求k号元素的地址 间隔思维-例：从0开始的64号，有间隔64个，于是64号的地址为“起始地址+64x单个大小” 具体计算二进制或十六进制加减乘除法时，一定要善于使用左移右移 比如想计算(1011 1000 11）x2^2 + B8C0 0000H ，那么直接将二进制串左移两位后按位相加即可，不用转 十六进制 或 十进制 左移右移二进制 的算法 即快又准 页号/页框号 不需要转成十进制 虽然比如教材或题目里多为十进制，但实际上直接回答 十六进制，即快又不错还符合答案 FTC_OPEN:red注意FTC_CLOSE 页号————虚拟地址 页框号———物理地..."/><meta name="generator" content="Quartz"/><link href="../../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2024年-王道p236t22"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-207"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-207" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../../考研🤑/">考研🤑</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../../考研🤑/学习/">学习</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../../考研🤑/学习/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../../考研🤑/学习/408/强化——大题/">强化——大题</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../../考研🤑/学习/408/强化——大题/OS/">OS</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>真题 3内存管理 2024年 王道p236t22</a></div></nav><h1 class="article-title">真题-3内存管理-2024年-王道p236t22</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:32.881Z">2026年12月12日</time><span>12分钟阅读</span></p></div></div><article class="popover-hint"><h2 id="要点整理">要点整理<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#要点整理" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="计算">计算<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#计算" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>对于已知起始地址，求k号元素的地址
+<ul>
+<li>间隔思维-例：从0开始的64号，有间隔64个，于是64号的地址为“起始地址+64x单个大小”</li>
+<li>具体计算二进制或十六进制加减乘除法时，一定要善于使用左移右移
+<ul>
+<li>比如想计算(1011 1000 11）x2^2 + B8C0 0000H ，那么直接将二进制串左移两位后按位相加即可，不用转 十六进制 或 十进制</li>
+<li>左移右移二进制 的算法 即快又准</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>页号/页框号 不需要转成十进制
+<ul>
+<li>虽然比如教材或题目里多为十进制，但实际上直接回答 十六进制，即快又不错还符合答案</li>
+</ul>
+</li>
+<li><span class="ftc-color ftc-color-red">注意</span>
+<ul>
+<li>页号————虚拟地址</li>
+<li>页框号———物理地址</li>
+<li>页框(页帧、物理块)   ≠    页</li>
+<li>善于区分概念 页目录、页表、页
+<ul>
+<li><span class="ftc-color ftc-color-orange">页目录项 对应 页表，实现 页目录号—<span>⇒</span>页表的页框号</span></li>
+<li><span class="ftc-color ftc-color-orange">页表项    对应 页，   实现  页号-------<span>⇒</span>页框号（拼接页内偏移量后为物理地址）</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h2 id="脉络打通">脉络打通<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#脉络打通" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Q：为什么页表有虚拟地址？，帮我打通这个脉络，页表是不是放在进程的内核区（以linux经典进程虚拟地址划分为例，进程虚拟地址最高处）？（PCB中保存的是页表的物理起始地址
+），内核区是所有进程共享的。不过进程对其没有访问权，访问此虚拟地址就会发生异常-存储保护错，有虚拟地址就有页号。（这里我自己做题时，卡了一会，一会之后才意识到：虚拟地址-页号，物理地址-页框号）</p>
+<hr/>
+<p>A：</p>
+<h3 id="一-核心问题为什么页表自身必须有虚拟地址">一、 核心问题：为什么页表自身必须有“虚拟地址”？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一-核心问题为什么页表自身必须有虚拟地址" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>很多人的直觉是：<em>“页表是用来把虚拟地址翻译成物理地址的，那页表自己肯定得用物理地址找啊，怎么页表自己还有虚拟地址？”</em></p>
+<p>这里有一个**“先有鸡还是先有蛋”**的系统级真相：</p>
+<h4 id="1-硬件mmu视角只认物理地址">1. 硬件（MMU）视角：只认物理地址<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-硬件mmu视角只认物理地址" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>CPU 的硬件单元 MMU（内存管理单元）在根据虚拟地址查页表时，是<strong>走物理总线直接去内存里读</strong>的。</li>
+<li>比如 x86 的 <code>CR3</code> 寄存器（页目录基址寄存器），里面存的<strong>百分之百是物理地址</strong>。硬件查表根本不需要虚拟地址。</li>
+</ul>
+<h4 id="2-软件操作系统内核代码视角只能使用虚拟地址">2. 软件（操作系统内核代码）视角：只能使用虚拟地址！<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-软件操作系统内核代码视角只能使用虚拟地址" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>关键矛盾来了</strong>：当发生缺页异常、或者调用 <code>malloc</code> 分配内存时，<strong>谁负责去修改页表里的内容？</strong>
+——是<strong>操作系统内核的 C 语言代码</strong>（比如缺页异常处理程序）！</li>
+<li>当 CPU 开启了分页机制后（比如 x86 下设置了 <code>CR0.PG = 1</code>），<strong>CPU 核心执行的任何指令，只要涉及访存（如 <code>mov</code>、指针解引用），发出的地址都会被强制经过 MMU 当成虚拟地址处理！</strong> 哪怕是运行在最高特权级（Ring 0 / 内核态）的代码也不例外！</li>
+<li>试想：操作系统内核用 C 语言写着这样一行代码：
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">pte</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">-></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">page_frame_number </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> 0x</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">2EA</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 要更新页表项</span></span></code></pre></figure>
+如果页表<strong>没有虚拟地址</strong>，内核代码的指针 <code>pte</code> 怎么写？指针在启用了分页的 CPU 眼里就是一个虚拟地址！如果给它一个物理地址，CPU 依然会把它当虚拟地址送去 MMU 翻译，直接全乱套了。</li>
+<li><strong>结论</strong>：
+<ul>
+<li><strong>硬件查页表时</strong>：走寄存器里的<strong>物理地址</strong>（给 MMU 看的）。</li>
+<li><strong>软件改页表时</strong>：走映射后的<strong>虚拟地址</strong>（给内核 C 语言代码访问指针用的）。</li>
+<li>所以，<strong>页表本身所在的这几块物理内存，必须被映射进虚拟地址空间中！</strong></li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="二-页表放在哪里在-pcb-中吗">二、 页表放在哪里？在 PCB 中吗？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二-页表放在哪里在-pcb-中吗" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="1-肯定不在-pcb进程控制块内部">1. 肯定不在 PCB（进程控制块）内部！<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-肯定不在-pcb进程控制块内部" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>Linux 中的 PCB 是 <code>struct task_struct</code>，它的大小是相对固定且精简的（通常几 KB）。</li>
+<li>一个进程的页表在 32 位系统下如果全展开有 4MB，64 位系统下层级更多，根本不可能“塞”在 PCB 结构体里面。</li>
+<li><strong>实际关系是：PCB 包含一个指针，指向该进程的内存描述符。</strong>
+<ul>
+<li>PCB (<code>task_struct</code>) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> <code>mm_struct</code> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> <code>pgd</code>（页目录基指针）。</li>
+<li>进程切换时，操作系统把这个指针对应的<strong>物理基地址</strong>加载进 CPU 的硬件寄存器（如 <code>CR3</code>）。</li>
+<li>页表本身是操作系统通过底层的物理页框分配器（如伙伴系统），单独在内存中申请的若干个连续或离散的物理页框。</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="三-页表在进程的虚拟地址空间何处是内核区吗">三、 页表在进程的虚拟地址空间何处？是内核区吗？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三-页表在进程的虚拟地址空间何处是内核区吗" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>以你提到的 <strong>Linux 经典 32 位（3G/1G 划分）</strong> 为例：</p>
+<ul>
+<li><code>0x0000 0000</code> ~ <code>0xBFFF FFFF</code>（低 3GB）：<strong>用户空间</strong>。</li>
+<li><code>0xC000 0000</code> ~ <code>0xFFFF FFFF</code>（高 1GB）：<strong>内核空间</strong>。</li>
+</ul>
+<h4 id="1-内核空间是共享的但每个进程有自己的页表映射">1. 内核空间是共享的，但每个进程有自己的“页表映射”<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-内核空间是共享的但每个进程有自己的页表映射" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>你说的完全正确：<strong>内核代码和全局内核数据是所有进程共享的</strong>。每个进程的高 1GB 页表项（页目录的高 256 项）内容基本相同。</li>
+<li>但是，各个进程有各自独立的用户态页表。</li>
+<li>操作系统内核为了能够读写各个物理页（包括存放页表的物理页），通常在内核的高 1GB 虚拟地址空间中做了<strong>直接物理映射</strong>（Direct Mapping）：
+<ul>
+<li>虚拟地址 <code>0xC0000000 + 物理地址</code> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">↔</span></span></span></span> 物理地址。</li>
+<li>比如页表物理地址是 <code>0x6540 0000</code>，内核可以通过高位虚拟地址直接访问它。</li>
+</ul>
+</li>
+</ul>
+<h4 id="2-为什么-2024-年这道真题的页表虚地址在-b8c0-0000h">2. 为什么 2024 年这道真题的页表虚地址在 <code>B8C0 0000H</code>？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-为什么-2024-年这道真题的页表虚地址在-b8c0-0000h" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>细心的你会发现：<code>B8C0 0000H</code> 大约是 2.88 GB，在 3G 分界线以下。</li>
+<li>这是因为在教学模型或某些操作系统实现中（如 Windows NT、早期某些微内核系统、或采用<strong>页表自映射/Recursive Mapping</strong>技术的系统）：
+<ul>
+<li>操作系统会在进程的虚拟地址空间中专门圈出一块固定的区域（哪怕在 3GB 以下），专门用来映射该进程自身的页表。</li>
+<li><strong>页表项的权限位（U/S 位）会被严格设置为 0（Supervisor / 仅内核态可见）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<h3 id="四-存储保护错用户态能访问这个虚拟地址吗">四、 存储保护错：用户态能访问这个虚拟地址吗？<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四-存储保护错用户态能访问这个虚拟地址吗" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><strong>绝不可能！</strong> 这完全符合你的推导：</p>
+<ol>
+<li>
+<p><strong>正常运行用户代码时（用户态 / Ring 3）</strong>：</p>
+<ul>
+<li>如果用户写野指针，恰好访问了 <code>B8C0 0000H</code> 这个地址。</li>
+<li>MMU 在翻译这个虚拟地址时，不仅看页框号，还会读取页表项中的<strong>访问权限位（U/S 位）</strong>。</li>
+<li>MMU 发现：当前处于用户态（Ring 3），但该页的属性是仅允许 Supervisor（Ring 0），MMU 立即向 CPU 发出<strong>存储保护异常</strong>（x86 下就是经典的 14 号中断 Page Fault，附带 protection violation 错误码）。</li>
+<li>操作系统捕获这个异常，向进程发送 <code>SIGSEGV</code> 信号，进程直接“段错误（Segmentation fault）”崩溃退出。</li>
+</ul>
+</li>
+<li>
+<p><strong>当缺页中断发生时（内核态 / Ring 0）</strong>：</p>
+<ul>
+<li>CPU 硬件自动完成特权级切换（Ring 3 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> Ring 0）。</li>
+<li>内核的缺页中断处理程序开始运行。</li>
+<li>此时 CPU 处于内核态，具有最高权限，去访问 <code>B8C0 0120H</code>（页表项的虚拟地址）。</li>
+<li>MMU 校验权限通过，顺利写入新的物理页框号 <code>2EAH</code>。</li>
+<li>写入完成后，执行中断返回指令（如 <code>iret</code>），CPU 降权回到用户态，重新执行刚才触发缺页的那条指令。</li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h3 id="五-终极脉络串联复盘-2024-年真题">五、 终极脉络串联（复盘 2024 年真题）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#五-终极脉络串联复盘-2024-年真题" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>现在你把整幅图景拼起来，就会发现 2024 年第 45 题的逻辑极其优雅且自然：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>                  +-----------------------------------+</span></span>
+<span data-line><span>                  |   进程 P 的虚拟地址空间 (4GB)      |</span></span>
+<span data-line><span>                  +-----------------------------------+</span></span>
+<span data-line><span>                  |  0x1234 5678 (用户代码访问的虚地址) | ---> 产生缺页中断！</span></span>
+<span data-line><span>                  |                 ...               |</span></span>
+<span data-line><span>                  |  0xB8C0 0000 (页表所在的虚页 2E3H) | </span></span>
+<span data-line><span>                  |      |                            |</span></span>
+<span data-line><span>                  |      +-> 0xB8C0 0120 (该虚页对应的PTE虚地址) </span></span>
+<span data-line><span>                  |          [内核态代码就是改写这里！]  |</span></span>
+<span data-line><span>                  +-----------------------------------+</span></span>
+<span data-line><span>                                    | </span></span>
+<span data-line><span>                                    | (由 MMU 根据页表映射)</span></span>
+<span data-line><span>                                    v</span></span>
+<span data-line><span>                  +-----------------------------------+</span></span>
+<span data-line><span>                  |         物理内存 (RAM)            |</span></span>
+<span data-line><span>                  +-----------------------------------+</span></span>
+<span data-line><span>                  |  0x6540 0000 (页表实际存放的物理页框 195H)</span></span>
+<span data-line><span>                  |  0xBAB4 5678 (操作系统分配的新物理页框 2EAH)</span></span>
+<span data-line><span>                  +-----------------------------------+</span></span></code></pre></figure>
+<ol>
+<li><strong>缺页发生</strong>：用户访问 <code>1234 5678H</code>，MMU 查表发现无效，CPU 陷入内核。</li>
+<li><strong>内核分配物理页</strong>：操作系统找到了一个空闲物理页框 <code>2EAH</code>（对应物理基址 <code>BAB4 0000H</code>）。</li>
+<li><strong>内核修改页表</strong>：内核需要把 <code>2EAH</code> 写进页表。内核代码只能发虚拟地址，通过计算定位到该页表项的虚拟地址是 <code>B8C0 0120H</code>，执行写操作。</li>
+<li><strong>硬件映射生效</strong>：这个写操作实际上落在了物理地址 <code>6540 0120H</code> 上。</li>
+<li><strong>处理结束</strong>：CPU 回到用户态，MMU 重新翻译 <code>1234 5678H</code>，直接命中刚才写好的物理页框，程序继续畅通无阻地运行！</li>
+</ol></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-112" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#要点整理" data-for="要点整理">要点整理</a></li><li class="depth-1"><a href="#计算" data-for="计算">计算</a></li><li class="depth-0"><a href="#脉络打通" data-for="脉络打通">脉络打通</a></li><li class="depth-1"><a href="#一-核心问题为什么页表自身必须有虚拟地址" data-for="一-核心问题为什么页表自身必须有虚拟地址">一、 核心问题：为什么页表自身必须有“虚拟地址”？</a></li><li class="depth-1"><a href="#二-页表放在哪里在-pcb-中吗" data-for="二-页表放在哪里在-pcb-中吗">二、 页表放在哪里？在 PCB 中吗？</a></li><li class="depth-1"><a href="#三-页表在进程的虚拟地址空间何处是内核区吗" data-for="三-页表在进程的虚拟地址空间何处是内核区吗">三、 页表在进程的虚拟地址空间何处？是内核区吗？</a></li><li class="depth-1"><a href="#四-存储保护错用户态能访问这个虚拟地址吗" data-for="四-存储保护错用户态能访问这个虚拟地址吗">四、 存储保护错：用户态能访问这个虚拟地址吗？</a></li><li class="depth-1"><a href="#五-终极脉络串联复盘-2024-年真题" data-for="五-终极脉络串联复盘-2024-年真题">五、 终极脉络串联（复盘 2024 年真题）</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../../../postscript.js" type="module" data-persist="true"></script></html>

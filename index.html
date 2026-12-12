@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>冲刺复习笔记</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="冲刺复习笔记"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="冲刺复习笔记"/><meta name="twitter:description" content="冲刺复习笔记 冲刺主入口 冲刺复习总索引 目录结构 AI+25 篇 4088 篇 真题批改1 篇 2026-408算法题批改-BST最近结点searchX 知识索引6 篇 00-408笔记总索引 01-跨科联动、规范与刷题索引 02-数据结构与C语言索引 03-计算机组成原理索引 04-操作系统索引 05-计算机网络索引 408冲刺抽查框架与红黑榜 数二13 篇 高数8 篇 00-高数笔记总索引 01-极限与数列索引 02-一元微分学索引 03-一元积分学索引 04-证明题与逻辑破题索引 05-多元微积分索引 06-常微分方程索引 07-基础工具与待清理归档 线代5 篇 00-线代笔记总索引 ..."/><meta property="og:description" content="冲刺复习笔记 冲刺主入口 冲刺复习总索引 目录结构 AI+25 篇 4088 篇 真题批改1 篇 2026-408算法题批改-BST最近结点searchX 知识索引6 篇 00-408笔记总索引 01-跨科联动、规范与刷题索引 02-数据结构与C语言索引 03-计算机组成原理索引 04-操作系统索引 05-计算机网络索引 408冲刺抽查框架与红黑榜 数二13 篇 高数8 篇 00-高数笔记总索引 01-极限与数列索引 02-一元微分学索引 03-一元积分学索引 04-证明题与逻辑破题索引 05-多元微积分索引 06-常微分方程索引 07-基础工具与待清理归档 线代5 篇 00-线代笔记总索引 ..."/><meta property="og:image:alt" content="冲刺复习笔记 冲刺主入口 冲刺复习总索引 目录结构 AI+25 篇 4088 篇 真题批改1 篇 2026-408算法题批改-BST最近结点searchX 知识索引6 篇 00-408笔记总索引 01-跨科联动、规范与刷题索引 02-数据结构与C语言索引 03-计算机组成原理索引 04-操作系统索引 05-计算机网络索引 408冲刺抽查框架与红黑榜 数二13 篇 高数8 篇 00-高数笔记总索引 01-极限与数列索引 02-一元微分学索引 03-一元积分学索引 04-证明题与逻辑破题索引 05-多元微积分索引 06-常微分方程索引 07-基础工具与待清理归档 线代5 篇 00-线代笔记总索引 ..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/index"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/index"/><link rel="icon" href="./static/icon.png"/><meta name="description" content="冲刺复习笔记 冲刺主入口 冲刺复习总索引 目录结构 AI+25 篇 4088 篇 真题批改1 篇 2026-408算法题批改-BST最近结点searchX 知识索引6 篇 00-408笔记总索引 01-跨科联动、规范与刷题索引 02-数据结构与C语言索引 03-计算机组成原理索引 04-操作系统索引 05-计算机网络索引 408冲刺抽查框架与红黑榜 数二13 篇 高数8 篇 00-高数笔记总索引 01-极限与数列索引 02-一元微分学索引 03-一元积分学索引 04-证明题与逻辑破题索引 05-多元微积分索引 06-常微分方程索引 07-基础工具与待清理归档 线代5 篇 00-线代笔记总索引 ..."/><meta name="generator" content="Quartz"/><link href="./index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="./prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("./static/contentIndex.json").then(data => data.json())</script></head><body data-slug="index"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href=".">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-79"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-79" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href>Home</a></div></nav><h1 class="article-title">冲刺复习笔记</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:34.692Z">2026年12月12日</time><span>19分钟阅读</span></p></div></div><article class="popover-hint"><h1 id="冲刺复习笔记">冲刺复习笔记<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#冲刺复习笔记" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>冲刺主入口 </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="./AI+/冲刺复习总索引" class="internal alias" data-slug="AI+/冲刺复习总索引">冲刺复习总索引</a></p>
+</div>
+</blockquote>
+<h2 id="目录结构">目录结构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#目录结构" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<details class="dir-tree dir-depth-0" open>
+<summary><span class="dir-name">AI+</span><span class="dir-count">25 篇</span></summary>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">408</span><span class="dir-count">8 篇</span></summary>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">真题批改</span><span class="dir-count">1 篇</span></summary>
+<ul>
+<li><a href="./AI+/408/真题批改/2026-408算法题批改-BST最近结点searchX" class="internal alias" data-slug="AI+/408/真题批改/2026-408算法题批改-BST最近结点searchX">2026-408算法题批改-BST最近结点searchX</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">知识索引</span><span class="dir-count">6 篇</span></summary>
+<ul>
+<li><a href="./AI+/408/知识索引/00-408笔记总索引" class="internal alias" data-slug="AI+/408/知识索引/00-408笔记总索引">00-408笔记总索引</a></li>
+<li><a href="./AI+/408/知识索引/01-跨科联动、规范与刷题索引" class="internal alias" data-slug="AI+/408/知识索引/01-跨科联动、规范与刷题索引">01-跨科联动、规范与刷题索引</a></li>
+<li><a href="./AI+/408/知识索引/02-数据结构与C语言索引" class="internal alias" data-slug="AI+/408/知识索引/02-数据结构与C语言索引">02-数据结构与C语言索引</a></li>
+<li><a href="./AI+/408/知识索引/03-计算机组成原理索引" class="internal alias" data-slug="AI+/408/知识索引/03-计算机组成原理索引">03-计算机组成原理索引</a></li>
+<li><a href="./AI+/408/知识索引/04-操作系统索引" class="internal alias" data-slug="AI+/408/知识索引/04-操作系统索引">04-操作系统索引</a></li>
+<li><a href="./AI+/408/知识索引/05-计算机网络索引" class="internal alias" data-slug="AI+/408/知识索引/05-计算机网络索引">05-计算机网络索引</a></li>
+</ul>
+</details>
+<ul>
+<li><a href="./AI+/408/408冲刺抽查框架与红黑榜" class="internal alias" data-slug="AI+/408/408冲刺抽查框架与红黑榜">408冲刺抽查框架与红黑榜</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">数二</span><span class="dir-count">13 篇</span></summary>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">高数</span><span class="dir-count">8 篇</span></summary>
+<ul>
+<li><a href="./AI+/数二/高数/00-高数笔记总索引" class="internal alias" data-slug="AI+/数二/高数/00-高数笔记总索引">00-高数笔记总索引</a></li>
+<li><a href="./AI+/数二/高数/01-极限与数列索引" class="internal alias" data-slug="AI+/数二/高数/01-极限与数列索引">01-极限与数列索引</a></li>
+<li><a href="./AI+/数二/高数/02-一元微分学索引" class="internal alias" data-slug="AI+/数二/高数/02-一元微分学索引">02-一元微分学索引</a></li>
+<li><a href="./AI+/数二/高数/03-一元积分学索引" class="internal alias" data-slug="AI+/数二/高数/03-一元积分学索引">03-一元积分学索引</a></li>
+<li><a href="./AI+/数二/高数/04-证明题与逻辑破题索引" class="internal alias" data-slug="AI+/数二/高数/04-证明题与逻辑破题索引">04-证明题与逻辑破题索引</a></li>
+<li><a href="./AI+/数二/高数/05-多元微积分索引" class="internal alias" data-slug="AI+/数二/高数/05-多元微积分索引">05-多元微积分索引</a></li>
+<li><a href="./AI+/数二/高数/06-常微分方程索引" class="internal alias" data-slug="AI+/数二/高数/06-常微分方程索引">06-常微分方程索引</a></li>
+<li><a href="./AI+/数二/高数/07-基础工具与待清理归档" class="internal alias" data-slug="AI+/数二/高数/07-基础工具与待清理归档">07-基础工具与待清理归档</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">线代</span><span class="dir-count">5 篇</span></summary>
+<ul>
+<li><a href="./AI+/数二/线代/00-线代笔记总索引" class="internal alias" data-slug="AI+/数二/线代/00-线代笔记总索引">00-线代笔记总索引</a></li>
+<li><a href="./AI+/数二/线代/01-核心操作流与特值法总纲" class="internal alias" data-slug="AI+/数二/线代/01-核心操作流与特值法总纲">01-核心操作流与特值法总纲</a></li>
+<li><a href="./AI+/数二/线代/02-行列式与矩阵运算索引" class="internal alias" data-slug="AI+/数二/线代/02-行列式与矩阵运算索引">02-行列式与矩阵运算索引</a></li>
+<li><a href="./AI+/数二/线代/03-向量空间、秩与线性方程组索引" class="internal alias" data-slug="AI+/数二/线代/03-向量空间、秩与线性方程组索引">03-向量空间、秩与线性方程组索引</a></li>
+<li><a href="./AI+/数二/线代/04-特征值、对角化与二次型索引" class="internal alias" data-slug="AI+/数二/线代/04-特征值、对角化与二次型索引">04-特征值、对角化与二次型索引</a></li>
+</ul>
+</details>
+</details>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">英语</span><span class="dir-count">3 篇</span></summary>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">作文</span><span class="dir-count">2 篇</span></summary>
+<details class="dir-tree dir-depth-3">
+<summary><span class="dir-name">大作文</span><span class="dir-count">1 篇</span></summary>
+<ul>
+<li><a href="./AI+/英语/作文/大作文/2024英二大作文批改-高校劳动实践课收获" class="internal alias" data-slug="AI+/英语/作文/大作文/2024英二大作文批改-高校劳动实践课收获">2024英二大作文批改-高校劳动实践课收获</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-3">
+<summary><span class="dir-name">小作文</span><span class="dir-count">1 篇</span></summary>
+<ul>
+<li><a href="./AI+/英语/作文/小作文/2024英二小作文批改-古镇老屋调研计划" class="internal alias" data-slug="AI+/英语/作文/小作文/2024英二小作文批改-古镇老屋调研计划">2024英二小作文批改-古镇老屋调研计划</a></li>
+</ul>
+</details>
+</details>
+<ul>
+<li><a href="./AI+/英语/00-英二笔记总索引" class="internal alias" data-slug="AI+/英语/00-英二笔记总索引">00-英二笔记总索引</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">政治</span><span class="dir-count">1 篇</span></summary>
+<ul>
+<li><a href="./AI+/政治/00-政治笔记总索引" class="internal alias" data-slug="AI+/政治/00-政治笔记总索引">00-政治笔记总索引</a></li>
+</ul>
+</details>
+</details>
+<details class="dir-tree dir-depth-0" open>
+<summary><span class="dir-name">考研🤑 / 学习</span><span class="dir-count">283 篇</span></summary>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">408</span><span class="dir-count">165 篇</span></summary>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">强化——大题</span><span class="dir-count">61 篇</span></summary>
+<details class="dir-tree dir-depth-3">
+<summary><span class="dir-name">计网</span><span class="dir-count">12 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-3数据链路层-2010年-王道p105t5" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-3数据链路层-2010年-王道p105t5">真题-3数据链路层-2010年-王道p105t5</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-3数据链路层-2017年-王道p71t7" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-3数据链路层-2017年-王道p71t7">真题-3数据链路层-2017年-王道p71t7</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-4网络层-2009年-王道p161t13" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-4网络层-2009年-王道p161t13">真题-4网络层-2009年-王道p161t13</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-4网络层-2015年-王道p162t14" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-4网络层-2015年-王道p162t14">真题-4网络层-2015年-王道p162t14</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-4网络层-2018年-王道p163t15" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-4网络层-2018年-王道p163t15">真题-4网络层-2018年-王道p163t15</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-4网络层-2020年-王道p163t16" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-4网络层-2020年-王道p163t16">真题-4网络层-2020年-王道p163t16</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-4网络层-2024年-王道p202t6" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-4网络层-2024年-王道p202t6">真题-4网络层-2024年-王道p202t6</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-4网络层-2025年-王道p168t18" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-4网络层-2025年-王道p168t18">真题-4网络层-2025年-王道p168t18</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-5传输-2016年-王道p255t14" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-5传输-2016年-王道p255t14">真题-5传输-2016年-王道p255t14</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-6应用层-2011-王道p297t3" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-6应用层-2011-王道p297t3">真题-6应用层-2011-王道p297t3</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-6应用层-2021-王道p298t4" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-6应用层-2021-王道p298t4">真题-6应用层-2021-王道p298t4</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计网/真题-6应用层-2023年-王道p280t4" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计网/真题-6应用层-2023年-王道p280t4">真题-6应用层-2023年-王道p280t4</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-3">
+<summary><span class="dir-name">计原</span><span class="dir-count">15 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2011年-王道p48t3" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2011年-王道p48t3">2011年-王道p48t3</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2011年真题-TLB-cache" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2011年真题-TLB-cache">2011年真题-TLB-cache</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2016真题-TLB-chche" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2016真题-TLB-chche">2016真题-TLB-chche</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2017年-王道p74-t5" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2017年-王道p74-t5">2017年-王道p74-t5</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2018年真题-TLB-cache" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2018年真题-TLB-cache">2018年真题-TLB-cache</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2020年-王道p48t4" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2020年-王道p48t4">2020年-王道p48t4</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/2021年真题-TLB-cache" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2021年真题-TLB-cache">2021年真题-TLB-cache</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2017" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2017">真题-4指令系统-2017</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019-2" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019-2">真题-4指令系统-2019-2</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019">真题-4指令系统-2019</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2023-王道p184" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2023-王道p184">真题-4指令系统-2023-王道p184</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2024-王道p185" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2024-王道p185">真题-4指令系统-2024-王道p185</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2014-流水线-王道p260" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2014-流水线-王道p260">真题-5中央处理器-2014-流水线-王道p260</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2015-王道p219" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2015-王道p219">真题-5中央处理器-2015-王道p219</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2022-王道p220" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2022-王道p220">真题-5中央处理器-2022-王道p220</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-3">
+<summary><span class="dir-name">数据结构</span><span class="dir-count">12 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2009应用题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2009应用题">2009应用题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2010年应用题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2010年应用题">2010年应用题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2011年应用题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2011年应用题">2011年应用题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2012年应用题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2012年应用题">2012年应用题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2013年真题42" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2013年真题42">2013年真题42</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2014应用题42" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2014应用题42">2014应用题42</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/2023年真题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/2023年真题">2023年真题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/常用函数名与函数" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/常用函数名与函数">常用函数名与函数</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/快排不需要使用返回或指针操作" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/快排不需要使用返回或指针操作">快排不需要使用返回或指针操作</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/数据结构算法题-树的进一步说明" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/数据结构算法题-树的进一步说明">数据结构算法题-树的进一步说明</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/数据结构算法题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/数据结构算法题">数据结构算法题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/数据结构/数据结构应用题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/数据结构应用题">数据结构应用题</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-3">
+<summary><span class="dir-name">OS</span><span class="dir-count">19 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2009年-王道p123t17" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2009年-王道p123t17">真题-2PV操作-2009年-王道p123t17</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2011年-王道p123t18" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2011年-王道p123t18">真题-2PV操作-2011年-王道p123t18</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2014年-王道p125t21" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2014年-王道p125t21">真题-2PV操作-2014年-王道p125t21</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2017年-王道p125t22" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2017年-王道p125t22">真题-2PV操作-2017年-王道p125t22</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2019年-王道p125t23" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2019年-王道p125t23">真题-2PV操作-2019年-王道p125t23</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2021年-王道p125t25" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2021年-王道p125t25">真题-2PV操作-2021年-王道p125t25</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2022年-王道p126t26" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2022年-王道p126t26">真题-2PV操作-2022年-王道p126t26</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2023年-王道p126t27" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-2PV操作-2023年-王道p126t27">真题-2PV操作-2023年-王道p126t27</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2009年-王道p234t15" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2009年-王道p234t15">真题-3内存管理-2009年-王道p234t15</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2010年-王道p234t16" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2010年-王道p234t16">真题-3内存管理-2010年-王道p234t16</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2013年-王道p200t11" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2013年-王道p200t11">真题-3内存管理-2013年-王道p200t11</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2024年-王道p236t22" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-3内存管理-2024年-王道p236t22">真题-3内存管理-2024年-王道p236t22</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2011年-王道p281t12" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2011年-王道p281t12">真题-4文件管理-2011年-王道p281t12</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2012年-王道p280t13" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2012年-王道p280t13">真题-4文件管理-2012年-王道p280t13</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2014-2016年-王道p280t10t11" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2014-2016年-王道p280t10t11">真题-4文件管理-2014-2016年-王道p280t10t11</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2022年-王道p281t15" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-4文件管理-2022年-王道p281t15">真题-4文件管理-2022年-王道p281t15</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-5输入输出管理-2010年-王道p352t6" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-5输入输出管理-2010年-王道p352t6">真题-5输入输出管理-2010年-王道p352t6</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/真题-5输入输出管理-2019年-王道p352t7" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/真题-5输入输出管理-2019年-王道p352t7">真题-5输入输出管理-2019年-王道p352t7</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/OS/整理总结" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/OS/整理总结">整理总结</a></li>
+</ul>
+</details>
+<ul>
+<li><a href="./考研🤑/学习/408/强化——大题/强化阶段408具体学习方法-九月" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/强化阶段408具体学习方法-九月">强化阶段408具体学习方法-九月</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/应用题答题-按分答题-按得分点答题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/应用题答题-按分答题-按得分点答题">应用题答题-按分答题-按得分点答题</a></li>
+<li><a href="./考研🤑/学习/408/强化——大题/应用题应对策略" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/应用题应对策略">应用题应对策略</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">强化选择题整理</span><span class="dir-count">4 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/强化选择题整理/计算机操作系统选择题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机操作系统选择题-题号整理">计算机操作系统选择题-题号整理</a></li>
+<li><a href="./考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理">计算机数据结构错题标记题-题号整理</a></li>
+<li><a href="./考研🤑/学习/408/强化选择题整理/计算机网络错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机网络错题标记题-题号整理">计算机网络错题标记题-题号整理</a></li>
+<li><a href="./考研🤑/学习/408/强化选择题整理/计算机组成原理错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机组成原理错题标记题-题号整理">计算机组成原理错题标记题-题号整理</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">c语言与C++</span><span class="dir-count">13 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/c语言与C++/1形参vs实参+普通变量vs指针变量" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/1形参vs实参+普通变量vs指针变量">1形参vs实参+普通变量vs指针变量</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/2数组的定义与边界" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/2数组的定义与边界">2数组的定义与边界</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/标识符的命名：规则变量-结构体-函数-数组等" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/标识符的命名：规则变量-结构体-函数-数组等">标识符的命名：规则变量-结构体-函数-数组等</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/二进制数的规律" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/二进制数的规律">二进制数的规律</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/格式说明符与转义符" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/格式说明符与转义符">格式说明符与转义符</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/链式队列中队列与链表的对应关系" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/链式队列中队列与链表的对应关系">链式队列中队列与链表的对应关系</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/数组与malloc出来的数组类似物" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/数组与malloc出来的数组类似物">数组与malloc出来的数组类似物</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/贪心策略与典型应用" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/贪心策略与典型应用">贪心策略与典型应用</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/细枝末节慢慢积累" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/细枝末节慢慢积累">细枝末节慢慢积累</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/栈-数组-顺序表-变量" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/栈-数组-顺序表-变量">栈-数组-顺序表-变量</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/栈与队列-特殊的线性表" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/栈与队列-特殊的线性表">栈与队列-特殊的线性表</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/指针的理解与琐碎知识" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/指针的理解与琐碎知识">指针的理解与琐碎知识</a></li>
+<li><a href="./考研🤑/学习/408/c语言与C++/scanf与printf的差异" class="internal alias" data-slug="考研🤑/学习/408/c语言与C++/scanf与printf的差异">scanf与printf的差异</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">J计算机操作系统</span><span class="dir-count">17 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/（弃用）管程的深入理解" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/（弃用）管程的深入理解">（弃用）管程的深入理解</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/（弃用）管程与现代-互斥锁" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/（弃用）管程与现代-互斥锁">（弃用）管程与现代 互斥锁</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/1基本分页式与请求式（虚拟）分页式存储管理的区别" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/1基本分页式与请求式（虚拟）分页式存储管理的区别">1基本分页式与请求式（虚拟）分页式存储管理的区别</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/2页表与多级页表的综合整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/2页表与多级页表的综合整理">2页表与多级页表的综合整理</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/3单级与多级页表的解题逻辑与硬件本质" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/3单级与多级页表的解题逻辑与硬件本质">3单级与多级页表的解题逻辑与硬件本质</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/4从连续分配到请求式分页：内存管理演进历程究极整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/4从连续分配到请求式分页：内存管理演进历程究极整理">4从连续分配到请求式分页：内存管理演进历程究极整理</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/5文件管理与内存管理各自视角下的写文件" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/5文件管理与内存管理各自视角下的写文件">5文件管理与内存管理各自视角下的写文件</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/6FCB与FAT" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/6FCB与FAT">6FCB与FAT</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/7进程的程序计数器与页表基地址寄存器" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/7进程的程序计数器与页表基地址寄存器">7进程的程序计数器与页表基地址寄存器</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/8管程" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/8管程">8管程</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/9IO层次结构关于设备驱动程序与中断处理程序的思考" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/9IO层次结构关于设备驱动程序与中断处理程序的思考">9IO层次结构关于设备驱动程序与中断处理程序的思考</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/10文件管理全视图" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/10文件管理全视图">10文件管理全视图</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/各种新奇的系统机制名词解读" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/各种新奇的系统机制名词解读">各种新奇的系统机制名词解读</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/互斥锁与信号量" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/互斥锁与信号量">互斥锁与信号量</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/进程调度与上下文核心易混淆点辨析" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/进程调度与上下文核心易混淆点辨析">进程调度与上下文核心易混淆点辨析</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/课程-同步与互斥" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/课程-同步与互斥">课程-同步与互斥</a></li>
+<li><a href="./考研🤑/学习/408/J计算机操作系统/页表寄存器与重定位寄存器+界地址寄存器" class="internal alias" data-slug="考研🤑/学习/408/J计算机操作系统/页表寄存器与重定位寄存器+界地址寄存器">页表寄存器与重定位寄存器+界地址寄存器</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">J计算机网络</span><span class="dir-count">14 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/J计算机网络/1信噪比与香农定理的近似计算" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/1信噪比与香农定理的近似计算">1信噪比与香农定理的近似计算</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/2数据链路层诸多协议的连接确认情况" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/2数据链路层诸多协议的连接确认情况">2数据链路层诸多协议的连接确认情况</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/3CSMACD与CSMACA的四个时间间隔" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/3CSMACD与CSMACA的四个时间间隔">3CSMACD与CSMACA的四个时间间隔</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/4MAC地址与IP地址全1全0的特殊含义" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/4MAC地址与IP地址全1全0的特殊含义">4MAC地址与IP地址全1全0的特殊含义</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/5电路交换-报文交换-分组交换-虚电路分组交换-数据报分组交换" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/5电路交换-报文交换-分组交换-虚电路分组交换-数据报分组交换">5电路交换-报文交换-分组交换-虚电路分组交换-数据报分组交换</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/6MAC地址-IPv4-IPv6各自地址的格式与CIDR" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/6MAC地址-IPv4-IPv6各自地址的格式与CIDR">6MAC地址-IPv4-IPv6各自地址的格式与CIDR</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/7MAC帧与IP分组各自的校验方式" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/7MAC帧与IP分组各自的校验方式">7MAC帧与IP分组各自的校验方式</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/8IPV4地址的划分" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/8IPV4地址的划分">8IPV4地址的划分</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/9子网-广播域-冲突域的定义与关系" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/9子网-广播域-冲突域的定义与关系">9子网-广播域-冲突域的定义与关系</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/10MAC帧-IP数据报-UDP报文段-TCP报文段对比整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/10MAC帧-IP数据报-UDP报文段-TCP报文段对比整理">10MAC帧-IP数据报-UDP报文段-TCP报文段对比整理</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/11TCP过程中的各报文是否能够携带数据" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/11TCP过程中的各报文是否能够携带数据">11TCP过程中的各报文是否能够携带数据</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/12TCP过程中cwnd的变化" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/12TCP过程中cwnd的变化">12TCP过程中cwnd的变化</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/13TCP的快重传-冗余ACK" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/13TCP的快重传-冗余ACK">13TCP的快重传-冗余ACK</a></li>
+<li><a href="./考研🤑/学习/408/J计算机网络/第三章-数据链路层" class="internal alias" data-slug="考研🤑/学习/408/J计算机网络/第三章-数据链路层">第三章-数据链路层</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">J计算机组成原理</span><span class="dir-count">31 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/1是真0是假" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/1是真0是假">1是真0是假</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/2大小端存储" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/2大小端存储">2大小端存储</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/3BR的不可修改与可见性" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/3BR的不可修改与可见性">3BR的不可修改与可见性</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/4指令周期.机器周期.时钟周期" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/4指令周期.机器周期.时钟周期">4指令周期.机器周期.时钟周期</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/5晶体振荡到指令周期的完整时序链路" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/5晶体振荡到指令周期的完整时序链路">5晶体振荡到指令周期的完整时序链路</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/6控制存储器.微程序.微指令的储存细节强化理解" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/6控制存储器.微程序.微指令的储存细节强化理解">6控制存储器.微程序.微指令的储存细节强化理解</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/7CPU结构体系图" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/7CPU结构体系图">7CPU结构体系图</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/8机器指令-指令-微指令" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/8机器指令-指令-微指令">8机器指令-指令-微指令</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/9数据总线的控制信息与控制线的控制信号" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/9数据总线的控制信息与控制线的控制信号">9数据总线的控制信息与控制线的控制信号</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/10CF-OF溢出计算整理-数据表示的四个加1" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/10CF-OF溢出计算整理-数据表示的四个加1">10CF-OF溢出计算整理-数据表示的四个加1</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/11字节半字字-字节字双字四字" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/11字节半字字-字节字双字四字">11字节半字字-字节字双字四字</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/12时间局部性与空间局部性" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/12时间局部性与空间局部性">12时间局部性与空间局部性</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/13-是否属于ISA" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/13-是否属于ISA">13-是否属于ISA</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/14栈的提前下探" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/14栈的提前下探">14栈的提前下探</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/15如何理解时钟周期由相邻状态单元间组合逻辑的最大延迟决定" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/15如何理解时钟周期由相邻状态单元间组合逻辑的最大延迟决定">15如何理解时钟周期由相邻状态单元间组合逻辑的最大延迟决定</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/16数据相关的安全间隔" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/16数据相关的安全间隔">16数据相关的安全间隔</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/17五段式流水线各流水段的分工" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/17五段式流水线各流水段的分工">17五段式流水线各流水段的分工</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/18广义中断与狭义中断" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/18广义中断与狭义中断">18广义中断与狭义中断</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/19计算机中的分时复用-DRAM地址线复用-总线地址线数据线复用-IO接口两寄存器的复用的总结" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/19计算机中的分时复用-DRAM地址线复用-总线地址线数据线复用-IO接口两寄存器的复用的总结">19计算机中的分时复用-DRAM地址线复用-总线地址线数据线复用-IO接口两寄存器的复用的总结</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/20对于五段式流水线的MEM段的进一步认识" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/20对于五段式流水线的MEM段的进一步认识">20对于五段式流水线的MEM段的进一步认识</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/补码化减法为加法的本质" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/补码化减法为加法的本质">补码化减法为加法的本质</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/常见易错有符号二进制整数的整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/常见易错有符号二进制整数的整理">常见易错有符号二进制整数的整理</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/低位交叉编址与主存的位扩展的准确辨析" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/低位交叉编址与主存的位扩展的准确辨析">低位交叉编址与主存的位扩展的准确辨析</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/第四章-指令系统" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/第四章-指令系统">第四章-指令系统</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/多级cache的虚拟存储系统缺页异常全过程" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/多级cache的虚拟存储系统缺页异常全过程">多级cache的虚拟存储系统缺页异常全过程</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/机器数-无符号整数-原码的关系" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/机器数-无符号整数-原码的关系">机器数-无符号整数-原码的关系</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/加减乘除的标志位OF、CF的归纳整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/加减乘除的标志位OF、CF的归纳整理">加减乘除的标志位OF、CF的归纳整理</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/加减乘除运算硬件电路差异整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/加减乘除运算硬件电路差异整理">加减乘除运算硬件电路差异整理</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/数据类型-字面量+显隐式类型转换" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/数据类型-字面量+显隐式类型转换">数据类型-字面量+显隐式类型转换</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/一些截图" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/一些截图">一些截图</a></li>
+<li><a href="./考研🤑/学习/408/J计算机组成原理/float与double比较" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/float与double比较">float与double比较</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">J数据结构</span><span class="dir-count">16 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/408/J数据结构/1.第一章-绪论" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/1.第一章-绪论">1.第一章-绪论</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/2.第二章-线性表" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/2.第二章-线性表">2.第二章-线性表</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/3.第三章-栈、队列与数组" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/3.第三章-栈、队列与数组">3.第三章-栈、队列与数组</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/4.第四章-串" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/4.第四章-串">4.第四章-串</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/5.第五章-树与二叉树" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/5.第五章-树与二叉树">5.第五章-树与二叉树</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/6.第六章-图" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/6.第六章-图">6.第六章-图</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/7.第七章-查找" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/7.第七章-查找">7.第七章-查找</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/8.第八章-排序" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/8.第八章-排序">8.第八章-排序</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/分块查找相较于折半查找的优势" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/分块查找相较于折半查找的优势">分块查找相较于折半查找的优势</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/各种排序动画演示" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/各种排序动画演示">各种排序动画演示</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/平衡二叉树的性质" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/平衡二叉树的性质">平衡二叉树的性质</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/三种情况下的ASL的计算方法总结" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/三种情况下的ASL的计算方法总结">三种情况下的ASL的计算方法总结</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/时空复杂度整理" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/时空复杂度整理">时空复杂度整理</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/算术表达式的中缀后缀前缀形式考察总结" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/算术表达式的中缀后缀前缀形式考察总结">算术表达式的中缀后缀前缀形式考察总结</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/随机查找与随机访问(随机存取)" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/随机查找与随机访问(随机存取)">随机查找与随机访问(随机存取)</a></li>
+<li><a href="./考研🤑/学习/408/J数据结构/kmp算法的进一步深化" class="internal alias" data-slug="考研🤑/学习/408/J数据结构/kmp算法的进一步深化">kmp算法的进一步深化</a></li>
+</ul>
+</details>
+<ul>
+<li><a href="./考研🤑/学习/408/1计算机体系结构与组成原理" class="internal alias" data-slug="考研🤑/学习/408/1计算机体系结构与组成原理">1计算机体系结构与组成原理</a></li>
+<li><a href="./考研🤑/学习/408/408统考试卷结构与得分结构参考" class="internal alias" data-slug="考研🤑/学习/408/408统考试卷结构与得分结构参考">408统考试卷结构与得分结构参考</a></li>
+<li><a href="./考研🤑/学习/408/辩证看待‘直觉’与临场‘推理’" class="internal alias" data-slug="考研🤑/学习/408/辩证看待‘直觉’与临场‘推理’">辩证看待‘直觉’与临场‘推理’</a></li>
+<li><a href="./考研🤑/学习/408/大题回答规范" class="internal alias" data-slug="考研🤑/学习/408/大题回答规范">大题回答规范</a></li>
+<li><a href="./考研🤑/学习/408/计算机大题大题规范" class="internal alias" data-slug="考研🤑/学习/408/计算机大题大题规范">计算机大题大题规范</a></li>
+<li><a href="./考研🤑/学习/408/块" class="internal alias" data-slug="考研🤑/学习/408/块">块</a></li>
+<li><a href="./考研🤑/学习/408/陌生的运算方法与对应考点-循环进位-模二除法" class="internal alias" data-slug="考研🤑/学习/408/陌生的运算方法与对应考点-循环进位-模二除法">陌生的运算方法与对应考点-循环进位-模二除法</a></li>
+<li><a href="./考研🤑/学习/408/修改页面-修改页表" class="internal alias" data-slug="考研🤑/学习/408/修改页面-修改页表">修改页面-修改页表</a></li>
+<li><a href="./考研🤑/学习/408/cache与页表" class="internal alias" data-slug="考研🤑/学习/408/cache与页表">cache与页表</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">数学</span><span class="dir-count">99 篇</span></summary>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">高数</span><span class="dir-count">51 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/数学/高数/0高数的常规操作-题眼" class="internal alias" data-slug="考研🤑/学习/数学/高数/0高数的常规操作-题眼">0高数的常规操作-题眼</a></li>
+<li><a href="./考研🤑/学习/数学/高数/1重根与高阶线性微分方程" class="internal alias" data-slug="考研🤑/学习/数学/高数/1重根与高阶线性微分方程">1重根与高阶线性微分方程</a></li>
+<li><a href="./考研🤑/学习/数学/高数/2微分方程的特征方程" class="internal alias" data-slug="考研🤑/学习/数学/高数/2微分方程的特征方程">2微分方程的特征方程</a></li>
+<li><a href="./考研🤑/学习/数学/高数/3合分比定理" class="internal alias" data-slug="考研🤑/学习/数学/高数/3合分比定理">3合分比定理</a></li>
+<li><a href="./考研🤑/学习/数学/高数/5积分因子法构造辅助函数" class="internal alias" data-slug="考研🤑/学习/数学/高数/5积分因子法构造辅助函数">5积分因子法构造辅助函数</a></li>
+<li><a href="./考研🤑/学习/数学/高数/6极限运算中的红线-等价与绝对等价" class="internal alias" data-slug="考研🤑/学习/数学/高数/6极限运算中的红线-等价与绝对等价">6极限运算中的红线-等价与绝对等价</a></li>
+<li><a href="./考研🤑/学习/数学/高数/7xn磨平x的绝对值的尖角-可导" class="internal alias" data-slug="考研🤑/学习/数学/高数/7xn磨平x的绝对值的尖角-可导">7xn磨平x的绝对值的尖角-可导</a></li>
+<li><a href="./考研🤑/学习/数学/高数/8双曲正弦函数相关函数导函数整理" class="internal alias" data-slug="考研🤑/学习/数学/高数/8双曲正弦函数相关函数导函数整理">8双曲正弦函数相关函数导函数整理</a></li>
+<li><a href="./考研🤑/学习/数学/高数/9逆函数与共轭函数的定义与常考点" class="internal alias" data-slug="考研🤑/学习/数学/高数/9逆函数与共轭函数的定义与常考点">9逆函数与共轭函数的定义与常考点</a></li>
+<li><a href="./考研🤑/学习/数学/高数/10OoO逆函数三角代换与三角积分换元法" class="internal alias" data-slug="考研🤑/学习/数学/高数/10OoO逆函数三角代换与三角积分换元法">10OoO逆函数三角代换与三角积分换元法</a></li>
+<li><a href="./考研🤑/学习/数学/高数/11保号性总结-脱帽严格，戴帽带等" class="internal alias" data-slug="考研🤑/学习/数学/高数/11保号性总结-脱帽严格，戴帽带等">11保号性总结-脱帽严格，戴帽带等</a></li>
+<li><a href="./考研🤑/学习/数学/高数/12两种泰勒展开-思维拓展" class="internal alias" data-slug="考研🤑/学习/数学/高数/12两种泰勒展开-思维拓展">12两种泰勒展开-思维拓展</a></li>
+<li><a href="./考研🤑/学习/数学/高数/13奇偶函数的导函数整理" class="internal alias" data-slug="考研🤑/学习/数学/高数/13奇偶函数的导函数整理">13奇偶函数的导函数整理</a></li>
+<li><a href="./考研🤑/学习/数学/高数/14高阶导数问题总结-18讲第四讲" class="internal alias" data-slug="考研🤑/学习/数学/高数/14高阶导数问题总结-18讲第四讲">14高阶导数问题总结-18讲第四讲</a></li>
+<li><a href="./考研🤑/学习/数学/高数/15洛必达的必要条件与常见情况-坑点" class="internal alias" data-slug="考研🤑/学习/数学/高数/15洛必达的必要条件与常见情况-坑点">15洛必达的必要条件与常见情况-坑点</a></li>
+<li><a href="./考研🤑/学习/数学/高数/16平方差立方差与拆解裂项" class="internal alias" data-slug="考研🤑/学习/数学/高数/16平方差立方差与拆解裂项">16平方差立方差与拆解裂项</a></li>
+<li><a href="./考研🤑/学习/数学/高数/17对反函数的深入理解" class="internal alias" data-slug="考研🤑/学习/数学/高数/17对反函数的深入理解">17对反函数的深入理解</a></li>
+<li><a href="./考研🤑/学习/数学/高数/18对于分式求导的规则总整理" class="internal alias" data-slug="考研🤑/学习/数学/高数/18对于分式求导的规则总整理">18对于分式求导的规则总整理</a></li>
+<li><a href="./考研🤑/学习/数学/高数/19使用盒子理论解决fux的导函数问题" class="internal alias" data-slug="考研🤑/学习/数学/高数/19使用盒子理论解决fux的导函数问题">19使用盒子理论解决fux的导函数问题</a></li>
+<li><a href="./考研🤑/学习/数学/高数/20知识框架-思辨-fx在x0处二阶可导引申出的一系列公式、定义、性质" class="internal alias" data-slug="考研🤑/学习/数学/高数/20知识框架-思辨-fx在x0处二阶可导引申出的一系列公式、定义、性质">20知识框架-思辨-fx在x0处二阶可导引申出的一系列公式、定义、性质</a></li>
+<li><a href="./考研🤑/学习/数学/高数/21三种保号性的定义与应用场景" class="internal alias" data-slug="考研🤑/学习/数学/高数/21三种保号性的定义与应用场景">21三种保号性的定义与应用场景</a></li>
+<li><a href="./考研🤑/学习/数学/高数/22当x趋于无穷时的保号性or极限的严格定义" class="internal alias" data-slug="考研🤑/学习/数学/高数/22当x趋于无穷时的保号性or极限的严格定义">22当x趋于无穷时的保号性or极限的严格定义</a></li>
+<li><a href="./考研🤑/学习/数学/高数/23证明题铁律" class="internal alias" data-slug="考研🤑/学习/数学/高数/23证明题铁律">23证明题铁律</a></li>
+<li><a href="./考研🤑/学习/数学/高数/24左加右减-上加下减" class="internal alias" data-slug="考研🤑/学习/数学/高数/24左加右减-上加下减">24左加右减-上加下减</a></li>
+<li><a href="./考研🤑/学习/数学/高数/25二阶常系数齐次线性微分方程与非齐次线性微分方程-解的关系" class="internal alias" data-slug="考研🤑/学习/数学/高数/25二阶常系数齐次线性微分方程与非齐次线性微分方程-解的关系">25二阶常系数齐次线性微分方程与非齐次线性微分方程-解的关系</a></li>
+<li><a href="./考研🤑/学习/数学/高数/26倾角-导函数-斜率" class="internal alias" data-slug="考研🤑/学习/数学/高数/26倾角-导函数-斜率">26倾角-导函数-斜率</a></li>
+<li><a href="./考研🤑/学习/数学/高数/27曲线上的切线" class="internal alias" data-slug="考研🤑/学习/数学/高数/27曲线上的切线">27曲线上的切线</a></li>
+<li><a href="./考研🤑/学习/数学/高数/29三角函数高次幂" class="internal alias" data-slug="考研🤑/学习/数学/高数/29三角函数高次幂">29三角函数高次幂</a></li>
+<li><a href="./考研🤑/学习/数学/高数/30多元函数求极值的三种类型-Δ判别法" class="internal alias" data-slug="考研🤑/学习/数学/高数/30多元函数求极值的三种类型-Δ判别法">30多元函数求极值的三种类型-Δ判别法</a></li>
+<li><a href="./考研🤑/学习/数学/高数/31证明题工具整理" class="internal alias" data-slug="考研🤑/学习/数学/高数/31证明题工具整理">31证明题工具整理</a></li>
+<li><a href="./考研🤑/学习/数学/高数/32常见常用图形体积计算公式" class="internal alias" data-slug="考研🤑/学习/数学/高数/32常见常用图形体积计算公式">32常见常用图形体积计算公式</a></li>
+<li><a href="./考研🤑/学习/数学/高数/33奇变偶不变-符号看象限" class="internal alias" data-slug="考研🤑/学习/数学/高数/33奇变偶不变-符号看象限">33奇变偶不变-符号看象限</a></li>
+<li><a href="./考研🤑/学习/数学/高数/34对于轮换对称性与普通y=x对称性的进一步认识" class="internal alias" data-slug="考研🤑/学习/数学/高数/34对于轮换对称性与普通y=x对称性的进一步认识">34对于轮换对称性与普通y=x对称性的进一步认识</a></li>
+<li><a href="./考研🤑/学习/数学/高数/35对充分性必要性的一些思考总结" class="internal alias" data-slug="考研🤑/学习/数学/高数/35对充分性必要性的一些思考总结">35对充分性必要性的一些思考总结</a></li>
+<li><a href="./考研🤑/学习/数学/高数/36李林卷一t18与卷二t19引发的关于全微分的进一步认识" class="internal alias" data-slug="考研🤑/学习/数学/高数/36李林卷一t18与卷二t19引发的关于全微分的进一步认识">36李林卷一t18与卷二t19引发的关于全微分的进一步认识</a></li>
+<li><a href="./考研🤑/学习/数学/高数/37选择题技巧——充分必要性-命题与逆命题仅一个正确的规律" class="internal alias" data-slug="考研🤑/学习/数学/高数/37选择题技巧——充分必要性-命题与逆命题仅一个正确的规律">37选择题技巧——充分必要性-命题与逆命题仅一个正确的规律</a></li>
+<li><a href="./考研🤑/学习/数学/高数/38导数定义法-用于分段点处" class="internal alias" data-slug="考研🤑/学习/数学/高数/38导数定义法-用于分段点处">38导数定义法-用于分段点处</a></li>
+<li><a href="./考研🤑/学习/数学/高数/二元函数根号下xy的绝对值与一元函数根号下x的平方" class="internal alias" data-slug="考研🤑/学习/数学/高数/二元函数根号下xy的绝对值与一元函数根号下x的平方">二元函数根号下xy的绝对值与一元函数根号下x的平方</a></li>
+<li><a href="./考研🤑/学习/数学/高数/二重积分整体换元(雅可比行列式)与拆成累次积分换元" class="internal alias" data-slug="考研🤑/学习/数学/高数/二重积分整体换元(雅可比行列式)与拆成累次积分换元">二重积分整体换元(雅可比行列式)与拆成累次积分换元</a></li>
+<li><a href="./考研🤑/学习/数学/高数/分数的阶乘（Γ函数）" class="internal alias" data-slug="考研🤑/学习/数学/高数/分数的阶乘（Γ函数）">分数的阶乘（Γ函数）</a></li>
+<li><a href="./考研🤑/学习/数学/高数/积分等式与不等式问题公式汇总" class="internal alias" data-slug="考研🤑/学习/数学/高数/积分等式与不等式问题公式汇总">积分等式与不等式问题公式汇总</a></li>
+<li><a href="./考研🤑/学习/数学/高数/基础30讲l第0讲零基础l命题" class="internal alias" data-slug="考研🤑/学习/数学/高数/基础30讲l第0讲零基础l命题">基础30讲l第0讲零基础l命题</a></li>
+<li><a href="./考研🤑/学习/数学/高数/进度安排" class="internal alias" data-slug="考研🤑/学习/数学/高数/进度安排">进度安排</a></li>
+<li><a href="./考研🤑/学习/数学/高数/三种'换元'" class="internal alias" data-slug="考研🤑/学习/数学/高数/三种'换元'">三种’换元’</a></li>
+<li><a href="./考研🤑/学习/数学/高数/数二数列考频难度整理与压缩映射方法" class="internal alias" data-slug="考研🤑/学习/数学/高数/数二数列考频难度整理与压缩映射方法">数二数列考频难度整理与压缩映射方法</a></li>
+<li><a href="./考研🤑/学习/数学/高数/数列相关公式" class="internal alias" data-slug="考研🤑/学习/数学/高数/数列相关公式">数列相关公式</a></li>
+<li><a href="./考研🤑/学习/数学/高数/特殊经典函数1-双曲正弦余弦反双曲正弦余弦" class="internal alias" data-slug="考研🤑/学习/数学/高数/特殊经典函数1-双曲正弦余弦反双曲正弦余弦">特殊经典函数1-双曲正弦余弦反双曲正弦余弦</a></li>
+<li><a href="./考研🤑/学习/数学/高数/向量or点坐标点积" class="internal alias" data-slug="考研🤑/学习/数学/高数/向量or点坐标点积">向量or点坐标点积</a></li>
+<li><a href="./考研🤑/学习/数学/高数/一元函数极值点与拐点的第三充分条件" class="internal alias" data-slug="考研🤑/学习/数学/高数/一元函数极值点与拐点的第三充分条件">一元函数极值点与拐点的第三充分条件</a></li>
+<li><a href="./考研🤑/学习/数学/高数/预判偏导函数是否存在" class="internal alias" data-slug="考研🤑/学习/数学/高数/预判偏导函数是否存在">预判偏导函数是否存在</a></li>
+<li><a href="./考研🤑/学习/数学/高数/Round-u与du" class="internal alias" data-slug="考研🤑/学习/数学/高数/Round-u与du">Round u与du</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">线性代数</span><span class="dir-count">38 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/数学/线性代数/0.0线代-十大核心操作流" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/0.0线代-十大核心操作流">0.0线代-十大核心操作流</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/0.1特值法" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/0.1特值法">0.1特值法</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/0.2零碎但重要知识点汇总" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/0.2零碎但重要知识点汇总">0.2零碎但重要知识点汇总</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/0.3四种对角化" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/0.3四种对角化">0.3四种对角化</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/1.公式AB的行列式等于A的行列式乘与B的行列式的理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/1.公式AB的行列式等于A的行列式乘与B的行列式的理解">1.公式AB的行列式等于A的行列式乘与B的行列式的理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/2.建立在1.基础上对公式k倍矩阵A的行列式等于k的n次幂倍的A的行列式与行列式与矩阵数乘差异的理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/2.建立在1.基础上对公式k倍矩阵A的行列式等于k的n次幂倍的A的行列式与行列式与矩阵数乘差异的理解">2.建立在1.基础上对公式k倍矩阵A的行列式等于k的n次幂倍的A的行列式与行列式与矩阵数乘差异的理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/3对角矩阵与上下三角矩阵的运算" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/3对角矩阵与上下三角矩阵的运算">3对角矩阵与上下三角矩阵的运算</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/4（自高数迁移而来）矩阵交换律与结合律" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/4（自高数迁移而来）矩阵交换律与结合律">4（自高数迁移而来）矩阵交换律与结合律</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/4矩阵的基础运算加法运算利用增广矩阵求逆矩阵乘法运算" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/4矩阵的基础运算加法运算利用增广矩阵求逆矩阵乘法运算">4矩阵的基础运算加法运算利用增广矩阵求逆矩阵乘法运算</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/5矩阵的行列式相关规则" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/5矩阵的行列式相关规则">5矩阵的行列式相关规则</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/6A2=E或A2=A不能推出A=E" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/6A2=E或A2=A不能推出A=E">6A2=E或A2=A不能推出A=E</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/7矩阵的四大运算" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/7矩阵的四大运算">7矩阵的四大运算</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/8矩阵与向量的几何理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/8矩阵与向量的几何理解">8矩阵与向量的几何理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/9逆矩阵的理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/9逆矩阵的理解">9逆矩阵的理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/10实对称矩阵" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/10实对称矩阵">10实对称矩阵</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/11方程组与矩阵的对应关系" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/11方程组与矩阵的对应关系">11方程组与矩阵的对应关系</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/12对矩阵解方程组与结果向量的理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/12对矩阵解方程组与结果向量的理解">12对矩阵解方程组与结果向量的理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/13A伴随相关的两个充分不必要条件" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/13A伴随相关的两个充分不必要条件">13A伴随相关的两个充分不必要条件</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/14正定二次型究竟是什么" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/14正定二次型究竟是什么">14正定二次型究竟是什么</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/15二次型究竟是什么" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/15二次型究竟是什么">15二次型究竟是什么</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/16分块矩阵的行列式" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/16分块矩阵的行列式">16分块矩阵的行列式</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/17零矩阵" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/17零矩阵">17零矩阵</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/18方程组Ax=β的解的情况与可逆的联系" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/18方程组Ax=β的解的情况与可逆的联系">18方程组Ax=β的解的情况与可逆的联系</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/19等价-相似-合同的几何意义" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/19等价-相似-合同的几何意义">19等价-相似-合同的几何意义</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/20秩-行秩-列秩-行满秩-列满秩-满秩" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/20秩-行秩-列秩-行满秩-列满秩-满秩">20秩-行秩-列秩-行满秩-列满秩-满秩</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/21P-=P而P≠E的情况" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/21P-=P而P≠E的情况">21P-=P而P≠E的情况</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/22非齐次线性方程组与二阶常系数非齐次线性微分方程" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/22非齐次线性方程组与二阶常系数非齐次线性微分方程">22非齐次线性方程组与二阶常系数非齐次线性微分方程</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/23.1向量空间语言理解诸多性质" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/23.1向量空间语言理解诸多性质">23.1向量空间语言理解诸多性质</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/23向量空间语言" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/23向量空间语言">23向量空间语言</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/25.1基础解系与通解的进一步理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/25.1基础解系与通解的进一步理解">25.1基础解系与通解的进一步理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/25通解-基础解系-极大线性无关组--大题可能的三种问法与对应规范的回答格式" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/25通解-基础解系-极大线性无关组--大题可能的三种问法与对应规范的回答格式">25通解-基础解系-极大线性无关组—大题可能的三种问法与对应规范的回答格式</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/26线性方程组与向量的认识" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/26线性方程组与向量的认识">26线性方程组与向量的认识</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/27向量组等价-不等于-矩阵等价-与一些常见表述的解释" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/27向量组等价-不等于-矩阵等价-与一些常见表述的解释">27向量组等价-不等于-矩阵等价-与一些常见表述的解释</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/28（自高数迁移而来）r3-1=0则一个实根两个虚根" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/28（自高数迁移而来）r3-1=0则一个实根两个虚根">28（自高数迁移而来）r3-1=0则一个实根两个虚根</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/28关于化行最简在解非齐次线性方程组时的深入理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/28关于化行最简在解非齐次线性方程组时的深入理解">28关于化行最简在解非齐次线性方程组时的深入理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/29向量与基础解系的深入理解" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/29向量与基础解系的深入理解">29向量与基础解系的深入理解</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/30线性表出与解空间维数与包含关系的认识" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/30线性表出与解空间维数与包含关系的认识">30线性表出与解空间维数与包含关系的认识</a></li>
+<li><a href="./考研🤑/学习/数学/线性代数/31二次型的全面认识" class="internal alias" data-slug="考研🤑/学习/数学/线性代数/31二次型的全面认识">31二次型的全面认识</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-2">
+<summary><span class="dir-name">真题一刷总结</span><span class="dir-count">3 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/数学/真题一刷总结/2023" class="internal alias" data-slug="考研🤑/学习/数学/真题一刷总结/2023">2023</a></li>
+<li><a href="./考研🤑/学习/数学/真题一刷总结/前期" class="internal alias" data-slug="考研🤑/学习/数学/真题一刷总结/前期">前期</a></li>
+<li><a href="./考研🤑/学习/数学/真题一刷总结/忠告" class="internal alias" data-slug="考研🤑/学习/数学/真题一刷总结/忠告">忠告</a></li>
+</ul>
+</details>
+<ul>
+<li><a href="./考研🤑/学习/数学/答题卡规划" class="internal alias" data-slug="考研🤑/学习/数学/答题卡规划">答题卡规划</a></li>
+<li><a href="./考研🤑/学习/数学/大题第二问-基于-第一问" class="internal alias" data-slug="考研🤑/学习/数学/大题第二问-基于-第一问">大题第二问-基于-第一问</a></li>
+<li><a href="./考研🤑/学习/数学/记下笔记不等于记住" class="internal alias" data-slug="考研🤑/学习/数学/记下笔记不等于记住">记下笔记不等于记住</a></li>
+<li><a href="./考研🤑/学习/数学/命题与逆否命题" class="internal alias" data-slug="考研🤑/学习/数学/命题与逆否命题">命题与逆否命题</a></li>
+<li><a href="./考研🤑/学习/数学/数学真题规划与难度分布" class="internal alias" data-slug="考研🤑/学习/数学/数学真题规划与难度分布">数学真题规划与难度分布</a></li>
+<li><a href="./考研🤑/学习/数学/希腊字母表" class="internal alias" data-slug="考研🤑/学习/数学/希腊字母表">希腊字母表</a></li>
+<li><a href="./考研🤑/学习/数学/做题的正确姿势" class="internal alias" data-slug="考研🤑/学习/数学/做题的正确姿势">做题的正确姿势</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">英语</span><span class="dir-count">14 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/英语/1含有over或under的词汇大汇总" class="internal alias" data-slug="考研🤑/学习/英语/1含有over或under的词汇大汇总">1含有over或under的词汇大汇总</a></li>
+<li><a href="./考研🤑/学习/英语/2常见困难语言现象-插入-强调-换序" class="internal alias" data-slug="考研🤑/学习/英语/2常见困难语言现象-插入-强调-换序">2常见困难语言现象-插入-强调-换序</a></li>
+<li><a href="./考研🤑/学习/英语/3情绪+over" class="internal alias" data-slug="考研🤑/学习/英语/3情绪+over">3情绪+over</a></li>
+<li><a href="./考研🤑/学习/英语/4常见困难语言现象-避免重复用词" class="internal alias" data-slug="考研🤑/学习/英语/4常见困难语言现象-避免重复用词">4常见困难语言现象-避免重复用词</a></li>
+<li><a href="./考研🤑/学习/英语/词块1-以--fy结尾的词" class="internal alias" data-slug="考研🤑/学习/英语/词块1-以--fy结尾的词">词块1-以—fy结尾的词</a></li>
+<li><a href="./考研🤑/学习/英语/词块2-以--ize结尾的词" class="internal alias" data-slug="考研🤑/学习/英语/词块2-以--ize结尾的词">词块2-以—ize结尾的词</a></li>
+<li><a href="./考研🤑/学习/英语/词块3-以--ate结尾的词" class="internal alias" data-slug="考研🤑/学习/英语/词块3-以--ate结尾的词">词块3-以—ate结尾的词</a></li>
+<li><a href="./考研🤑/学习/英语/词块3-以--tive结尾的词" class="internal alias" data-slug="考研🤑/学习/英语/词块3-以--tive结尾的词">词块3-以—tive结尾的词</a></li>
+<li><a href="./考研🤑/学习/英语/翻译" class="internal alias" data-slug="考研🤑/学习/英语/翻译">翻译</a></li>
+<li><a href="./考研🤑/学习/英语/翻译题的被动句的禁忌" class="internal alias" data-slug="考研🤑/学习/英语/翻译题的被动句的禁忌">翻译题的被动句的禁忌</a></li>
+<li><a href="./考研🤑/学习/英语/个人背诵手册" class="internal alias" data-slug="考研🤑/学习/英语/个人背诵手册">个人背诵手册</a></li>
+<li><a href="./考研🤑/学习/英语/小作文" class="internal alias" data-slug="考研🤑/学习/英语/小作文">小作文</a></li>
+<li><a href="./考研🤑/学习/英语/英语定心" class="internal alias" data-slug="考研🤑/学习/英语/英语定心">英语定心</a></li>
+<li><a href="./考研🤑/学习/英语/作文-石雷鹏-功能句学习指南" class="internal alias" data-slug="考研🤑/学习/英语/作文-石雷鹏-功能句学习指南">作文-石雷鹏-功能句学习指南</a></li>
+</ul>
+</details>
+<details class="dir-tree dir-depth-1">
+<summary><span class="dir-name">政治</span><span class="dir-count">5 篇</span></summary>
+<ul>
+<li><a href="./考研🤑/学习/政治/大题抄材料-大牙" class="internal alias" data-slug="考研🤑/学习/政治/大题抄材料-大牙">大题抄材料-大牙</a></li>
+<li><a href="./考研🤑/学习/政治/导论部分“极高频易混选择题”" class="internal alias" data-slug="考研🤑/学习/政治/导论部分“极高频易混选择题”">导论部分“极高频易混选择题”</a></li>
+<li><a href="./考研🤑/学习/政治/十一月十号对昨日倦怠的反思" class="internal alias" data-slug="考研🤑/学习/政治/十一月十号对昨日倦怠的反思">十一月十号对昨日倦怠的反思</a></li>
+<li><a href="./考研🤑/学习/政治/政治试卷构成" class="internal alias" data-slug="考研🤑/学习/政治/政治试卷构成">政治试卷构成</a></li>
+<li><a href="./考研🤑/学习/政治/政治腿姐技巧" class="internal alias" data-slug="考研🤑/学习/政治/政治腿姐技巧">政治腿姐技巧</a></li>
+</ul>
+</details>
+</details></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-26" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#冲刺复习笔记" data-for="冲刺复习笔记">冲刺复习笔记</a></li><li class="depth-1"><a href="#目录结构" data-for="目录结构">目录结构</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="./postscript.js" type="module" data-persist="true"></script></html>

@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>6.第六章-图</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="6.第六章-图"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="6.第六章-图"/><meta name="twitter:description" content="图的基本概念 图的定义 图由顶点集V 边集E组成 |V|顶点数为n |E|边数为e 顶点集是非空集 图的基本概念与术语 有向图、无向图 &lt;弧尾，弧头> 弧尾 → 弧头 邻接 （v，w） 相互邻接 无向图的邻接矩阵为 对称矩阵，可以压缩为三角矩阵 有向图的邻接矩阵为 三角矩阵，则一定无环（可以使用拓扑序列重新排序来验证） 简单图、多重图 重复边 指向自己的边 考试中默认为简单图 完全图 全满的图 比连通图/强连通图更强 边的个数： 无向图：C_n^2=\frac{n(n-1)}{2} 有向图：A_n^2=n(n-1) 稠密图、稀疏图 边的个数 相对而言 顶点的度、入度、出度、有向树 ..."/><meta property="og:description" content="图的基本概念 图的定义 图由顶点集V 边集E组成 |V|顶点数为n |E|边数为e 顶点集是非空集 图的基本概念与术语 有向图、无向图 &lt;弧尾，弧头> 弧尾 → 弧头 邻接 （v，w） 相互邻接 无向图的邻接矩阵为 对称矩阵，可以压缩为三角矩阵 有向图的邻接矩阵为 三角矩阵，则一定无环（可以使用拓扑序列重新排序来验证） 简单图、多重图 重复边 指向自己的边 考试中默认为简单图 完全图 全满的图 比连通图/强连通图更强 边的个数： 无向图：C_n^2=\frac{n(n-1)}{2} 有向图：A_n^2=n(n-1) 稠密图、稀疏图 边的个数 相对而言 顶点的度、入度、出度、有向树 ..."/><meta property="og:image:alt" content="图的基本概念 图的定义 图由顶点集V 边集E组成 |V|顶点数为n |E|边数为e 顶点集是非空集 图的基本概念与术语 有向图、无向图 &lt;弧尾，弧头> 弧尾 → 弧头 邻接 （v，w） 相互邻接 无向图的邻接矩阵为 对称矩阵，可以压缩为三角矩阵 有向图的邻接矩阵为 三角矩阵，则一定无环（可以使用拓扑序列重新排序来验证） 简单图、多重图 重复边 指向自己的边 考试中默认为简单图 完全图 全满的图 比连通图/强连通图更强 边的个数： 无向图：C_n^2=\frac{n(n-1)}{2} 有向图：A_n^2=n(n-1) 稠密图、稀疏图 边的个数 相对而言 顶点的度、入度、出度、有向树 ..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J数据结构/6.第六章-图"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J数据结构/6.第六章-图"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="图的基本概念 图的定义 图由顶点集V 边集E组成 |V|顶点数为n |E|边数为e 顶点集是非空集 图的基本概念与术语 有向图、无向图 &lt;弧尾，弧头> 弧尾 → 弧头 邻接 （v，w） 相互邻接 无向图的邻接矩阵为 对称矩阵，可以压缩为三角矩阵 有向图的邻接矩阵为 三角矩阵，则一定无环（可以使用拓扑序列重新排序来验证） 简单图、多重图 重复边 指向自己的边 考试中默认为简单图 完全图 全满的图 比连通图/强连通图更强 边的个数： 无向图：C_n^2=\frac{n(n-1)}{2} 有向图：A_n^2=n(n-1) 稠密图、稀疏图 边的个数 相对而言 顶点的度、入度、出度、有向树 ..."/><meta name="generator" content="Quartz"/><link href="../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="考研🤑/学习/408/J数据结构/6.第六章-图"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-100"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-100" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/">考研🤑</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/">学习</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/J数据结构/">J数据结构</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>6.第六章 图</a></div></nav><h1 class="article-title">6.第六章-图</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:32.824Z">2026年12月12日</time><span>23分钟阅读</span></p></div></div><article class="popover-hint"><h2 id="图的基本概念">图的基本概念<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#图的基本概念" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="图的定义">图的定义<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#图的定义" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>图由顶点集V 边集E组成</li>
+<li>|V|顶点数为n  |E|边数为e</li>
+<li>顶点集是非空集</li>
+</ul>
+<h3 id="图的基本概念与术语">图的基本概念与术语<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#图的基本概念与术语" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>有向图、无向图
+<ul>
+<li>&lt;弧尾，弧头></li>
+<li>弧尾 → 弧头</li>
+<li>邻接</li>
+<li>（v，w）</li>
+<li>相互邻接</li>
+<li>无向图的邻接矩阵为 对称矩阵，可以压缩为三角矩阵</li>
+<li>有向图的邻接矩阵为 三角矩阵，则一定无环（可以使用拓扑序列重新排序来验证）</li>
+</ul>
+</li>
+<li>简单图、多重图
+<ul>
+<li>重复边</li>
+<li>指向自己的边</li>
+<li>考试中默认为简单图</li>
+</ul>
+</li>
+<li>完全图
+<ul>
+<li>全满的图</li>
+<li>比连通图/强连通图更强</li>
+<li>边的个数：
+<ul>
+<li>无向图：<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0611em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.453em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.355em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.01em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">2</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.485em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span><span class="mclose mtight">)</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></li>
+<li>有向图：<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0611em;vertical-align:-0.247em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">n</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span></span></span></span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>稠密图、稀疏图
+<ul>
+<li>边的个数</li>
+<li>相对而言</li>
+</ul>
+</li>
+<li>顶点的度、入度、出度、有向树
+<ul>
+<li>顶点的度
+<ul>
+<li>无向图中
+<ul>
+<li>依附于顶点的边的数量 TD(v)</li>
+</ul>
+</li>
+<li>有向图中
+<ul>
+<li>出度：以顶点为尾（起始）的边 OD(v)</li>
+<li>入度：以顶点为头（终点）的边 ID(v)</li>
+<li>顶点的度：出度 + 入度 TD(V)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>有向与无向图中，所有顶点的度之和 为 边数 的 两倍</li>
+<li>有向图中，所有顶点的 入度之和 = 出度之和 = 边数</li>
+<li>有向树：一个顶点入度为0，其余顶点入度为1 的 有向图</li>
+</ul>
+</li>
+<li>路径
+<ul>
+<li>路径：顶点序列</li>
+<li>路径长度、距离 与 回路
+<ul>
+<li>路径长度：路径所含边的数量</li>
+<li><span class="ftc-color ftc-color-red">距离</span>：两顶点间 最短 的 路径长度，不存在路径则距离为 ∞</li>
+<li>回路（又叫 环）：第一个与最后一个顶点相同 的 路径</li>
+</ul>
+</li>
+<li>简单路径、简单回路
+<ul>
+<li>顶点不重复的 路径</li>
+<li>除始末两顶点 顶点不重复的回路</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>边的权、网、带权路径长度
+<ul>
+<li>边的权值</li>
+<li>网（又叫 带权图）：边有权 的 图</li>
+<li>路径上 所有边的 权值之和</li>
+</ul>
+</li>
+<li>子图
+<ul>
+<li>无向图中
+<ul>
+<li>连通、连通图、连通分量
+<ul>
+<li>连通：v、w间有路径</li>
+<li>连通图：任意两顶点连通 （最少 n-1 条边）</li>
+<li>连通分量：极大连通子图
+<ul>
+<li>对于 连通图，连通分量就是它自身</li>
+<li>对于 非连通图
+<ul>
+<li>连通分量有多个</li>
+<li>一个 度为0 的顶点也是一个连通分量（极大连通子图）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>有向图中
+<ul>
+<li>强连通、强连通图、强连通分量
+<ul>
+<li>强连通图：v、w与w、v都有路径 （最少 n条边）</li>
+<li>极大强连通子图</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>生成树、生成森林
+<ul>
+<li>虽然叫生成树，但不是树，不用遵循树的形态</li>
+<li>包含所有顶点的 极小连通子图
+<ul>
+<li>n个顶点 必有（n-1）条边</li>
+<li>加一条边 形成环</li>
+<li>减一条边 不再连通</li>
+</ul>
+</li>
+<li>非连通图 形成 生成森林</li>
+<li>通常默认针对无向连通图讨论。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>错题
+<ul>
+<li>n-1 条边才可能连通</li>
+<li>n条边一定有环</li>
+</ul>
+</li>
+</ul>
+<h2 id="图的存储与基本操作">图的存储与基本操作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#图的存储与基本操作" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="存储方式">存储方式<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#存储方式" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="邻接矩阵法">邻接矩阵法<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#邻接矩阵法" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>一个一维数组存储顶点信息</li>
+<li>一个二维数组存储边的信息(各顶点间的邻接关系)-邻接矩阵</li>
+<li>对于无向图的邻接矩阵
+<ul>
+<li>常采用三角矩阵的空间压缩方式-无向图的邻接矩阵为对称矩阵</li>
+<li>（上三角矩阵 指 下三角区与主对角线为常量，上三角区有的有有的没有）</li>
+</ul>
+</li>
+<li>对于有向图的邻接矩阵
+<ul>
+<li>若可以以有序的拓扑排序排列邻接矩阵，则该有向图的邻接矩阵为 三角矩阵</li>
+</ul>
+</li>
+<li>对于图 G的邻接表 A，<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord"><span class="mord mathnormal">A</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 中 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mopen">[</span><span class="mord mathnormal">i</span><span class="mclose">]</span><span class="mopen">[</span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span><span class="mclose">]</span></span></span></span> 的值为从顶点 i 到顶点 j 的长度n的路径数量
+<ul>
+<li>由此可以通过 矩阵乘法 来 获得 任意两顶点间的长度为n的路径的数量</li>
+<li>A初始为1和∞</li>
+</ul>
+</li>
+<li>适合判断 两顶点 间是否有边</li>
+<li>不适合统计边的数量</li>
+<li>适用于稠密图</li>
+</ul>
+<h4 id="邻接表法">邻接表法<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#邻接表法" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>顶点表结点 - 边表结点</li>
+<li>n个存储每个顶点的边的头指针的 边表</li>
+<li>一个存储各个 顶点信息 的与各顶点 边表 的顺序存储表</li>
+<li>类似于树的孩子表示法</li>
+<li>对于 有向图，边表中是以 顶点为尾的弧</li>
+<li>于是对于有向图 有 逆邻接表 边表中是以 顶点为头的弧</li>
+<li>图G的邻接表不唯一（边表中各边的次序不唯一），由此牵扯出很多 不唯一</li>
+<li>适用于 稀疏图</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>邻接矩阵与邻接表的对比</th><th>邻接矩阵</th><th>邻接表</th></tr></thead><tbody><tr><td>查找邻接点</td><td>需要扫描对应整行</td><td>只需要遍历对应边表</td></tr><tr><td>统计 度</td><td>-</td><td>入度统计困难</td></tr><tr><td>删除顶点</td><td>更困难</td><td>-</td></tr><tr><td>遍历时的 空间复杂度</td><td>O(|V|)</td><td>O(|V|)</td></tr><tr><td>遍历时的 时间复杂度</td><td>O(<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∥</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∥</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>)</td><td>O(|V|+|E|)<br/></td></tr></tbody></table></div>
+<h4 id="十字链表">十字链表<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#十字链表" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>弧结点 - 顶点结点</li>
+<li>弧结点 指向弧头相同的下一条弧、弧尾相同的下一条弧</li>
+<li>顶点结点 指向 以此尾的第一条弧、以此为头的第一条弧</li>
+<li>仅适用于 有向图</li>
+</ul>
+<h4 id="邻接多重表">邻接多重表<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#邻接多重表" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>边结点 - 顶点结点</li>
+<li>ij 的边结点 指向依附于 i顶点的下一条边 、j顶点的下一条边</li>
+<li>顶点结点 指向依附于此顶点的第一条边</li>
+<li>解决 邻接矩阵 空间复杂度高的问题</li>
+<li>仅适用于 无向图</li>
+</ul>
+<p>（p206有以上的总结对比图）</p>
+<hr/>
+<h4 id="典型错题">典型错题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#典型错题" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>主对角线上：主对角线上的元素 而不是 上三角区的元素</li>
+</ul>
+<h3 id="基础操作">基础操作<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基础操作" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>操作名称</th><th>功能</th></tr></thead><tbody><tr><td>FirstNeighbor(G,v)</td><td>寻找图G中顶点V的第一个邻接点</td></tr><tr><td>NextNeighbor(G,v,w)</td><td>寻找图G中顶点V除w外的 下一个邻接点</td></tr></tbody></table></div>
+<h2 id="图的遍历">图的遍历<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#图的遍历" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>树是一种特殊的图，但图的遍历需要考虑 回路 问题
+通常设置 辅助数组visited[]来标记顶点是否已经被访问
+图的遍历在树的遍历的基础上 增加了辅助数组 且没有了有关 根 的讨论</p>
+<h3 id="广度优先算法-bfs">广度优先算法 BFS<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#广度优先算法-bfs" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>类似于 树的层次遍历 借助于 队列 FIFO</li>
+<li>从起始顶点v出发，访问v的全部邻接顶点；再从被访问过的顶点出发，重复以上过程；若还有未被访问的顶点，继续重复以上过程；</li>
+<li>prim最小生成树与Dijkstra单源最短路径都是类似思想</li>
+<li>BFS可以解决非带权图的单源最短路径（最小生成树，源顶点与其余顶点为最短路径长度）</li>
+<li>BFS是拓扑序列的基础</li>
+<li>所经过的边与顶点形成 广度优先生成树 （极小连通子图）</li>
+</ul>
+<h3 id="深度优先算法-dfs">深度优先算法 DFS<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#深度优先算法-dfs" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>类似于树的先根遍历 借助于 栈 LIFO</li>
+<li>访问起始顶点v，然后访问v的第一个未访问的邻接顶点，重复以上过程；直到无法继续向下访问，则回退后重复以上过程（ 递归 返回）</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>-</th><th>BFS</th><th>DFS</th></tr></thead><tbody><tr><td>邻接矩阵 的遍历序列</td><td>唯一</td><td>唯一</td></tr><tr><td>邻接表 的遍历序列</td><td>不唯一</td><td>不唯一</td></tr><tr><td>检查回路</td><td>需要变形为拓扑排序状态</td><td>天生可以（次序）</td></tr><tr><td>无向图连通分量</td><td>连通分量数=调用次数</td><td>连通分量数=调用次数</td></tr></tbody></table></div>
+<h3 id="典型错题-1">典型错题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#典型错题-1" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>有向图不存在回路，如果不设置 访问标志位 ，也可能在遍历中被访问两次</li>
+</ul>
+<h2 id="图的应用">图的应用<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#图的应用" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>最小生成树 MST （最小总权值的 生成树(极小连通通量)(可能不唯一但总权值唯一为最小值)——最小生成树仅保证图的总权值最低，不能保证图中顶点的路径长度最短（无论是否带权）
+<ul>
+<li>prime 普里姆算法
+<ul>
+<li>任取一点加入树T，后选择离树T距离最近的 顶点 加入，重复以上过程直到全部加入</li>
+<li>以顶点的角度</li>
+<li>时间复杂度O(<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>)</li>
+<li>与边无关，适合边稠密图</li>
+</ul>
+</li>
+<li>Kruskal 克鲁斯卡尔算法
+<ul>
+<li>按照边权值由小到大的顺序依次加入树T，当 边 的两顶点都已在树中则 跳过，直到……</li>
+<li>以边的角度</li>
+<li>时间复杂度O(<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">o</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0359em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span><span class="mord">∣</span></span></span></span>)</li>
+<li>与顶点无关，适合边稀疏，顶点较多的图</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>最短路径 - 带权路径长度、最短路径
+<ul>
+<li>源头最短路径
+<ul>
+<li>广度优先算法 BFS
+<ul>
+<li>仅适用于非带权图 或权值全部为1的图</li>
+<li>广度优先树的层次 体现 了各顶点距源顶点的最短路径</li>
+</ul>
+</li>
+<li>迪杰斯特拉算法 Dijkstra算法
+<ul>
+<li>确定源顶点之后，将距离源顶点最近的顶点J加入集合S（已找到最短路径），然后重复松弛操作——将相较于距离源顶点 距离J更近的 顶点K加入到集合S，没有则回退到上一个顶点。直到所有顶点加入到集合S中</li>
+<li>每次加入集合S一个顶点（锁定一个顶点）；由加入的顶点为继，更新整个dist数组（多个数据）</li>
+<li>类似普里姆算法 prime</li>
+<li>final[] 标记是否已经找到最短路径（是否已经加入集合S）</li>
+<li>dist[] 存储每个顶点到源顶点当前的最短路径长度</li>
+<li>path[] 存储每个顶点的最短路径的前驱顶点</li>
+<li>时间复杂度 O(<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span>)</li>
+<li>不适用于 负权边（基于贪心算法）</li>
+<li>prime算法适用带权无向图，而迪杰斯特拉算法适用于带权无向图与带权有向图</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>两顶点间最短路径
+<ul>
+<li>弗洛伊德算法 Floyd算法
+<ul>
+<li>用二维表记录任意两点间的最短路径长度，然后依次以各顶点为中间顶点，更新表格</li>
+<li>时间复杂度 O(<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span>)</li>
+</ul>
+</li>
+<li>也可以 迪杰斯特拉算法 Dijkstra算法重复|v|次，</li>
+<li>时间复杂度依旧是O(<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span>)</li>
+<li>不适用于负权值成环的图（无限减小，无最短路径）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>有向无环图 DAG图
+<ul>
+<li>适用于算数表达式</li>
+<li>优化-操作数只写一次-相同操作数的操作符直接合并-节约存储空间</li>
+<li>各操作数写在底层（都只写一次）- 按照各操作符的运算顺序依次加入到算术表达式的DAG图中 - 合并具有相同操作数的操作符</li>
+</ul>
+</li>
+<li>除<span class="ftc-color ftc-color-red">动态规划思想</span>的弗洛伊德算法外都是<span class="ftc-color ftc-color-red">贪心算法</span>(局部最优到整体最优)</li>
+<li>AOV网-顶点代表活动-无权值
+<ul>
+<li>拓扑排序 （先后次序）
+<ul>
+<li>选择没有前驱（入度为0）的顶点并输出（多个则随机选择） -》 删除选择的结点以及以它为起点的边 -》 重复以上过程 -》两个结局
+<ul>
+<li>AOV网为空————结束</li>
+<li>找不到入度为0的顶点————有向图有环</li>
+</ul>
+</li>
+<li>一般的拓扑排序（基于BFS，增加入度表）</li>
+<li>基于DFS的拓扑排序（DFS天生有次序）</li>
+<li>拓扑排序唯一 则 存在哈密顿路径</li>
+<li>根据拓扑排序结果对 顶点重新编号，新邻接矩阵为上三角矩阵</li>
+<li>反过来说 如果一个图的邻接矩阵可以通过顶点重新编号成为 上三角矩阵，则该图为有向无环图</li>
+</ul>
+</li>
+<li>逆拓扑排序：选择没有后继的顶点并输出之……</li>
+</ul>
+</li>
+<li>AOE网-边代表活动、顶点代表事件-有权值
+<ul>
+<li>通常 仅有一个 入度为0的顶点——开始顶点（源点）</li>
+<li>仅有一个 出度为0的顶点——结束顶点（汇点）</li>
+</ul>
+</li>
+</ul>
+<blockquote class="callout danger" data-callout="danger">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>注意，关键路径的讨论是建立在每个边（活动）都必须发生的基础上，与之前一致学习的最短路径、最小生成树完全不同。关键路径就是带权路径长度最大的路径 </p></div>
+                  
+                </div>
+</blockquote>
+<ul>
+<li>关键路径-关键活动
+<ul>
+<li>AOE网中有些活动可以同时进行，最优情况下的权值和最高的路径——关键路径</li>
+<li>关键路径上的活动——关键活动</li>
+<li>整个工程的完成时间由关键路径的长度绝定</li>
+<li>Ve(k)——事件k发生的最早时间early</li>
+<li>Vl(k)——事件k发生的最迟时间last——不推迟整个工程的总完成时间</li>
+<li>e(i)——活动i发生的最早时间early</li>
+<li>l(i)——活动i发生的最迟时间early</li>
+<li>l(i)=e(i)——时间余量</li>
+<li>一个事件的最迟发生时间
+<ul>
+<li>= 后面的活动的最迟发生时间</li>
+<li>= 下一个事件的最迟发生时间 - 之间活动的权值（耗时）</li>
+</ul>
+</li>
+<li>关键路径可能不止一条，加快所有关键路径上共有的关键活动（公共关键活动）一定可以缩短工期（虽然缩短过多确实可能导致 关键路径 转移）</li>
+</ul>
+</li>
+</ul>
+<hr/>
+<ul>
+<li>典型错题
+<ul>
+<li>拓扑排序算法中暂存入度为0的顶点，既可以使用栈又可以使用队列</li>
+<li>若有向图的拓扑排序序列唯一，则图中各顶点的入度出度也 不一定 都为1</li>
+<li>若有向图的拓扑排序序列唯一，也不能确定图，可以在哈密顿路径的基础上，任意添加不影响先后次序的弧</li>
+</ul>
+</li>
+</ul>
+<h2 id="典型集合">典型集合<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#典型集合" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="判环">判环<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#判环" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th><strong>算法</strong></th><th><strong>有向图 (Directed)</strong></th><th><strong>无向图 (Undirected)</strong></th></tr></thead><tbody><tr><td><strong>拓扑排序</strong></td><td><strong>核心手段</strong>。入度减不到 0 则有环。</td><td><strong>不存在</strong>。不适用无向图。</td></tr><tr><td><strong>DFS (深度优先)</strong></td><td>天生为了防止重复访问，有判环的能力</td><td>天生为了防止重复访问，有判环的能力</td></tr><tr><td><strong>BFS (广度优先)</strong></td><td><strong>不能直接判</strong>。必须变形为 拓扑算法（增加入度表）</td><td><strong>能</strong>。加一个 <code>parent</code> 数组记录父节点即可。</td></tr><tr><td><strong>最短路径算法</strong></td><td>允许 有环-不能判别</td><td>-</td></tr></tbody></table></div>
+<h4 id="答题中-">答题中 ：<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#答题中-" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>拓扑序列、DFS 最能 判环
+BFS 不一定能 判环
+最短路径算法 一定不能 判环</p>
+<h3 id="拓扑排序序列问题">拓扑排序序列问题<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#拓扑排序序列问题" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>数量问题 ————》一般不是很多，一定要都写出来对比，防止重复</li>
+<li>关键路径长度问题——》如果要绘图一定要画大点，细细推算最优解下权值和最大的路径（不要列表一点点算）</li>
+<li>若一个有向图具有<strong>有序</strong>的拓扑排序序列，则它的邻接矩阵必定是 三角矩阵（有序≠唯一，指有次序）（若非有序 则为一般矩阵）</li>
+</ul>
+<h3 id="生成树有向树树的辨析">生成树、有向树、树的辨析<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#生成树有向树树的辨析" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>
+<ul>
+<li>总的逻辑关系
+<ul>
+<li><strong>图 (Graph) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">⊃</span></span></span></span> 无向树 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">⊃</span></span></span></span> 生成树</strong></li>
+<li><strong>图 (Graph) <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">⊃</span></span></span></span> 有向图 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">⊃</span></span></span></span> 有向树 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4831em;"></span><span class="mrel">≈</span></span></span></span> 树 (数据结构)</strong></li>
+</ul>
+</li>
+<li>各概念的定义
+<ul>
+<li>图 (Graph)
+<ul>
+<li>最顶层的<strong>逻辑结构</strong>。</li>
+<li>只要有顶点集 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span></span></span></span> 和边集 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span></span></span> 即可。不限制连通性，不限制环路。</li>
+</ul>
+</li>
+<li>生成树
+<ul>
+<li>原图的一个<strong>极小连通子图</strong></li>
+<li>从原图中“挑选”出 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 个顶点和 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 条边，构成一棵无向树。</li>
+<li>通常默认针对无向连通图讨论</li>
+<li>通过 DFS 或 BFS 遍历可以得到。
+<ul>
+<li>BFS形成的叫广度优先生成树</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>最小生成树
+<ul>
+<li>仅针对于 有权无向连通图</li>
+<li>从中选出 n-1 条边 构成有权无向无环子图</li>
+<li>总权值最小的生成树</li>
+<li>不保证顶点间带权路径长度或路径长度最短</li>
+<li>最小生成树的方法 不能像 BFS或迪杰斯特拉算法一样得到顶点间最短带权路径长度或路径长度</li>
+</ul>
+</li>
+<li>有向树
+<ul>
+<li>有“<strong>结构层次</strong>”的有向图</li>
+<li><strong>定义</strong>：1 个入度为 0 的顶点（根），其余顶点入度均为 1。</li>
+<li><strong>逻辑</strong>：它实际上是把一棵无向树的边进行了“定向”，形成从根向下的流向。</li>
+</ul>
+</li>
+<li>树 (数据结构中常说的)
+<ul>
+<li><strong>本质</strong>：通常指<strong>有根有序树</strong>。</li>
+<li><strong>区别</strong>：
+<ul>
+<li>相对于图论中的树，它多了<strong>根 (Root)</strong> 的概念。</li>
+<li>且可以有 <strong>空树</strong> （注意不能有空图）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h3 id="迪杰斯特拉算法">迪杰斯特拉算法<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#迪杰斯特拉算法" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>每次加入集合S一个顶点（锁定一个顶点）；由加入的顶点为继，更新dist数组 </p></div>
+                  
+                </div>
+</blockquote>
+<h4 id="典型应用过程">典型应用过程<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#典型应用过程" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>S{1}
+S{1,3}
+S{1,3,4}
+S{1,3,4,2}</p>
+<p>dist<code>[12,6,31] dist</code>[9,(6),7]
+dist<code>[8,(6),(7)] dist</code>[(8),(6),(7)]
+（）表示对应的顶点进入集合S，dist已确定是锁定为最小，不再更新</p>
+<h3 id="邻接矩阵">邻接矩阵<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#邻接矩阵" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>在邻接矩阵相关题目中，以下表述需要分清</p>
+<ul>
+<li>
+<p><strong>主对角线上</strong>：指的是 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6595em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span> 的位置，即 <code>A[0][0], A[1][1], ..., A[n-1][n-1]</code>。</p>
+</li>
+<li>
+<p><strong>主对角线以上（上三角）</strong>：指 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">&lt;</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span> 的所有位置。</p>
+</li>
+<li>
+<p><strong>主对角线以下（下三角）</strong>：指 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6986em;vertical-align:-0.0391em;"></span><span class="mord mathnormal">i</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.854em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.05724em;">j</span></span></span></span> 的所有位置。</p>
+</li>
+</ul>
+<p>经典表述：有向图中，主对角线以上数据均是0 -》 只有&lt;i,j> 没有&lt;j,i> -》 无环 -》DAG图 -》 可以拓扑排序 -》拓扑排序不一定唯一</p>
+<h3 id="dfs的具体实现">DFS的具体实现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#dfs的具体实现" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<h4 id="递归实现">递归实现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#递归实现" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>进入递归</li>
+<li>访问并标记</li>
+<li>判断visted[]并递归访问全部没有被访问过的邻接顶点</li>
+<li>退出递归</li>
+<li>本质上是调用系统栈</li>
+<li>系统栈一般仅十几MB，较小</li>
+<li>但代码简洁，符合人类直觉</li>
+<li>进入函数时访问并标记</li>
+</ul>
+<h4 id="非递归实现">非递归实现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#非递归实现" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li>第一个顶点判断visted[]  后压入栈中</li>
+<li>第一个顶点出栈并判断visted[],没被访问过则 标记并访问</li>
+<li>第一个顶点的邻接顶点全部入栈</li>
+<li>弹出栈顶顶点，并判断visted[],没被访问过则 标记、访问、压入该顶点的邻接顶点</li>
+<li>重复以上过程，直到栈空</li>
+<li>检查visted[],并重复以上操作，直到全部被访问</li>
+<li>顶点入栈出栈都要判断visted[]，是为了实现深层的顶点先访问，否则就变成了BFS</li>
+<li>本质上手动维护一个 栈</li>
+<li>调用堆空间</li>
+<li>操作较复杂</li>
+<li>在出栈时判断、标记并访问</li>
+<li>由深到浅，与递归实现逆序</li>
+</ul>
+<h4 id="dfs与拓扑排序">DFS与拓扑排序<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#dfs与拓扑排序" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>无论递归DFS与非递归DFS，DFS输出的都不一定是拓扑排序序列
+（因为不能保证输出的顶点没有另一个 弧相连）</p>
+<p>只有 把递归DFS的访问放到 退出递归前（相对的是进入递归时），才可以一定得到逆拓扑排序序列
+（因为先输出的一定是拓扑最深层的顶点，保证了次序在后面的顶点先输出——逆拓扑排序）</p></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-34" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#图的基本概念" data-for="图的基本概念">图的基本概念</a></li><li class="depth-1"><a href="#图的定义" data-for="图的定义">图的定义</a></li><li class="depth-1"><a href="#图的基本概念与术语" data-for="图的基本概念与术语">图的基本概念与术语</a></li><li class="depth-0"><a href="#图的存储与基本操作" data-for="图的存储与基本操作">图的存储与基本操作</a></li><li class="depth-1"><a href="#存储方式" data-for="存储方式">存储方式</a></li><li class="depth-1"><a href="#基础操作" data-for="基础操作">基础操作</a></li><li class="depth-0"><a href="#图的遍历" data-for="图的遍历">图的遍历</a></li><li class="depth-1"><a href="#广度优先算法-bfs" data-for="广度优先算法-bfs">广度优先算法 BFS</a></li><li class="depth-1"><a href="#深度优先算法-dfs" data-for="深度优先算法-dfs">深度优先算法 DFS</a></li><li class="depth-1"><a href="#典型错题" data-for="典型错题">典型错题</a></li><li class="depth-0"><a href="#图的应用" data-for="图的应用">图的应用</a></li><li class="depth-0"><a href="#典型集合" data-for="典型集合">典型集合</a></li><li class="depth-1"><a href="#判环" data-for="判环">判环</a></li><li class="depth-1"><a href="#拓扑排序序列问题" data-for="拓扑排序序列问题">拓扑排序序列问题</a></li><li class="depth-1"><a href="#生成树有向树树的辨析" data-for="生成树有向树树的辨析">生成树、有向树、树的辨析</a></li><li class="depth-1"><a href="#迪杰斯特拉算法" data-for="迪杰斯特拉算法">迪杰斯特拉算法</a></li><li class="depth-1"><a href="#邻接矩阵" data-for="邻接矩阵">邻接矩阵</a></li><li class="depth-1"><a href="#dfs的具体实现" data-for="dfs的具体实现">DFS的具体实现</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../../postscript.js" type="module" data-persist="true"></script></html>

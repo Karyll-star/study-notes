@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>1基本分页式与请求式（虚拟）分页式存储管理的区别</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="1基本分页式与请求式（虚拟）分页式存储管理的区别"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="1基本分页式与请求式（虚拟）分页式存储管理的区别"/><meta name="twitter:description" content="在操作系统的内存管理中，“分页”与“虚拟化”是绝对的核心。很多初学者在复习操作系统或面试时，不仅容易混淆基本分页（纯分页）与虚拟分页（请求分页）这两种存储管理方式，更容易把它们对应的“逻辑内存”与“虚拟内存”这两个术语当成一回事。 今天这篇文章，我们就结合它们底层的地址转换机制与术语体系，搞清楚这两者之间的本质区别与演进关系。 一、核心思想：从“全员就位”到“按需入座” FTC_OPEN:red两者的第一个、也是最根本的区别，在于是否要求进程的全部页面一次性装入内存。FTC_CLOSE 1."/><meta property="og:description" content="在操作系统的内存管理中，“分页”与“虚拟化”是绝对的核心。很多初学者在复习操作系统或面试时，不仅容易混淆基本分页（纯分页）与虚拟分页（请求分页）这两种存储管理方式，更容易把它们对应的“逻辑内存”与“虚拟内存”这两个术语当成一回事。 今天这篇文章，我们就结合它们底层的地址转换机制与术语体系，搞清楚这两者之间的本质区别与演进关系。 一、核心思想：从“全员就位”到“按需入座” FTC_OPEN:red两者的第一个、也是最根本的区别，在于是否要求进程的全部页面一次性装入内存。FTC_CLOSE 1."/><meta property="og:image:alt" content="在操作系统的内存管理中，“分页”与“虚拟化”是绝对的核心。很多初学者在复习操作系统或面试时，不仅容易混淆基本分页（纯分页）与虚拟分页（请求分页）这两种存储管理方式，更容易把它们对应的“逻辑内存”与“虚拟内存”这两个术语当成一回事。 今天这篇文章，我们就结合它们底层的地址转换机制与术语体系，搞清楚这两者之间的本质区别与演进关系。 一、核心思想：从“全员就位”到“按需入座” FTC_OPEN:red两者的第一个、也是最根本的区别，在于是否要求进程的全部页面一次性装入内存。FTC_CLOSE 1."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J计算机操作系统/1基本分页式与请求式（虚拟）分页式存储管理的区别"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J计算机操作系统/1基本分页式与请求式（虚拟）分页式存储管理的区别"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="在操作系统的内存管理中，“分页”与“虚拟化”是绝对的核心。很多初学者在复习操作系统或面试时，不仅容易混淆基本分页（纯分页）与虚拟分页（请求分页）这两种存储管理方式，更容易把它们对应的“逻辑内存”与“虚拟内存”这两个术语当成一回事。 今天这篇文章，我们就结合它们底层的地址转换机制与术语体系，搞清楚这两者之间的本质区别与演进关系。 一、核心思想：从“全员就位”到“按需入座” FTC_OPEN:red两者的第一个、也是最根本的区别，在于是否要求进程的全部页面一次性装入内存。FTC_CLOSE 1."/><meta name="generator" content="Quartz"/><link href="../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="考研🤑/学习/408/J计算机操作系统/1基本分页式与请求式（虚拟）分页式存储管理的区别"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-117"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-117" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/">考研🤑</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/">学习</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/J计算机操作系统/">J计算机操作系统</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>1基本分页式与请求式（虚拟）分页式存储管理的区别</a></div></nav><h1 class="article-title">1基本分页式与请求式（虚拟）分页式存储管理的区别</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:32.850Z">2026年12月12日</time><span>13分钟阅读</span></p></div></div><article class="popover-hint"><p>在操作系统的内存管理中，“分页”与“虚拟化”是绝对的核心。很多初学者在复习操作系统或面试时，不仅容易混淆基本分页（纯分页）<strong>与</strong>虚拟分页（请求分页）<strong>这两种存储管理方式，更容易把它们对应的</strong>“逻辑内存”<strong>与</strong>“虚拟内存”这两个术语当成一回事。</p>
+<p>今天这篇文章，我们就结合它们底层的地址转换机制与术语体系，搞清楚这两者之间的本质区别与演进关系。</p>
+<h2 id="一核心思想从全员就位到按需入座">一、核心思想：从“全员就位”到“按需入座”<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一核心思想从全员就位到按需入座" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><span class="ftc-color ftc-color-red">两者的第一个、也是最根本的区别，在于<strong>是否要求进程的全部页面一次性装入内存</strong>。</span></p>
+<h3 id="1-基本分页实存管理的孤注一掷">1. 基本分页：实存管理的“孤注一掷”<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-基本分页实存管理的孤注一掷" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>基本分页属于传统的<strong>实存管理</strong>。在它看来，一个作业想要运行，就必须完整地待在物理内存里。</p>
+<ul>
+<li>
+<p><strong>一次性</strong>：作业在运行前，必须将所有的页面一次性全部装入内存。如果内存空间不够大，放不下这个作业，程序根本无法启动。</p>
+</li>
+<li>
+<p><strong>驻留性</strong>：作业装入内存后，在整个运行期间，所有的页面都会牢牢“钉”在内存中，直到程序运行结束。这就导致很多暂时用不到的数据也在白白占用宝贵的物理内存。</p>
+</li>
+</ul>
+<h3 id="2-虚拟分页虚存管理的精准调度">2. 虚拟分页：虚存管理的“精准调度”<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-虚拟分页虚存管理的精准调度" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>虚拟分页则是现代操作系统的基石，它基于<strong>局部性原理</strong>（时间局部性与空间局部性），属于<strong>虚存管理</strong>。</p>
+<ul>
+<li>
+<p><strong>多次性</strong>：作业不需要一次性全部装入。程序启动时，只需要把当前运行急需的几个页面装入内存即可，其余部分老老实实呆在硬盘（外存）里。</p>
+</li>
+<li>
+<p><strong>对换性</strong>：在运行过程中，如果发现需要的页面不在内存中，操作系统再动态地将页面调入；如果内存满了，就将暂时不用的页面换出到外存。</p>
+</li>
+</ul>
+<h2 id="二概念辩析逻辑内存-vs-虚拟内存">二、概念辩析：逻辑内存 vs. 虚拟内存<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二概念辩析逻辑内存-vs-虚拟内存" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>伴随着这两种管理方式，诞生了两个极易混淆的概念：“逻辑内存”与“虚拟内存”。<strong>它们并不是并列的对等术语，而是一层“包含与演进”的关系。</strong></p>
+<blockquote>
+<p><strong>核心结论：虚拟内存 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.5782em;vertical-align:-0.0391em;"></span><span class="mrel">⊂</span></span></span></span> 逻辑内存</strong></p>
+<p>虚拟内存是一种在逻辑内存的基础上，融入了“时空转换”和“逻辑扩容”特殊高级能力的逻辑内存。</p>
+</blockquote>
+<h3 id="1-基本分页式的逻辑内存地址转换的抽象">1. 基本分页式的“逻辑内存”：地址转换的抽象<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-基本分页式的逻辑内存地址转换的抽象" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>“逻辑内存”或“逻辑地址空间”是一个普适的底层概念。只要一个操作系统引入了地址转换机制（即 CPU 执行的地址和实际物理内存地址不一致），CPU 看到的那个从 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0</span></span></span></span> 开始编排的连续地址空间就叫<strong>逻辑内存</strong>。</p>
+<p>在基本分页中，它仅仅充当一个物理碎片的“映射外壳”。它打破了物理连续性的限制，但<strong>没有任何扩容功能</strong>。</p>
+<h3 id="2-虚拟分页式的虚拟内存存储层次的幻觉">2. 虚拟分页式的“虚拟内存”：存储层次的幻觉<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-虚拟分页式的虚拟内存存储层次的幻觉" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>“虚拟内存”则是逻辑内存的“终极进化版”。它不仅包含了逻辑地址的转换，更利用缺页调度将物理内存（RAM）和外存（硬盘交换区）在逻辑上融为了一体。</p>
+<p>它给进程制造了一个巨大的幻觉，使得整个系统的运作不再受物理内存大小的死锁限制，具备实质性的<strong>扩容功能</strong>。</p>
+<h2 id="三深度对比两种内存空间的硬核差异">三、深度对比：两种内存空间的硬核差异<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三深度对比两种内存空间的硬核差异" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>我们可以从以下四个关键维度，深度剖析基本分页的“逻辑内存”与虚拟分页的“虚拟内存”的区别：</p>
+<h3 id="1-容量上限的决定因素">1. 容量上限的决定因素<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-容量上限的决定因素" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>
+<p><strong>逻辑内存（基本分页）</strong>：其大小受到物理内存的严格锁死，必须满足 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord cjk_fallback">逻辑内存大小</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">实际物理内存大小</span></span></span></span></span>。如果电脑只有 8GB 内存，那么一个需要 10GB 空间的程序是绝对无法启动的。</p>
+</li>
+<li>
+<p><strong>虚拟内存（虚拟分页）</strong>：其大小彻底摆脱了物理内存的束缚，满足 <span class="ftc-color ftc-color-red"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord cjk_fallback">虚拟内存大小</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">min</span><span class="mopen">(</span><span class="mord text"><span class="mord">CPU</span><span class="mord cjk_fallback">寻址范围</span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">物理内存</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord cjk_fallback">外存交换区</span></span><span class="mclose">)</span></span></span></span></span>。在 64 位系统下，只要硬盘空间够大，8GB 物理内存的电脑完全可以流畅运行虚拟内存需求为 30GB 的大型软件。</p>
+</li>
+</ul>
+<h3 id="2-物理驻留性与映射状态">2. 物理驻留性与映射状态<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-物理驻留性与映射状态" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>
+<p><strong>逻辑内存（基本分页）</strong>：<strong>全时、全量驻留</strong>。进程只要在运行，其逻辑内存中的每一页都必须在物理内存中对应一个物理块。</p>
+</li>
+<li>
+<p><strong>虚拟内存（虚拟分页）</strong>：<strong>时变、部分驻留</strong>。虚拟内存中的页面，在任意时刻只有一小部分（当前活跃使用的页面）驻留在物理内存中，其余大部分都在硬盘的交换区中，映射关系是动态且不完全的。</p>
+</li>
+</ul>
+<h3 id="3-与外存硬盘的关系">3. 与外存（硬盘）的关系<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-与外存硬盘的关系" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>
+<p><strong>逻辑内存（基本分页）</strong>：在程序运行期间，其页表<strong>不与外存打交道</strong>。一旦载入 RAM，整个运行期就完全在物理内存内部玩转。</p>
+</li>
+<li>
+<p><strong>虚拟内存（虚拟分页）</strong>：外存是虚拟内存不可分割的“后备军”。数据在 RAM 和外存之间像流水一样频繁地“换入（Page In）”和“换出（Page Out）”。</p>
+</li>
+</ul>
+<h2 id="四页表项pte大变身信息量的升级">四、页表项（PTE）大变身：信息量的升级<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四页表项pte大变身信息量的升级" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>页表是实现地址映射的字典。既然虚拟分页要支持动态调页和换出，它的页表项必然要比基本分页携带更多控制信息。</p>
+<ul>
+<li>
+<p><strong>基本分页的页表项（清爽）</strong>：</p>
+<p>只需要记录两件事：<code>页号</code> | <code>物理块号</code>。只要不越界，去查就一定能找到对应的物理块。</p>
+</li>
+<li>
+<p><strong>虚拟分页的页表项（全副武装）</strong>：</p>
+<p>它的结构通常为：<code>页号</code> | <code>物理块号</code> | <code>状态位(P)</code> | <code>访问字段(A)</code> | <code>修改位(M)</code> | <code>外存地址</code>。</p>
+<ul>
+<li>
+<p><strong>状态位（存在位 P）</strong>：标记这一页目前是在内存中（1），还是在硬盘里（0）。这是触发请求调页的开关。</p>
+</li>
+<li>
+<p><strong>访问字段（A）</strong>：记录该页最近的访问情况。当内存满了需要淘汰页面时，页面置换算法（如 LRU）会根据这个字段决定踢走谁。</p>
+</li>
+<li>
+<p><strong>修改位（M，脏位）</strong>：标记这一页在内存中是否被改动过。若改过，换出时必须写回硬盘；若没改过，直接覆盖物理块即可。</p>
+</li>
+<li>
+<p><strong>外存地址</strong>：指明这一页在硬盘上的具体位置，方便缺页时精准读取。</p>
+</li>
+</ul>
+</li>
+</ul>
+<h2 id="五地址变换流程直接映射-vs-触发异常">五、地址变换流程：直接映射 vs. 触发异常<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#五地址变换流程直接映射-vs-触发异常" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>虽然两者的最终目的都是将进程的逻辑地址转换为内存的物理地址，但它们在 CPU 内部（MMU）的执行逻辑完全不同。</p>
+<h3 id="1-基本分页的地址变换">1. 基本分页的地址变换<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-基本分页的地址变换" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>基本分页是个极其平顺的<strong>直接查表</strong>过程：</p>
+<p>CPU 分离出页号 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 和页内偏移量 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 越界检查 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 查页表取出物理块号 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span></span></span></span> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 拼接计算物理地址：</p>
+<p><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord cjk_fallback">物理地址</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord cjk_fallback">物理块号</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord cjk_fallback">块大小</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord cjk_fallback">页内偏移量</span></span></span></span></p>
+<h3 id="2-虚拟分页的地址变换">2. 虚拟分页的地址变换<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-虚拟分页的地址变换" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>虚拟分页最核心的特征是引入了缺页中断（Page Fault）机制：</p>
+<ol>
+<li>
+<p><strong>检查状态位</strong>：CPU 分离出页号并查询页表，首先看<strong>状态位</strong>。</p>
+</li>
+<li>
+<p><strong>触发缺页异常</strong>：如果状态位为 0（代表页面不在内存中），硬件（MMU）会立即触发一个<strong>缺页中断</strong>，程序暂停，操作系统介入。</p>
+</li>
+<li>
+<p><strong>调页与置换</strong>：操作系统检查物理内存是否有空闲块。如果没有，调用置换算法选择一个页面踢走（若修改过则写回外存）；然后启动磁盘 I/O，将缺失的页面从硬盘读入物理内存。</p>
+</li>
+<li>
+<p><strong>更新页表并重试</strong>：更新页表项，将状态位置为 1。中断返回后，CPU <strong>重新执行</strong>刚才引发缺页的那条机器指令。</p>
+</li>
+</ol>
+<blockquote>
+<p><strong>核心考点提示</strong>：缺页中断属于<strong>内部中断（异常）<strong>中的</strong>故障（Fault）</strong>。普通的外部中断处理完后会执行下一条指令，而缺页故障处理完后，必须<strong>重新执行当前指令</strong>。</p>
+</blockquote>
+<h2 id="六终极总结对比表">六、终极总结对比表<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#六终极总结对比表" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th><strong>对比维度</strong></th><th><strong>基本分页式存储管理（对应：逻辑内存）</strong></th><th><strong>虚拟分页式存储管理（对应：虚拟内存）</strong></th></tr></thead><tbody><tr><td><strong>术语定位</strong></td><td>广义、基础的概念，仅代表地址转换外壳</td><td>高级、特化的概念，代表存储层次的重构</td></tr><tr><td><strong>装入时机</strong></td><td>运行前<strong>一次性</strong>全部装入物理内存</td><td>运行前部分装入，运行中<strong>动态请求</strong>调入</td></tr><tr><td><strong>生命周期</strong></td><td>页面一直<strong>全量驻留内存</strong>，直到程序结束</td><td>页面根据需要<strong>动态换入换出</strong></td></tr><tr><td><strong>容量限制</strong></td><td>受限于<strong>物理内存</strong>的实际大小</td><td>受限于<strong>CPU寻址位数</strong>与<strong>外存之和</strong></td></tr><tr><td><strong>页表项内容</strong></td><td>仅包含 <code>页号</code> 和 <code>物理块号</code></td><td>增加 <code>状态位</code>、<code>访问字段</code>、<code>修改位</code>、<code>外存地址</code></td></tr><tr><td><strong>硬件/内核支持</strong></td><td>仅需要基本的地址变换机构（MMU）</td><td>必须需要<strong>缺页中断机构</strong>及<strong>页面置换算法</strong></td></tr><tr><td><strong>主要矛盾</strong></td><td>消除内存外部碎片，提高内存利用率</td><td>解决<strong>物理内存容量不足</strong>，实现大程序运行</td></tr></tbody></table></div>
+<p>从基本分页到虚拟分页，是操作系统的设计者们利用“空间换时间、软硬件协同”写出的神来之笔。它让程序员摆脱了物理内存的枷锁，得以在庞大的虚拟地址空间里自由驰骋。搞懂了这层概念演进，内存管理的底层逻辑也就彻底通透了。</p></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-44" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#一核心思想从全员就位到按需入座" data-for="一核心思想从全员就位到按需入座">一、核心思想：从“全员就位”到“按需入座”</a></li><li class="depth-1"><a href="#1-基本分页实存管理的孤注一掷" data-for="1-基本分页实存管理的孤注一掷">1. 基本分页：实存管理的“孤注一掷”</a></li><li class="depth-1"><a href="#2-虚拟分页虚存管理的精准调度" data-for="2-虚拟分页虚存管理的精准调度">2. 虚拟分页：虚存管理的“精准调度”</a></li><li class="depth-0"><a href="#二概念辩析逻辑内存-vs-虚拟内存" data-for="二概念辩析逻辑内存-vs-虚拟内存">二、概念辩析：逻辑内存 vs. 虚拟内存</a></li><li class="depth-1"><a href="#1-基本分页式的逻辑内存地址转换的抽象" data-for="1-基本分页式的逻辑内存地址转换的抽象">1. 基本分页式的“逻辑内存”：地址转换的抽象</a></li><li class="depth-1"><a href="#2-虚拟分页式的虚拟内存存储层次的幻觉" data-for="2-虚拟分页式的虚拟内存存储层次的幻觉">2. 虚拟分页式的“虚拟内存”：存储层次的幻觉</a></li><li class="depth-0"><a href="#三深度对比两种内存空间的硬核差异" data-for="三深度对比两种内存空间的硬核差异">三、深度对比：两种内存空间的硬核差异</a></li><li class="depth-1"><a href="#1-容量上限的决定因素" data-for="1-容量上限的决定因素">1. 容量上限的决定因素</a></li><li class="depth-1"><a href="#2-物理驻留性与映射状态" data-for="2-物理驻留性与映射状态">2. 物理驻留性与映射状态</a></li><li class="depth-1"><a href="#3-与外存硬盘的关系" data-for="3-与外存硬盘的关系">3. 与外存（硬盘）的关系</a></li><li class="depth-0"><a href="#四页表项pte大变身信息量的升级" data-for="四页表项pte大变身信息量的升级">四、页表项（PTE）大变身：信息量的升级</a></li><li class="depth-0"><a href="#五地址变换流程直接映射-vs-触发异常" data-for="五地址变换流程直接映射-vs-触发异常">五、地址变换流程：直接映射 vs. 触发异常</a></li><li class="depth-1"><a href="#1-基本分页的地址变换" data-for="1-基本分页的地址变换">1. 基本分页的地址变换</a></li><li class="depth-1"><a href="#2-虚拟分页的地址变换" data-for="2-虚拟分页的地址变换">2. 虚拟分页的地址变换</a></li><li class="depth-0"><a href="#六终极总结对比表" data-for="六终极总结对比表">六、终极总结对比表</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../../postscript.js" type="module" data-persist="true"></script></html>

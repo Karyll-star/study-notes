@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>4从连续分配到请求式分页：内存管理演进历程究极整理</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="4从连续分配到请求式分页：内存管理演进历程究极整理"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="4从连续分配到请求式分页：内存管理演进历程究极整理"/><meta name="twitter:description" content="在计算机操作系统的发展史上，内存管理技术的演进轨迹可以总结为两条核心动力线： 运行效率的博弈：如何榨干内存空间，干掉碎片（从连续分配走向离散分配）。 容量极限的突破：如何打破物理内存容量的物理枷锁（从传统存储走向虚拟存储）。 我们将结合你的精炼笔记与 408 考研大纲 的核心要求，为你梳理出这条软硬件协同、因果严密的“内存进化全景图”。 一、 连续分配管理时代：迈向多道程序的挣扎与碎片对抗 连续分配的核心物理约束是：操作系统分配给一个进程的物理内存空间，在空间上必须是连续的。 1."/><meta property="og:description" content="在计算机操作系统的发展史上，内存管理技术的演进轨迹可以总结为两条核心动力线： 运行效率的博弈：如何榨干内存空间，干掉碎片（从连续分配走向离散分配）。 容量极限的突破：如何打破物理内存容量的物理枷锁（从传统存储走向虚拟存储）。 我们将结合你的精炼笔记与 408 考研大纲 的核心要求，为你梳理出这条软硬件协同、因果严密的“内存进化全景图”。 一、 连续分配管理时代：迈向多道程序的挣扎与碎片对抗 连续分配的核心物理约束是：操作系统分配给一个进程的物理内存空间，在空间上必须是连续的。 1."/><meta property="og:image:alt" content="在计算机操作系统的发展史上，内存管理技术的演进轨迹可以总结为两条核心动力线： 运行效率的博弈：如何榨干内存空间，干掉碎片（从连续分配走向离散分配）。 容量极限的突破：如何打破物理内存容量的物理枷锁（从传统存储走向虚拟存储）。 我们将结合你的精炼笔记与 408 考研大纲 的核心要求，为你梳理出这条软硬件协同、因果严密的“内存进化全景图”。 一、 连续分配管理时代：迈向多道程序的挣扎与碎片对抗 连续分配的核心物理约束是：操作系统分配给一个进程的物理内存空间，在空间上必须是连续的。 1."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J计算机操作系统/4从连续分配到请求式分页：内存管理演进历程究极整理"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/J计算机操作系统/4从连续分配到请求式分页：内存管理演进历程究极整理"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="在计算机操作系统的发展史上，内存管理技术的演进轨迹可以总结为两条核心动力线： 运行效率的博弈：如何榨干内存空间，干掉碎片（从连续分配走向离散分配）。 容量极限的突破：如何打破物理内存容量的物理枷锁（从传统存储走向虚拟存储）。 我们将结合你的精炼笔记与 408 考研大纲 的核心要求，为你梳理出这条软硬件协同、因果严密的“内存进化全景图”。 一、 连续分配管理时代：迈向多道程序的挣扎与碎片对抗 连续分配的核心物理约束是：操作系统分配给一个进程的物理内存空间，在空间上必须是连续的。 1."/><meta name="generator" content="Quartz"/><link href="../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="考研🤑/学习/408/J计算机操作系统/4从连续分配到请求式分页：内存管理演进历程究极整理"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-120"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-120" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/">考研🤑</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/">学习</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/J计算机操作系统/">J计算机操作系统</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>4从连续分配到请求式分页：内存管理演进历程究极整理</a></div></nav><h1 class="article-title">4从连续分配到请求式分页：内存管理演进历程究极整理</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:32.853Z">2026年12月12日</time><span>19分钟阅读</span></p></div></div><article class="popover-hint"><p>在计算机操作系统的发展史上，内存管理技术的演进轨迹可以总结为两条核心动力线：</p>
+<ol>
+<li><strong>运行效率的博弈</strong>：如何榨干内存空间，干掉碎片（从连续分配走向离散分配）。</li>
+<li><strong>容量极限的突破</strong>：如何打破物理内存容量的物理枷锁（从传统存储走向虚拟存储）。</li>
+</ol>
+<p>我们将结合你的精炼笔记与 <strong>408 考研大纲</strong> 的核心要求，为你梳理出这条软硬件协同、因果严密的“内存进化全景图”。</p>
+<hr/>
+<h2 id="一-连续分配管理时代迈向多道程序的挣扎与碎片对抗">一、 连续分配管理时代：迈向多道程序的挣扎与碎片对抗<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一-连续分配管理时代迈向多道程序的挣扎与碎片对抗" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>连续分配的核心物理约束是：<strong>操作系统分配给一个进程的物理内存空间，在空间上必须是连续的。</strong></p>
+<h3 id="1-单一连续分配monoprogramming">1. 单一连续分配（Monoprogramming）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-单一连续分配monoprogramming" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>演进背景</strong>：早期的单道批处理系统。</li>
+<li><strong>结构划分</strong>：内存简单粗暴地划分为<strong>系统区</strong>（供 OS 使用）和<strong>用户区</strong>（仅供当前运行的一个用户进程使用）。</li>
+<li><strong>引入目的</strong>：实现最基础的软硬件隔离与最简单的单道程序运行。</li>
+<li><strong>致命缺点</strong>：</li>
+<li><strong>内部碎片</strong>：由于用户程序很少能恰好塞满整个用户区，未用完的空间被白白浪费。</li>
+<li><strong>不支持多道程序</strong>：同一时刻内存中只能有一路进程，CPU 利用率极低。</li>
+</ul>
+<h3 id="2-固定分区分配fixed-partitioning">2. 固定分区分配（Fixed Partitioning）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-固定分区分配fixed-partitioning" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>演进背景</strong>：为了支持多道程序并发，打破“单一”限制。</li>
+<li><strong>结构划分</strong>：提前将用户空间划分为若干个固定大小的分区。分为<strong>分区大小相等</strong>（缺乏灵活性）和<strong>分区大小不完全相等</strong>（多个预设大小的分区，用<strong>分区使用表</strong>进行管理）两种。</li>
+<li><strong>引入目的</strong>：多道程序系统的初级形态，允许内存中同时存在多个进程。</li>
+<li><strong>致命缺点</strong>：</li>
+<li><strong>严重的内部碎片</strong>：大程序塞不进（产生越界异常），小程序用不完（格子内部的空间彻底闲置）。</li>
+</ul>
+<h3 id="3-动态分区分配可变分区分配dynamic-partitioning">3. 动态分区分配（可变分区分配，Dynamic Partitioning）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-动态分区分配可变分区分配dynamic-partitioning" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>演进背景</strong>：为了彻底消灭“固定分区”带来的内部碎片，让内存分配具备弹性。</li>
+<li><strong>基本原理</strong>：在进程装入内存时，根据进程的实际需要，<strong>动态地为它挖出一块连续的空间</strong>。</li>
+<li><strong>致命缺点</strong>：</li>
+<li><strong>外部碎片</strong>：随着进程的高频装入与换出，内存中会散落大量“看得到、吃不到”的极小空闲缝隙。</li>
+<li><strong>高昂的消除成本</strong>：为了合并外部碎片，必须引入<strong>紧凑技术（Compaction）</strong>。这要求系统大费周章地挪动进程在内存中的物理位置，且必须依赖硬件的动态重定位寄存器（基址寄存器）支持，在挪动期间整个系统必须挂起。</li>
+</ul>
+<h4 id="动态分区分配的两大搜索算法阵营">动态分区分配的两大搜索算法阵营<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#动态分区分配的两大搜索算法阵营" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>为了降低寻找空闲分区的系统开销，操作系统维护了<strong>空闲分区链/表</strong>，并衍生出不同的搜索算法：</p>
+<h5 id="a-基于顺序搜索的算法适合中小型系统">A. 基于顺序搜索的算法（适合中小型系统）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#a-基于顺序搜索的算法适合中小型系统" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li><strong>首次适应（First Fit）</strong>：按<strong>地址递增</strong>从头查找，性能最好，但会在低地址留下大量细小外部碎片。</li>
+<li><strong>临近适应（Next Fit）</strong>：从<strong>上次查找结束的位置</strong>开始查找，空闲分区分布均匀，但会划碎高地址的大空闲块。</li>
+<li><strong>最佳适应（Best Fit）</strong>：按<strong>容量递增</strong>排序，每次找<strong>能满足要求的最小分区</strong>。缺点是会产生大量近乎没法利用的细微外部碎片。</li>
+<li><strong>最差适应（Worst Fit）</strong>：按<strong>容量递减</strong>排序，每次挑<strong>最大的分区</strong>切块，缺点是很快就把大分区消耗殆尽，导致后续大进程无法进入。</li>
+</ul>
+<h5 id="b-基于索引搜索的算法适合大型高性能系统">B. 基于索引搜索的算法（适合大型/高性能系统）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#b-基于索引搜索的算法适合大型高性能系统" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h5>
+<ul>
+<li><strong>快速适应（Quick Fit）</strong>：按进程常用的空间大小分类设立独立的空闲链表（如 4KB 链、8KB 链），并建立一个<strong>索引表</strong>。分配极快，且具备动态空闲分区合并能力。</li>
+<li><strong>伙伴系统（Buddy System）</strong>：内存始终以 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 为单位进行划分。大小相同的相邻块互为“伙伴”。当需要内存时，大块不断发生“裂变”直到刚好满足需求；释放时，相邻的伙伴块像玩《2048》一样一路上推<strong>合并</strong>，在保持连续性的同时大幅降低了碎片率。</li>
+<li><strong>哈希算法（Hash）</strong>：以空闲分区大小为关键字，建立哈希函数并构建哈希表，实现 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathcal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 复杂度的分区检索。</li>
+</ul>
+<hr/>
+<h2 id="二-离散分配管理时代打破物理连续限制的降维打击">二、 离散分配管理时代：打破物理连续限制的降维打击<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二-离散分配管理时代打破物理连续限制的降维打击" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>当连续分配方式面对“外部碎片”被逼入死胡同后，操作系统迎来了一次技术跃迁——<strong>离散分配</strong>。它允许将一个进程散落塞进内存的任意空闲角落。</p>
+<h3 id="1-基本分页存储管理">1. 基本分页存储管理<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-基本分页存储管理" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>引入目的</strong>：<strong>彻底干掉外部碎片，追求主存利用率的极致。</strong></li>
+<li><strong>管理维度（一维）</strong>：</li>
+<li>物理端：物理内存被机械切碎为固定大小的<strong>页框（物理块 / 页帧）</strong>。</li>
+<li>逻辑端：进程的逻辑地址空间也被切为大小相同的<strong>页面（页）</strong>。</li>
+<li>硬件视角：虚拟地址结构为 <code>[ 页号 (P) | 页内偏移量 (W) ]</code>。程序员在写代码时感知不到分页的存在，因此是一维空间。</li>
+</ul>
+<h4 id="核心机制硬核解构">核心机制硬核解构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#核心机制硬核解构" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>页表（Page Table）</strong>：操作系统为每个进程建立的一维数组，实现 <code>虚拟页号 -> 物理页框号</code> 的隐式映射（利用数组下标白嫖空间，页表项内不存页号）。</li>
+<li><strong>基本地址变换机构</strong>：</li>
+</ul>
+<ol>
+<li>进程切换时，将页表基址和长度装入<strong>页表寄存器（PTR）</strong>。</li>
+<li>MMU 截获逻辑地址，分离页号 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 和偏移量 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span></span></span></span>。</li>
+<li>进行越界判断（若 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8193em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">页表长度</span></span></span></span></span>，抛出中断）。</li>
+<li>计算页表项地址：<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">页表始址</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">页表项长度</span></span></span></span></span>，读出<strong>物理块号</strong>。</li>
+<li>物理块号无缝拼接页内偏移量 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span></span></span></span>，拼出最终的物理地址。</li>
+</ol>
+<ul>
+<li><strong>快表（TLB）的救赎</strong>：纯慢表方案每访问一个数据需要 <strong>2 次访存</strong>（先查页表，再读数据）。引入基于局部性原理的超高速硬件高速缓存 <strong>TLB（快表）</strong> 后，TLB 命中的情况下仅需 <strong>1 次访存</strong>。</li>
+<li><strong>两级/多级页表</strong>：随着寻址空间扩大，单级页表本身会占用大量连续物理页框。多级页表（引入页目录/外层页表）通过离散分配页表本身，并配合“顶级页表常驻内存，次级页表按需装入”的策略（无 TLB 时需要 <strong>3 次或更多次访存</strong>），成功解决了页表自身的连续膨胀危机。</li>
+<li><strong>缺点</strong>：带来了<strong>页内碎片（页内零头）</strong>（进程最后一页通常装不满）。此外，一维机械切块完全打破了程序的逻辑完整性，导致共享和保护极度困难。</li>
+</ul>
+<h3 id="2-基本分段存储管理">2. 基本分段存储管理<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-基本分段存储管理" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>引入目的</strong>：<strong>为了迎合用户、程序员和编译器的逻辑需要。</strong> 方便实现信息的共享、保护、动态链接以及动态增长。</li>
+<li><strong>管理维度（二维）</strong>：</li>
+<li>逻辑端：程序按逻辑模块（主程序、子程序、栈段、数据段）划分为不同的<strong>段</strong>，每段长度不一，段名（段号）显式暴露。逻辑地址结构为 <code>(段号, 段内偏移量)</code>。</li>
+<li><strong>段表（Segment Table）</strong>：由于各段长短不一，段表项内<strong>必须显式存储：[ 段长 | 段始址（基址） ]</strong>。</li>
+<li><strong>地址转换双重越界检查</strong>：</li>
+</ul>
+<ol>
+<li>检查段号是否超过段表长度。</li>
+<li><strong>（408高频考点）</strong> 检查段内偏移量是否超过该段的实际段长。</li>
+</ol>
+<ul>
+<li><strong>段的共享特权</strong>：系统维护全局的<strong>共享段表</strong>（含共享计数器、存取控制位）。同一逻辑段在不同进程中可以被赋予不同的段号，只要在段表中将其基址指向同一块物理内存，就能完美实现代码共享。</li>
+<li><strong>缺点</strong>：由于段长不固定，在物理内存上分配时再次退化到了可变分区的境地，重新引发了<strong>外部碎片</strong>灾难。</li>
+</ul>
+<h3 id="3-段页式存储管理">3. 段页式存储管理<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-段页式存储管理" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>引入目的</strong>：结合页式和段式的长处，既满足逻辑需求，又消除外部碎片。</li>
+<li><strong>基本原理</strong>：<strong>“逻辑上分段，物理上分页”</strong>。一个进程先按逻辑分段，每一个段内部再机械切分成 4KB 的页。内存的分配彻底以页框为单位（物理离散）。</li>
+<li><strong>地址结构（二维）</strong>：<code>[ 段号 | 页号 | 页内偏移量 ]</code>。</li>
+<li><strong>访存代价</strong>：原生需要 <strong>3 次访存</strong>（查段表得页表始址 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 查页表得物理块号 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span> 读写目标数据）。工业上必须引入 <strong>TLB 快表</strong>（关键字直接扩展为：<code>段号 + 页号</code>），才能将高频访存压回 1 次。</li>
+</ul>
+<hr/>
+<h2 id="三-请求式虚拟存储时代打破容量极限的终极演进">三、 请求式虚拟存储时代：打破容量极限的终极演进<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三-请求式虚拟存储时代打破容量极限的终极演进" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>前面的所有技术，无论多离散，都无法绕过传统内存管理的两个致命紧箍咒：</p>
+<ol>
+<li><strong>一次性</strong>：作业必须在运行前一次性全部装入内存。</li>
+<li><strong>驻留性</strong>：作业装入内存后，就一直常驻内存，直到运行结束。</li>
+</ol>
+<p>基于<strong>局部性原理</strong>（时间局部性：刚才访问的指令马上还会访问；空间局部性：刚才访问的单元附近的单元马上也会被访问），计算机科学家开启了<strong>虚拟存储器时代</strong>。</p>
+<h3 id="1-核心特征大跨越">1. 核心特征大跨越<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-核心特征大跨越" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>多次性</strong>：作业无需一次性全部装入，允许在运行过程中分批调入内存。</li>
+<li><strong>对换性</strong>：允许在内存紧张时，将暂时不用的页面换出到磁盘对换区。</li>
+<li><strong>虚拟性</strong>：<strong>从逻辑上极大地扩充了内存容量</strong>，让小内存跑超级大程序成为现实。</li>
+</ul>
+<h3 id="2-请求式分页管理系统的三大基石">2. 请求式分页管理系统的三大基石<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-请求式分页管理系统的三大基石" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>为了支撑上述特征，经典页表项必须进行软硬件扩容：</p>
+<h4 id="基石-a扩容后的页表项结构pte">基石 A：扩容后的页表项结构（PTE）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基石-a扩容后的页表项结构pte" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="text" data-theme="github-light github-dark"><code data-language="text" data-theme="github-light github-dark" style="display:grid;"><span data-line><span>+------+------------+--------+----------+--------+----------+</span></span>
+<span data-line><span>| 页号 | 物理块号   | 状态位 | 访问字段 | 修改位 | 外存地址 |</span></span>
+<span data-line><span>+------+------------+--------+----------+--------+----------+</span></span>
+<span data-line> </span></code></pre></figure>
+<ul>
+<li><strong>状态位（存在位 P）</strong>：指示该页是否已经调入物理内存。</li>
+<li><strong>访问字段（A）</strong>：记录近期被访问的次数或时间，供页面置换算法参考。</li>
+<li><strong>修改位（脏位 D）</strong>：指示该页调入内存后是否被改写过。若没改过，换出时直接覆盖；若改过，必须同步写回磁盘。</li>
+<li><strong>外存地址</strong>：记录该页在磁盘对换区上的物理门牌号。</li>
+</ul>
+<h4 id="基石-b缺页中断机构">基石 B：缺页中断机构<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基石-b缺页中断机构" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<p>当 MMU 查表发现状态位（存在位）为 0 时，说明遭遇了<strong>缺页（Page Fault）</strong>。硬件自动触发缺页中断（这是一种特殊的 CPU 内部异常，发生在<strong>指令执行期间</strong>，且一条指令执行过程中可能会触发多次缺页中断）。操作系统接管中断，负责去磁盘捞页。</p>
+<h4 id="基石-c页面置换算法当物理页框满了决定将谁抛弃">基石 C：页面置换算法（当物理页框满了，决定将谁抛弃）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#基石-c页面置换算法当物理页框满了决定将谁抛弃" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h4>
+<ul>
+<li><strong>最佳置换算法（OPT）</strong>：淘汰<strong>以后永不使用或最长一段时间内不再访问</strong>的页。这是一种理想化算法，用于作为评估其他算法性能的上限标准。</li>
+<li><strong>先进先出算法（FIFO）</strong>：优先淘汰最早进入内存的页。致命弱点是会引发 <strong>Belady 异常</strong>（即当分配给进程的物理页框数增加时，缺页次数不减反增的倒置奇观）。</li>
+<li><strong>最近最久未使用算法（LRU）</strong>：淘汰<strong>过去最长一段时间内没有被访问过</strong>的页。性能最接近 OPT，但需要繁重的硬件寄存器或栈链支持，开销巨大。</li>
+<li><strong>时钟置换算法（CLOCK / 最近未用算法 NRU）</strong>：</li>
+<li><strong>简单时钟算法</strong>：每个页设 1 位访问位，循环扫描。遇到 1 清为 0，遇到 0 直接淘汰。</li>
+<li><strong>改进型时钟算法（408高频核心大题点）</strong>：将访问位（A）<strong>和</strong>修改位（D）组合为双比特魔术 <code>(A, D)</code>。为了尽量避免写回磁盘带来的 I/O 开销，它进行多轮差异化扫描：</li>
+<li>第一轮：寻找 <code>(0, 0)</code>（没用过且没改过，最完美的替罪羊），不修改任何位。</li>
+<li>第二轮：第一轮失败，则寻找 <code>(0, 1)</code>（没用过但改过），此轮扫描过的所有项访问位 A 强行清 0。</li>
+<li>第三轮：前两轮失败，由于 A 已全清 0，重复第一轮查找 <code>(0, 0)</code>。</li>
+<li>第四轮：若再失败，重复第二轮查找 <code>(0, 1)</code>。</li>
+</ul>
+<hr/>
+<h2 id="-考研-408-必备内存演变终极红宝书矩阵">💡 考研 408 必备：内存演变终极红宝书矩阵<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#-考研-408-必备内存演变终极红宝书矩阵" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>为了让你在专业课大题和选择题中实现降维打击，请务必在脑海中把这张全景表格死死锁住：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>内存管理阶段</th><th>核心技术方案</th><th>解决的前代痛点</th><th>引入的代价 / 新痛点</th><th>核心硬件支持需求</th></tr></thead><tbody><tr><td><strong>连续分配</strong></td><td>单一连续分配</td><td>实现了最基础的系统隔离</td><td>无法支持多道程序，效率低下</td><td>无</td></tr><tr><td></td><td>固定分区分配</td><td>迈向多道程序并发</td><td>产生严重的<strong>内部碎片</strong></td><td>分区使用表（软件）</td></tr><tr><td></td><td>动态分区分配</td><td>彻底消灭内部碎片</td><td>带来密集的<strong>外部碎片</strong>，紧凑开销极大</td><td><strong>动态重定位寄存器</strong></td></tr><tr><td><strong>离散分配</strong></td><td>基本分页存储管理</td><td><strong>彻底干掉外部碎片</strong>，追求主存利用率</td><td>产生了<strong>页内碎片</strong>，且页表自身膨胀</td><td><strong>MMU</strong>、页表寄存器（PTR）、<strong>TLB（快表）</strong></td></tr><tr><td></td><td>基本分段存储管理</td><td>满足了程序员<strong>共享、保护和动态链接</strong>的逻辑刚需</td><td>重新跌回<strong>外部碎片</strong>的深渊</td><td>段表寄存器、算术加法器、<strong>双重越界检查机构</strong></td></tr><tr><td></td><td>段页式存储管理</td><td>实现了逻辑与物理两端优势的完美合体</td><td>原生转换需要 <strong>3 次访存</strong>，结构极复杂</td><td>段表+页表寄存器、高度扩容的超高速 TLB</td></tr><tr><td><strong>请求虚拟式</strong></td><td>请求分页存储管理</td><td><strong>彻底打破物理主存容量的限制（扩充内存）</strong></td><td>可能会引发<strong>系统抖动（颠簸）</strong>，有换页 I/O 开销</td><td><strong>缺页中断机构</strong>、PTE 控制位扩充、页面置换硬件</td></tr></tbody></table></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-47" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#一-连续分配管理时代迈向多道程序的挣扎与碎片对抗" data-for="一-连续分配管理时代迈向多道程序的挣扎与碎片对抗">一、 连续分配管理时代：迈向多道程序的挣扎与碎片对抗</a></li><li class="depth-1"><a href="#1-单一连续分配monoprogramming" data-for="1-单一连续分配monoprogramming">1. 单一连续分配（Monoprogramming）</a></li><li class="depth-1"><a href="#2-固定分区分配fixed-partitioning" data-for="2-固定分区分配fixed-partitioning">2. 固定分区分配（Fixed Partitioning）</a></li><li class="depth-1"><a href="#3-动态分区分配可变分区分配dynamic-partitioning" data-for="3-动态分区分配可变分区分配dynamic-partitioning">3. 动态分区分配（可变分区分配，Dynamic Partitioning）</a></li><li class="depth-0"><a href="#二-离散分配管理时代打破物理连续限制的降维打击" data-for="二-离散分配管理时代打破物理连续限制的降维打击">二、 离散分配管理时代：打破物理连续限制的降维打击</a></li><li class="depth-1"><a href="#1-基本分页存储管理" data-for="1-基本分页存储管理">1. 基本分页存储管理</a></li><li class="depth-1"><a href="#2-基本分段存储管理" data-for="2-基本分段存储管理">2. 基本分段存储管理</a></li><li class="depth-1"><a href="#3-段页式存储管理" data-for="3-段页式存储管理">3. 段页式存储管理</a></li><li class="depth-0"><a href="#三-请求式虚拟存储时代打破容量极限的终极演进" data-for="三-请求式虚拟存储时代打破容量极限的终极演进">三、 请求式虚拟存储时代：打破容量极限的终极演进</a></li><li class="depth-1"><a href="#1-核心特征大跨越" data-for="1-核心特征大跨越">1. 核心特征大跨越</a></li><li class="depth-1"><a href="#2-请求式分页管理系统的三大基石" data-for="2-请求式分页管理系统的三大基石">2. 请求式分页管理系统的三大基石</a></li><li class="depth-0"><a href="#-考研-408-必备内存演变终极红宝书矩阵" data-for="-考研-408-必备内存演变终极红宝书矩阵">💡 考研 408 必备：内存演变终极红宝书矩阵</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../../postscript.js" type="module" data-persist="true"></script></html>

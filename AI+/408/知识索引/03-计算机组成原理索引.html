@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>03-计算机组成原理索引</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="03-计算机组成原理索引"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="03-计算机组成原理索引"/><meta name="twitter:description" content="03 计算机组成原理索引（46 篇 · 45 分） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 flowchart TD CO0[&quot;计算机组成原理 (46篇)&quot;] --> CO1[&quot;数据表示、运算与类型转换 (10篇)&quot;] CO0 --> CO2[&quot;存储系统、Cache与虚存链路 (4篇)&quot;] CO0 --> CO3[&quot;指令系统、CPU时序与微程序 (10篇)&quot;] CO0 --> CO4[&quot;流水线、中断与分时复用 (7篇)&quot;] CO0 --> ..."/><meta property="og:description" content="03 计算机组成原理索引（46 篇 · 45 分） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 flowchart TD CO0[&quot;计算机组成原理 (46篇)&quot;] --> CO1[&quot;数据表示、运算与类型转换 (10篇)&quot;] CO0 --> CO2[&quot;存储系统、Cache与虚存链路 (4篇)&quot;] CO0 --> CO3[&quot;指令系统、CPU时序与微程序 (10篇)&quot;] CO0 --> CO4[&quot;流水线、中断与分时复用 (7篇)&quot;] CO0 --> ..."/><meta property="og:image:alt" content="03 计算机组成原理索引（46 篇 · 45 分） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 flowchart TD CO0[&quot;计算机组成原理 (46篇)&quot;] --> CO1[&quot;数据表示、运算与类型转换 (10篇)&quot;] CO0 --> CO2[&quot;存储系统、Cache与虚存链路 (4篇)&quot;] CO0 --> CO3[&quot;指令系统、CPU时序与微程序 (10篇)&quot;] CO0 --> CO4[&quot;流水线、中断与分时复用 (7篇)&quot;] CO0 --> ..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/AI+/408/知识索引/03-计算机组成原理索引"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/AI+/408/知识索引/03-计算机组成原理索引"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="03 计算机组成原理索引（46 篇 · 45 分） ← 返回 00-408笔记总索引 | 408冲刺抽查框架与红黑榜 flowchart TD CO0[&quot;计算机组成原理 (46篇)&quot;] --> CO1[&quot;数据表示、运算与类型转换 (10篇)&quot;] CO0 --> CO2[&quot;存储系统、Cache与虚存链路 (4篇)&quot;] CO0 --> CO3[&quot;指令系统、CPU时序与微程序 (10篇)&quot;] CO0 --> CO4[&quot;流水线、中断与分时复用 (7篇)&quot;] CO0 --> ..."/><meta name="generator" content="Quartz"/><link href="../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="AI+/408/知识索引/03-计算机组成原理索引"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-15"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-15" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/">AI+</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/408/知识索引/">知识索引</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>03 计算机组成原理索引</a></div></nav><h1 class="article-title">03-计算机组成原理索引</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-09T00:00:00.000Z">2026年12月09日</time><span>12分钟阅读</span></p><ul class="tags"><li><a href="../../../tags/考研" class="internal tag-link">考研</a></li><li><a href="../../../tags/408" class="internal tag-link">408</a></li><li><a href="../../../tags/计算机组成原理" class="internal tag-link">计算机组成原理</a></li><li><a href="../../../tags/索引" class="internal tag-link">索引</a></li></ul></div></div><article class="popover-hint"><h1 id="03-计算机组成原理索引46-篇--45-分">03 计算机组成原理索引（46 篇 · 45 分）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#03-计算机组成原理索引46-篇--45-分" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>← 返回 <a href="../../../AI+/408/知识索引/00-408笔记总索引" class="internal alias" data-slug="AI+/408/知识索引/00-408笔记总索引">00-408笔记总索引</a> | <a href="../../../AI+/408/408冲刺抽查框架与红黑榜" class="internal alias" data-slug="AI+/408/408冲刺抽查框架与红黑榜">408冲刺抽查框架与红黑榜</a></p>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart TD\n    CO0[\&quot;计算机组成原理 (46篇)\&quot;] --> CO1[\&quot;数据表示、运算与类型转换 (10篇)\&quot;]\n    CO0 --> CO2[\&quot;存储系统、Cache与虚存链路 (4篇)\&quot;]\n    CO0 --> CO3[\&quot;指令系统、CPU时序与微程序 (10篇)\&quot;]\n    CO0 --> CO4[\&quot;流水线、中断与分时复用 (7篇)\&quot;]\n    CO0 --> CO5[\&quot;历年大题真题池 (15篇)\&quot;]&quot;">flowchart TD
+    CO0[&quot;计算机组成原理 (46篇)&quot;] --> CO1[&quot;数据表示、运算与类型转换 (10篇)&quot;]
+    CO0 --> CO2[&quot;存储系统、Cache与虚存链路 (4篇)&quot;]
+    CO0 --> CO3[&quot;指令系统、CPU时序与微程序 (10篇)&quot;]
+    CO0 --> CO4[&quot;流水线、中断与分时复用 (7篇)&quot;]
+    CO0 --> CO5[&quot;历年大题真题池 (15篇)&quot;]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<h2 id="一数据表示定点运算与-c-类型转换10-篇位于-j计算机组成原理">一、数据表示、定点运算与 C 类型转换（10 篇，位于 <code>J计算机组成原理/</code>）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一数据表示定点运算与-c-类型转换10-篇位于-j计算机组成原理" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/10CF-OF溢出计算整理-数据表示的四个加1" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/10CF-OF溢出计算整理-数据表示的四个加1">10CF-OF溢出计算整理-数据表示的四个加1</a> <span class="ftc-color ftc-color-green">[标志位主读]</span> — <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">OF</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">最高</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">次高</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">CF</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.2806em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">out</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">Sub</span></span></span></span></span>；<code>Sub=1</code> 一线三用（取反+<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">in</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>+异或得 CF）与“四个加 1”总结。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/加减乘除的标志位OF、CF的归纳整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/加减乘除的标志位OF、CF的归纳整理">加减乘除的标志位OF、CF的归纳整理</a> <span class="ftc-color ftc-color-orange">[与 10 号重合 · 有笔误]</span> — 补齐乘法 CF=OF 与除法触发 0 号异常；<span class="ftc-color ftc-color-red">笔误提醒</span>：L9 无符号乘法溢出条件应为高 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 位“不全为 0”（原文误写“不全为 1”）。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/补码化减法为加法的本质" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/补码化减法为加法的本质">补码化减法为加法的本质</a> — 模 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span> 同余推导 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord mathnormal">x</span><span class="mclose"><span class="mclose">]</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">补</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7477em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">∣</span><span class="mord mathnormal">x</span><span class="mord">∣</span></span></span></span> 与取反加 1 来源（注：L48 表格有一格缺半句）。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/加减乘除运算硬件电路差异整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/加减乘除运算硬件电路差异整理">加减乘除运算硬件电路差异整理</a> — 单周期 CLA 复用减法器、Booth 串行乘 vs 阵列乘、多周期时序除法对比。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/机器数-无符号整数-原码的关系" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/机器数-无符号整数-原码的关系">机器数-无符号整数-原码的关系</a> — 机器数仅定长比特串，同一 <code>1000 0101</code> 按无符号为 133、按原码为 -5。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/常见易错有符号二进制整数的整理" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/常见易错有符号二进制整数的整理">常见易错有符号二进制整数的整理</a> <span class="ftc-color ftc-color-cyan">[11 行速查表]</span> — 8 位边界值：<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">128</span></span></span></span>（<code>80H</code>）、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">1</span></span></span></span>（<code>FFH</code>）、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">64</span></span></span></span>（<code>C0H</code>）、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">+</span><span class="mord">127</span></span></span></span>（<code>7FH</code>）。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/数据类型-字面量+显隐式类型转换" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/数据类型-字面量+显隐式类型转换">数据类型-字面量+显隐式类型转换</a> — 浮点字面量默认 <code>double</code>、<code>char/short</code> 整型提升、转整向零截断、<code>int→float</code> 精确线 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">24</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/float与double比较" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/float与double比较">float与double比较</a> — 二进制无限循环小数（0.1/0.2）因 <code>float</code> 24 位截断补 0 与 <code>double</code> 53 位不等故 <code>f!=d</code>。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/2大小端存储" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/2大小端存储">2大小端存储</a> — 基本单位为字节（字节内 8bit 绝不倒序）；问机器数不管大小端，读/写内存 Dump 必管大小端。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/11字节半字字-字节字双字四字" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/11字节半字字-字节字双字四字">11字节半字字-字节字双字四字</a> — 通用 32 位机（字 4B/半字 2B/双字 8B）vs Intel x86 汇编后缀（<code>b/w/l/q</code> 对应 1/2/4/8B）。</li>
+<li><em>(附：<a href="../../../考研🤑/学习/408/J计算机组成原理/1是真0是假" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/1是真0是假">1是真0是假</a> 辨析 C 逻辑非 0 为真 vs <code>return 0</code>/<code>strcmp==0</code> 表成功相等；<a href="../../../考研🤑/学习/408/J计算机组成原理/一些截图" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/一些截图">一些截图</a> 为 6 张原反补移码与门电路手记画板，无文字正文。)</em></li>
+</ul>
+<hr/>
+<h2 id="二存储系统局部性与虚存全链路4-篇">二、存储系统、局部性与虚存全链路（4 篇）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二存储系统局部性与虚存全链路4-篇" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/多级cache的虚拟存储系统缺页异常全过程" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/多级cache的虚拟存储系统缺页异常全过程">多级cache的虚拟存储系统缺页异常全过程</a> <span class="ftc-color ftc-color-green">[10.4 KB 核心主干]</span> — 打通 VA→TLB→多级页表→缺页中断→DMA 调页→重执→多级 Cache→主存全链路；关键坑点：缺页重执原指令（EPC 指向原指令），DMA 刚写回主存的页不在 L1/L2/L3 Cache 中，重执后 TLB 命中但各级 Cache 全 Miss。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/低位交叉编址与主存的位扩展的准确辨析" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/低位交叉编址与主存的位扩展的准确辨析">低位交叉编址与主存的位扩展的准确辨析</a> — 位扩展拼一字 vs 低位交叉多体流水；物理位扩展+按字节编址必导出逻辑低位交叉，未对齐 <code>int</code> 跨字需 2 周期（<span class="ftc-color ftc-color-red">笔误提醒</span>：末行 <code>9H=1001</code> 非 <code>1000</code>）。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/12时间局部性与空间局部性" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/12时间局部性与空间局部性">12时间局部性与空间局部性</a> — 对比 2017 与 2023 真题：<code>a[i][j]</code> 仅访 1 次无时间局部性但有空间局部性；内层反复从 <code>a[0]</code> 读到 <code>a[i]</code> 两者皆有。</li>
+<li><em>(跨科联动见 <a href="../../../AI+/408/知识索引/01-跨科联动、规范与刷题索引" class="internal alias" data-slug="AI+/408/知识索引/01-跨科联动、规范与刷题索引">01-跨科联动、规范与刷题索引</a>：<a href="../../../考研🤑/学习/408/cache与页表" class="internal alias" data-slug="考研🤑/学习/408/cache与页表">cache与页表</a> / <a href="../../../考研🤑/学习/408/修改页面-修改页表" class="internal alias" data-slug="考研🤑/学习/408/修改页面-修改页表">修改页面-修改页表</a> / <a href="../../../考研🤑/学习/408/块" class="internal alias" data-slug="考研🤑/学习/408/块">块</a>。)</em></li>
+</ul>
+<hr/>
+<h2 id="三指令系统cpu-时序与微程序9-篇">三、指令系统、CPU 时序与微程序（9 篇）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三指令系统cpu-时序与微程序9-篇" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>重合提示 </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p><a href="../../../考研🤑/学习/408/J计算机组成原理/13-是否属于ISA" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/13-是否属于ISA">13-是否属于ISA</a>、<a href="../../../考研🤑/学习/408/J计算机组成原理/3BR的不可修改与可见性" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/3BR的不可修改与可见性">3BR的不可修改与可见性</a> 与 <a href="../../../考研🤑/学习/408/J计算机组成原理/7CPU结构体系图" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/7CPU结构体系图">7CPU结构体系图</a> 在寄存器可见性上重合，冲刺主读 <a href="../../../考研🤑/学习/408/J计算机组成原理/13-是否属于ISA" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/13-是否属于ISA">13-是否属于ISA</a> 即可。</p>
+</div>
+</blockquote>
+<ul>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/13-是否属于ISA" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/13-是否属于ISA">13-是否属于ISA</a> <span class="ftc-color ftc-color-green">[可见性主读]</span> — 属 ISA（汇编/编译器可见）：指令格式、寻址、PC/PSW/GPR/SP、大小端、中断、I/O 编址；不属 ISA：IR/MAR/MDR、Cache、微指令、流水线、主频/CPI。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/3BR的不可修改与可见性" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/3BR的不可修改与可见性">3BR的不可修改与可见性</a> — 基址（OS 控，BR 定 A 变，重定位）vs 变址（用户控，A 定 IX 变，数组循环）；BR 物理属 GPR 故语法可见但运行期不可改。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/7CPU结构体系图" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/7CPU结构体系图">7CPU结构体系图</a> <span class="ftc-color ftc-color-orange">[纯大纲列表]</span> — 标注 CPU 各部件 <code>[用户可见]</code> 与 <code>[用户不可见]</code>。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/第四章-指令系统" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/第四章-指令系统">第四章-指令系统</a> <span class="ftc-color ftc-color-orange">[纯大纲提纲]</span> — 扩展操作码（上层留 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">m</span></span></span></span> 状态，下层扩 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">m</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6644em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.6644em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span></span></span></span></span></span></span></span>）、十种寻址公式与 x86/CISC/RISC 框架。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/14栈的提前下探" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/14栈的提前下探">14栈的提前下探</a> — 函数栈帧由编译器统一 <code>sub esp, N</code> 提前下探适配数组向高址递增；中断现场保护、cdecl 传参、内核上下文切换则逐个 <code>push</code>。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/4指令周期.机器周期.时钟周期" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/4指令周期.机器周期.时钟周期">4指令周期.机器周期.时钟周期</a> — 微程序 1 微周期 = 1 机器周期 = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> 时钟周期；流水线不缩单指令周期，仅降宏观 CPI。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/5晶体振荡到指令周期的完整时序链路" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/5晶体振荡到指令周期的完整时序链路">5晶体振荡到指令周期的完整时序链路</a> — 晶振→PLL 主时钟→节拍 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3117em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>→微操作→机器周期→FSM 指令周期全链扩展。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/6控制存储器.微程序.微指令的储存细节强化理解" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/6控制存储器.微程序.微指令的储存细节强化理解">6控制存储器.微程序.微指令的储存细节强化理解</a> — CM 去重三机制：公用取指微程序、NA 字段非连续与尾部共享、<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">μ</span><span class="mord text"><span class="mord">PC</span></span></span></span></span> 栈微子程序。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/8机器指令-指令-微指令" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/8机器指令-指令-微指令">8机器指令-指令-微指令</a> — 统一编址无专用 I/O 指令、原语靠关/开中断保原子、1 机器指令 = 1 微程序 = <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">N</span></span></span></span> 微指令（注意 Callout 与 4 号在微周期粒度口径上的差异）。</li>
+</ul>
+<hr/>
+<h2 id="四流水线中断与分时复用6-篇">四、流水线、中断与分时复用（6 篇）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四流水线中断与分时复用6-篇" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/15如何理解时钟周期由相邻状态单元间组合逻辑的最大延迟决定" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/15如何理解时钟周期由相邻状态单元间组合逻辑的最大延迟决定">15如何理解时钟周期由相邻状态单元间组合逻辑的最大延迟决定</a> — 单周期由最慢整条指令 <code>lw</code> 决定；多周期/流水线由最慢单步或最慢段+锁存器决定。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/16数据相关的安全间隔" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/16数据相关的安全间隔">16数据相关的安全间隔</a> <span class="ftc-color ftc-color-green">[流水线必背]</span> — 无转发+前半写后半读（王道默认）：间隔 2 条；无转发同周期不可读写（2012 真题）：间隔 3 条；有转发：普通 ALU 0 条，Load-Use 必停顿 1 周期（间隔 1 条），读寄存器必在 ID 段。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/17五段式流水线各流水段的分工" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/17五段式流水线各流水段的分工">17五段式流水线各流水段的分工</a> — IF/ID/EX/MEM/WB 分工，无操作段（如 <code>ADD</code> 在 MEM）空跑仍占 1 周期。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/20对于五段式流水线的MEM段的进一步认识" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/20对于五段式流水线的MEM段的进一步认识">20对于五段式流水线的MEM段的进一步认识</a> — <code>add</code> 不可跳过 MEM 防 WB 写端口结构相关；Cache Miss 触发 Stall 冻结而非拉长时钟周期。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/18广义中断与狭义中断" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/18广义中断与狭义中断">18广义中断与狭义中断</a> — 计组单提“中断”默认指外中断（异步/指令末采样/可屏蔽），异常同步立响；多重中断保存现场后必开中断允许嵌套。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/19计算机中的分时复用-DRAM地址线复用-总线地址线数据线复用-IO接口两寄存器的复用的总结" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/19计算机中的分时复用-DRAM地址线复用-总线地址线数据线复用-IO接口两寄存器的复用的总结">19计算机中的分时复用-DRAM地址线复用-总线地址线数据线复用-IO接口两寄存器的复用的总结</a> <span class="ftc-color ftc-color-green">[高综合度主读]</span> — 复用总线突发 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> 数据耗 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.1389em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">clk</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span>（峰值带宽不扣地址周期）；DRAM 引脚 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop">max</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">c</span><span class="mclose">)</span></span></span></span> 且 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≤</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">c</span></span></span></span>；I/O 数据线不传握手应答，状态（只读）与控制（只写）靠 RD/WR 共享端口。</li>
+<li><a href="../../../考研🤑/学习/408/J计算机组成原理/9数据总线的控制信息与控制线的控制信号" class="internal alias" data-slug="考研🤑/学习/408/J计算机组成原理/9数据总线的控制信息与控制线的控制信号">9数据总线的控制信息与控制线的控制信号</a> <span class="ftc-color ftc-color-orange">[与 19 号第 3 节高度重合]</span> — 区分数据线命令字（软件层决定做什么）与控制线电平（硬件层 RD/WR/CS/INTR 决定何时）。</li>
+</ul>
+<hr/>
+<h2 id="五计组历年大题真题池15-篇位于-强化大题计原">五、计组历年大题真题池（15 篇，位于 <code>强化——大题/计原/</code>）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#五计组历年大题真题池15-篇位于-强化大题计原" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li>运算与数据表示（3 篇）：
+<ul>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2011年-王道p48t3" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2011年-王道p48t3">2011年-王道p48t3</a> — 无符号与补码共用加法器及 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⊕</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8917em;vertical-align:-0.2083em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2083em;"><span></span></span></span></span></span></span></span></span></span>。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2017年-王道p74-t5" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2017年-王道p74-t5">2017年-王道p74-t5</a> <span class="ftc-color ftc-color-green">[详实必看]</span> — IEEE 754 <code>float</code> 四步法、四舍六入五成双、24 位有效位、无符号下溢死循环与最大数 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">23</span></span></span></span></span></span></span></span></span><span class="mclose">)</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">127</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2020年-王道p48t4" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2020年-王道p48t4">2020年-王道p48t4</a> — 串行乘法控制逻辑三作用与软/串/阵列乘周期对比。</li>
+</ul>
+</li>
+<li>存储系统与 TLB-Cache（4 篇）：
+<ul>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2011年真题-TLB-cache" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2011年真题-TLB-cache">2011年真题-TLB-cache</a> — TLB 与一级页表字段及虚页号隐含下标（注：L11 标记+组号合称实应为虚页号）。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2016真题-TLB-chche" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2016真题-TLB-chche">2016真题-TLB-chche</a> — 二路组相联、Cache 直写 vs 页表回写；<span class="ftc-color ftc-color-red">严重笔误提醒</span>：L3 算组数漏除以路数 2！</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2018年真题-TLB-cache" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2018年真题-TLB-cache">2018年真题-TLB-cache</a> — Cache 附加位（有效/LRU/脏位）与由组号位数反推总容量。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/2021年真题-TLB-cache" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/2021年真题-TLB-cache">2021年真题-TLB-cache</a> — 2 路组相联 TLB <code>虚页号 mod 8</code> 与 LRU 替换六段答题模板。</li>
+</ul>
+</li>
+<li>指令系统（5 篇）：
+<ul>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2017" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2017">真题-4指令系统-2017</a> — 变长判 CISC、CF/OF 公式与无符号减法模原理（注：L3 <code>D1 E2</code> 为两字节非一字节）。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019">真题-4指令系统-2019</a> — 相对转移、大小端、溢出改 <code>long long</code> 与自陷指令；<span class="ftc-color ftc-color-red">严重笔误提醒</span>：L5 写反为 <code>(PC)-目的地址</code>，实应为 <code>目的地址-(PC)</code>！</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019-2" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2019-2">真题-4指令系统-2019-2</a> — 判断指令是否同页必看虚页号，不可仅凭代码长度 &lt; 页大小草率判定。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2023-王道p184" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2023-王道p184">真题-4指令系统-2023-王道p184</a> — 审题防死背 + 重列十种数据寻址清单。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2024-王道p185" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-4指令系统-2024-王道p185">真题-4指令系统-2024-王道p185</a> — RISC-V 字长→寄存器→<code>shamt</code> 位宽链、补码 <code>imm</code> 符号扩展相加。</li>
+</ul>
+</li>
+<li>中央处理器与流水线（3 篇）：
+<ul>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2014-流水线-王道p260" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2014-流水线-王道p260">真题-5中央处理器-2014-流水线-王道p260</a> — 同指令数据+控制冒险、循环段指令 Cache 命中率与 <code>bne</code> 当前 PC 两口径辨析。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2015-王道p219" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2015-王道p219">真题-5中央处理器-2015-王道p219</a> — PC 加法走 ALU+MUX 及高低位审题。</li>
+<li><a href="../../../考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2022-王道p220" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/计原/真题-5中央处理器-2022-王道p220">真题-5中央处理器-2022-王道p220</a> — 译码器（写使能）vs MUX（数据读）及慢主存 <code>PCout,MARin</code> 与 <code>Read</code> 分步写原因。</li>
+</ul>
+</li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-5" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#03-计算机组成原理索引46-篇--45-分" data-for="03-计算机组成原理索引46-篇--45-分">03 计算机组成原理索引（46 篇 · 45 分）</a></li><li class="depth-1"><a href="#一数据表示定点运算与-c-类型转换10-篇位于-j计算机组成原理" data-for="一数据表示定点运算与-c-类型转换10-篇位于-j计算机组成原理">一、数据表示、定点运算与 C 类型转换（10 篇，位于 J计算机组成原理/）</a></li><li class="depth-1"><a href="#二存储系统局部性与虚存全链路4-篇" data-for="二存储系统局部性与虚存全链路4-篇">二、存储系统、局部性与虚存全链路（4 篇）</a></li><li class="depth-1"><a href="#三指令系统cpu-时序与微程序9-篇" data-for="三指令系统cpu-时序与微程序9-篇">三、指令系统、CPU 时序与微程序（9 篇）</a></li><li class="depth-1"><a href="#四流水线中断与分时复用6-篇" data-for="四流水线中断与分时复用6-篇">四、流水线、中断与分时复用（6 篇）</a></li><li class="depth-1"><a href="#五计组历年大题真题池15-篇位于-强化大题计原" data-for="五计组历年大题真题池15-篇位于-强化大题计原">五、计组历年大题真题池（15 篇，位于 强化——大题/计原/）</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../postscript.js" type="module" data-persist="true"></script></html>

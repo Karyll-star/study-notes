@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>计算机数据结构错题标记题-题号整理</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="计算机数据结构错题标记题-题号整理"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="计算机数据结构错题标记题-题号整理"/><meta name="twitter:description" content="一-绪论 1 3x 存储结构 顺序存储 链式存储 散列存储 逻辑结构 集合 线性 树形 网状 2 2 算法 必须 具备五特性 不能仅从时间/空间复杂度片面的评价算法，还包括如健壮性、正确性等 4 6 11 12 15、17x 时间复杂度问题 循环主体中的变量参与循环条件的判断 列表达式 求循环次数k等价于n的最高幂次 循环主体中的变量不参与循环条件的判断 数学归纳法 递推关系式 等比、等差数列 特别的对于17，双层嵌套，但是实际上深层的等比数列求和的项数就反应了上层的循环次数 二-线性表 2 2 顺序表、栈、队列都可以使用一维数组表示 5 存取 写入、保存、赋值、修改 读取、访问、取出、使用..."/><meta property="og:description" content="一-绪论 1 3x 存储结构 顺序存储 链式存储 散列存储 逻辑结构 集合 线性 树形 网状 2 2 算法 必须 具备五特性 不能仅从时间/空间复杂度片面的评价算法，还包括如健壮性、正确性等 4 6 11 12 15、17x 时间复杂度问题 循环主体中的变量参与循环条件的判断 列表达式 求循环次数k等价于n的最高幂次 循环主体中的变量不参与循环条件的判断 数学归纳法 递推关系式 等比、等差数列 特别的对于17，双层嵌套，但是实际上深层的等比数列求和的项数就反应了上层的循环次数 二-线性表 2 2 顺序表、栈、队列都可以使用一维数组表示 5 存取 写入、保存、赋值、修改 读取、访问、取出、使用..."/><meta property="og:image:alt" content="一-绪论 1 3x 存储结构 顺序存储 链式存储 散列存储 逻辑结构 集合 线性 树形 网状 2 2 算法 必须 具备五特性 不能仅从时间/空间复杂度片面的评价算法，还包括如健壮性、正确性等 4 6 11 12 15、17x 时间复杂度问题 循环主体中的变量参与循环条件的判断 列表达式 求循环次数k等价于n的最高幂次 循环主体中的变量不参与循环条件的判断 数学归纳法 递推关系式 等比、等差数列 特别的对于17，双层嵌套，但是实际上深层的等比数列求和的项数就反应了上层的循环次数 二-线性表 2 2 顺序表、栈、队列都可以使用一维数组表示 5 存取 写入、保存、赋值、修改 读取、访问、取出、使用..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="一-绪论 1 3x 存储结构 顺序存储 链式存储 散列存储 逻辑结构 集合 线性 树形 网状 2 2 算法 必须 具备五特性 不能仅从时间/空间复杂度片面的评价算法，还包括如健壮性、正确性等 4 6 11 12 15、17x 时间复杂度问题 循环主体中的变量参与循环条件的判断 列表达式 求循环次数k等价于n的最高幂次 循环主体中的变量不参与循环条件的判断 数学归纳法 递推关系式 等比、等差数列 特别的对于17，双层嵌套，但是实际上深层的等比数列求和的项数就反应了上层的循环次数 二-线性表 2 2 顺序表、栈、队列都可以使用一维数组表示 5 存取 写入、保存、赋值、修改 读取、访问、取出、使用..."/><meta name="generator" content="Quartz"/><link href="../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(data => data.json())</script></head><body data-slug="考研🤑/学习/408/强化选择题整理/计算机数据结构错题标记题-题号整理"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-257"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-257" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/">考研🤑</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/">学习</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../考研🤑/学习/408/强化选择题整理/">强化选择题整理</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>计算机数据结构错题标记题 题号整理</a></div></nav><h1 class="article-title">计算机数据结构错题标记题-题号整理</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-12T14:09:32.889Z">2026年12月12日</time><span>25分钟阅读</span></p></div></div><article class="popover-hint"><ul>
+<li>一-绪论
+<ul>
+<li>1
+<ul>
+<li>3x
+<ul>
+<li>存储结构
+<ul>
+<li>顺序存储</li>
+<li>链式存储</li>
+<li>散列存储</li>
+</ul>
+</li>
+<li>逻辑结构
+<ul>
+<li>集合</li>
+<li>线性</li>
+<li>树形</li>
+<li>网状</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>2
+<ul>
+<li>2
+<ul>
+<li>算法 必须 具备五特性</li>
+<li>不能仅从时间/空间复杂度片面的评价算法，还包括如健壮性、正确性等</li>
+</ul>
+</li>
+<li>4</li>
+<li>6</li>
+<li>11</li>
+<li>12</li>
+<li>15、17x
+<ul>
+<li>时间复杂度问题</li>
+<li>循环主体中的变量参与循环条件的判断
+<ul>
+<li>列表达式</li>
+<li>求循环次数k等价于n的最高幂次</li>
+</ul>
+</li>
+<li>循环主体中的变量不参与循环条件的判断
+<ul>
+<li>数学归纳法</li>
+<li>递推关系式</li>
+<li>等比、等差数列</li>
+</ul>
+</li>
+<li>特别的对于17，双层嵌套，但是实际上深层的等比数列求和的项数就反应了上层的循环次数</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>二-线性表
+<ul>
+<li>2
+<ul>
+<li>2
+<ul>
+<li>顺序表、栈、队列都可以使用一维数组表示</li>
+</ul>
+</li>
+<li>5
+<ul>
+<li>存取
+<ul>
+<li>写入、保存、赋值、修改</li>
+<li>读取、访问、取出、使用</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>7
+<ul>
+<li>顺序表就是顺序存放的线性表</li>
+<li>顺序表删除、插入节点在非末尾，需要移动大量元素</li>
+</ul>
+</li>
+<li>8
+<ul>
+<li>对链表指针进行操作，需要先拿到想要的指针。但是传统单链表每次都需要从头指针开始，遍历得到目的指针</li>
+</ul>
+</li>
+<li>12</li>
+</ul>
+</li>
+<li>3-全部-第一遍没做。。
+<ul>
+<li>31
+<ul>
+<li>静态链表需要提前申请固定的内存空间，空间大小不可更改</li>
+<li>静态链表的指针实际上是在数组中的相对位置，例如指针为2意思是指向数组下标为2的第三个元素</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>三-栈、队列和数组
+<ul>
+<li>1
+<ul>
+<li>14
+<ul>
+<li>根据选项倒推</li>
+</ul>
+</li>
+<li>23
+<ul>
+<li>C语言中允许字母与下划线作为标识符开头</li>
+<li>但是不允许数字开头</li>
+<li>栈的输出序列不是简单的A33，有一些排列组合方式就是没有</li>
+<li>事实上出栈序列的可能性为卡特兰数（1/n+1）C（n 2n）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<ol start="2">
+<li></li>
+</ol>
+<ul>
+<li>6
+<ul>
+<li>front指向队首元素的前一个元素</li>
+</ul>
+</li>
+<li>8</li>
+<li>11
+<ul>
+<li>顺序访问（遍历）≠随机访问</li>
+</ul>
+</li>
+<li>14
+<ul>
+<li>队头-负责出队-删除</li>
+<li>队尾-负责入队-增加</li>
+<li>参考现实排队</li>
+<li></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th><strong>链表端点</strong></th><th><strong>插入操作（入队）</strong></th><th><strong>删除操作（出队）</strong></th><th><strong>关键原因</strong></th></tr></thead><tbody><tr><td><strong>链头</strong></td><td><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></td><td><strong><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></strong></td><td>表头删除仅需修改首指针（<code>front = front->next</code>），无需找前驱</td></tr><tr><td><strong>链尾</strong>（设尾指针）</td><td><strong><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></strong></td><td><strong><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></strong></td><td>表尾删除必须将尾指针<strong>回退</strong>到倒数第二个结点；单链表没有回退指针，必须从头遍历查找前驱</td></tr></tbody></table></div>
+<ul>
+<li>三续
+<ul>
+<li>2续
+<ul>
+<li>14续
+<ul>
+<li>单链表队头必须设置在链头</li>
+<li>循环单链表可以只设置一个指针链尾</li>
+<li>循环双链表无所谓</li>
+</ul>
+</li>
+<li>15
+<ul>
+<li>一般情况下都是链头对应队头</li>
+<li>链尾对应队尾</li>
+</ul>
+</li>
+<li>17
+<ul>
+<li>只设头指针——没有头结点、没有尾指针</li>
+<li>循环单链表，需要链位指向链头</li>
+</ul>
+</li>
+<li>22
+<ul>
+<li>循环数组实现队列
+<ul>
+<li>**最常见的处理手段——1“牺牲一个单元法”。</li>
+<li>若不采取额外手段，队满和队空的指针条件都会沦为 <code>front == rear</code>。</li>
+<li><strong>2. 增设 <code>size</code> 变量（最直观）</strong>
+<ul>
+<li>初始化：<code>size = 0</code>。</li>
+<li>进队成功时执行 <code>size++</code>，出队成功时执行 <code>size--</code>。</li>
+<li>指针 <code>front</code> 与 <code>rear</code> 仅负责定位下标，判空和判满完全由 <code>size</code> 的数值决定，所有数组单元均可存入有效数据。
+<strong>3. 增设 <code>tag</code> 标记（最省空间）</strong></li>
+</ul>
+</li>
+<li>核心逻辑：只有<strong>出队</strong>才会导致队列变空，只有<strong>入队</strong>才会导致队列变满。</li>
+<li>维护规则：每次入队成功置 <code>tag = 1</code>；每次出队成功置 <code>tag = 0</code>。</li>
+<li>当 <code>front == rear</code> 重合时：
+<ul>
+<li>若最近一次是出队操作（<code>tag == 0</code>），判定为<strong>队空</strong>；</li>
+<li>若最近一次是入队操作（<code>tag == 1</code>），判定为<strong>队满</strong></li>
+</ul>
+</li>
+<li>若题目<strong>未做任何特殊说明</strong>（没有提到 <code>size</code> 或 <code>tag</code>，直接给出数组长度 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span>），按 408 惯例默认采用“牺牲一个单元法”，队列最大容量为 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<ol start="3">
+<li></li>
+</ol>
+<ul>
+<li>10
+<ul>
+<li>深度优先搜索DFS-栈
+<ul>
+<li>前序遍历</li>
+<li>中序遍历</li>
+<li>后序遍历</li>
+</ul>
+</li>
+<li>广度优先搜索BFS-队列</li>
+</ul>
+</li>
+<li>11
+<ul>
+<li>消除递归不一定要使用栈
+<ul>
+<li>显式栈模拟递归过程</li>
+<li>迭代</li>
+</ul>
+</li>
+<li>栈和队列都是操作受限的线性表
+<ul>
+<li>栈只允许在表的一端进行操作</li>
+<li>队列只允许在表的两端操作</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>10
+<ul>
+<li>非零元素较少</li>
+</ul>
+</li>
+<li>14</li>
+<li>15
+<ul>
+<li>思考 个数 与 间隔 的关系
+<ul>
+<li>减出来的是间隔</li>
+<li>加要加间隔</li>
+<li>间隔+1是个数</li>
+<li>往往给个数或问个数</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>四-串
+<ul>
+<li>1、2
+<ul>
+<li>12
+<ul>
+<li>细读题</li>
+<li>重做一遍</li>
+<li>把握kmp算法的next数组与nextval数组的手算</li>
+<li>修正的next数组就是nextval数组</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>五-树与二叉树
+<ul>
+<li>1
+<ul>
+<li>8</li>
+</ul>
+</li>
+<li>2
+<ul>
+<li>1
+<ul>
+<li>“就是”是个很强的词，意思是等于</li>
+</ul>
+</li>
+<li>6
+<ul>
+<li>二叉树是有序树</li>
+</ul>
+</li>
+<li>8
+<ul>
+<li>N1与n奇偶性相反</li>
+</ul>
+</li>
+<li>14</li>
+<li>15
+<ul>
+<li>从1到h层一共<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.9324em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">h</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>个结点</li>
+<li>第h层有<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">h</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>个结点</li>
+</ul>
+</li>
+<li>16</li>
+<li>17</li>
+<li>19
+<ul>
+<li>认真分析每一个选项，没有选项是多余的</li>
+<li>根节点十分特殊
+<ul>
+<li>根节点没有双亲-没有指针指向根节点</li>
+<li>当n=1时，根节点也是叶结点</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>28
+<ul>
+<li>牢记“‘任意’……‘至少’……”这种说法</li>
+<li>需要考虑的是在最坏的情况下，至少需要多少……</li>
+<li>对应的是极限的工程情况-具有丰富的现实意义</li>
+<li>核心-逻辑、工程</li>
+<li>顺序存储的非完全二叉树的二叉树需要补充空结点占位</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>3
+<ul>
+<li>20、21
+<ul>
+<li>释放二叉树——后序遍历+递归：返回时不断删除</li>
+<li>二叉树镜像：升序变降序、降序变升序——仅中序不行</li>
+<li></li>
+</ul>
+</li>
+<li>25</li>
+<li>26</li>
+<li>27
+<ul>
+<li>先序线索二叉树难以求先序前驱</li>
+<li>后续线索二叉树难以求后序后继</li>
+<li>（需要三叉链表）</li>
+</ul>
+</li>
+<li>28</li>
+<li>29</li>
+<li>34
+<ul>
+<li>先序序列与后序序列<strong>完全相反</strong>——h=n，单串型</li>
+<li>中序遍历序列  划分  左右——左根右</li>
+</ul>
+</li>
+<li>35
+<ul>
+<li>该题目里先序aebdc与后序bcdea</li>
+<li>易知a是根节点</li>
+<li>那么去掉a有先序ebdc后序bcde</li>
+<li>易知e是去掉a后根节点</li>
+<li>即a只有一棵子树</li>
+</ul>
+</li>
+<li>38
+<ul>
+<li>事实上所有遍历序列问题都可以转换成栈的入栈出栈问题</li>
+<li>先/后序/层次遍历序列即为入栈序列</li>
+<li>出栈序列即为中序遍历序列</li>
+<li>对应的出栈序列（中序遍历序列））的可能性（也即可能的二叉树）有卡特兰数个1/(n+1) * C (2n,n)</li>
+<li>先序遍历就是第一次到达结点就入栈</li>
+<li>后序就是第三次</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>2</li>
+<li>5</li>
+<li>9
+<ul>
+<li>紧扣定义——树对应的二叉树没有左孩子，意味着在树里该结点没有孩子</li>
+<li>与数学题不同，408出题可能从工程的角度出发：如多给无用/干扰的条件</li>
+</ul>
+</li>
+<li>10</li>
+<li>15
+<ul>
+<li>绘图实际分析情况</li>
+</ul>
+</li>
+<li>16
+<ul>
+<li>最后一个右兄弟没有右孩子</li>
+</ul>
+</li>
+<li>21
+<ul>
+<li>任何一个森林都可以转换成一棵二叉树✔</li>
+<li>《表达式树》
+<ul>
+<li>中序遍历序列——中缀表达式</li>
+<li>先序遍历序列——前缀表达式（波兰式）</li>
+<li>后序遍历序列——后缀表达式（逆波兰式）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>5
+<ul>
+<li>3</li>
+<li>4
+<ul>
+<li>p185、p188掌握绘制10二叉树图的能力</li>
+<li>左边是0右边是1</li>
+<li>已有编码对应的结点必须是叶结点</li>
+<li>从根结点向下记录序列</li>
+</ul>
+</li>
+<li>5
+<ul>
+<li>哈夫曼树是正则二叉树/严格二叉树</li>
+<li>但不一定是完全二叉树</li>
+</ul>
+</li>
+<li>8
+<ul>
+<li>哈夫曼树的带权路径长度
+<ul>
+<li>=所有分支结点的权值之和</li>
+<li>=全部叶结点的带权路径长度之和</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>9
+<ul>
+<li>哈夫曼树的度只有0或2
+<ul>
+<li>但是特别指出的 度为m的二叉树 ，度有0或m</li>
+<li>构造时每次选择m个最小的结点</li>
+</ul>
+</li>
+<li>构造函数表达式的题
+<ul>
+<li>抓住：结点数与分支数</li>
+<li>多做练习，尤其注意细节</li>
+<li>例如本题n=a(m-1)+1</li>
+<li>加上最开始的根节点：1</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>12
+<ul>
+<li>并查集可用于检查图的环路
+<ul>
+<li>并查集探测每一条边的两个端点，若有属于同一个集合的，则图存在环路</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>13
+<ul>
+<li>p186p189</li>
+<li>并查集可用于实现布鲁斯卡尔算法
+<ul>
+<li>先判环（回路）</li>
+<li>没有回路则加入最小生成树</li>
+</ul>
+</li>
+<li>并查集可用于判断无向图的连通性
+<ul>
+<li>遍历无向图的边，将边的两端点加入集合</li>
+<li>于是连通的结点都在同一集合</li>
+<li>不流通的在其他集合</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>19</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>六-图
+<ul>
+<li>1
+<ul>
+<li>1</li>
+<li>3
+<ul>
+<li>子图的边必须是属于子图的顶点的，不能是孤零零的一条边，虽然是属于图</li>
+<li>无向图的连通分量-无向图的极大连通子图</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>强连通图的各个顶点间都有“路径”，不一定有弧</li>
+</ul>
+</li>
+<li>5</li>
+<li>6
+<ul>
+<li>至少</li>
+<li>至多</li>
+</ul>
+</li>
+<li>8
+<ul>
+<li>度包括
+<ul>
+<li>入度</li>
+<li>出度</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>12
+<ul>
+<li>强连通分量
+<ul>
+<li>一个顶点若与其他顶点强连通路径，则它自己就是一个强连通分量</li>
+<li>注意不等于强连通个数</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>13</li>
+<li>14</li>
+<li>16</li>
+<li>17</li>
+</ul>
+</li>
+<li>2
+<ul>
+<li>1
+<ul>
+<li>如果邻接矩阵的严格上三角区（或严格下三角区）元素全为 0，则该图一定是有向无环图（DAG），即图中绝对不存在环。</li>
+<li>有向无环图存在拓扑序列</li>
+</ul>
+</li>
+<li>2</li>
+<li>8
+<ul>
+<li>A^n 的元素aij ^n  表示从顶点i到j的长度为n的路径的个数，如aij^2 =3表示从顶点i到顶点j存在3条长度为2的路径</li>
+</ul>
+</li>
+<li>13</li>
+<li>14</li>
+<li>15</li>
+<li>16</li>
+</ul>
+</li>
+<li>3
+<ul>
+<li>2
+<ul>
+<li>有向图不存在回路也可能有顶点被访问两次
+<ul>
+<li>例如A、B都有指向C，则C被访问两次</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>n个顶点e条边的图采用邻接表存储
+<ul>
+<li>BFS
+<ul>
+<li>时间复杂度-O(n+e)</li>
+<li>空间复杂度-O(n)</li>
+</ul>
+</li>
+<li>DFS
+<ul>
+<li>时间复杂度-O(n+e)</li>
+<li>空间复杂度-O(n)</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>7
+<ul>
+<li>只有访问完上一个结点的全部相连结点，才能返回到更上一层，访问与更上一层相连的结点</li>
+</ul>
+</li>
+<li>11</li>
+<li>12
+<ul>
+<li>判环
+<ul>
+<li>拓扑序列</li>
+<li>DFS</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>13
+<ul>
+<li>极大联通子图
+<ul>
+<li>是 无向图（不一定联通）的连通分量</li>
+</ul>
+</li>
+<li>极小连通子图
+<ul>
+<li>是 连通无向图 的生成树</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>14
+<ul>
+<li>广度优先算法又可用于最小生成树，对应生成树的高度小于等于DFS的生成树</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>3</li>
+<li>4
+<ul>
+<li>图的最小生成树不一定唯一，但 代价（总权值）一定相等</li>
+</ul>
+</li>
+<li>7
+<ul>
+<li>最短路径一定是简单路径：不出现重复结点</li>
+<li>简单回路：起始结点与结束结点相同</li>
+<li>简单图：没有重复边与指向自己的边 （对应多重图）</li>
+</ul>
+</li>
+<li>11
+<ul>
+<li>BFS仅能间接反映有无环，非不要不选可以判断环</li>
+<li>求最短路径允许有环</li>
+</ul>
+</li>
+<li>13
+<ul>
+<li>拓扑排序算法中，入度为零的顶点，既可以使用栈又可以使用队列暂存</li>
+</ul>
+</li>
+<li>14
+<ul>
+<li>拓扑排序
+<ul>
+<li>若有A指向B的弧，则B在拓扑序列里必须在A的后面</li>
+</ul>
+</li>
+<li>有向无环图的拓扑序列唯一，不意味着图可以唯一确定</li>
+</ul>
+</li>
+<li>16
+<ul>
+<li>紧扣定义，谨慎推理</li>
+</ul>
+</li>
+<li>18</li>
+<li>19
+<ul>
+<li>拓扑排序 得到的线性序列称为<strong>拓扑有序序列</strong>，通常简称为<strong>拓扑序列</strong></li>
+<li>而 有序的拓扑有序序列 是指按照（）单调递增排列的拓扑有序序列</li>
+</ul>
+</li>
+<li>20
+<ul>
+<li>逆拓扑有序——拓扑有序逆序：被指向的结点反而在前</li>
+</ul>
+</li>
+<li>22</li>
+<li>23</li>
+<li>24
+<ul>
+<li>以a事件为 尾 的弧== 以a事件为 始 的弧</li>
+</ul>
+</li>
+<li>25
+<ul>
+<li>缩短所有关键路径上共有的关键活动的持续时间，可以缩短关键路径长度</li>
+<li>即使缩短后发生关键路径转移，但关键路径也已经缩短了</li>
+</ul>
+</li>
+<li>30</li>
+<li>31</li>
+<li>35</li>
+<li>41
+<ul>
+<li>原本：输出-进入递归-退出递归</li>
+<li>得到：拓扑有序序列</li>
+<li>现在：进入递归-输出-退出递归</li>
+<li>得到：逆拓扑有序序列</li>
+</ul>
+</li>
+<li>44
+<ul>
+<li>没纳入（没固定）——不能当作中介</li>
+<li>纳入（固定）-可以当作中介</li>
+</ul>
+</li>
+<li>46
+<ul>
+<li>prim算法与kruskal算法是用来得到最小生成树——不一定对应着最短路径长度</li>
+<li>BFS在权值均为1时，可以得到某点到其他点的最短路径长度</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>七-查找
+<ul>
+<li>1、2
+<ul>
+<li>2</li>
+<li>5</li>
+<li>8
+<ul>
+<li><strong>折半查找判定树</strong>必然是一棵<strong>平衡的二叉排序树</strong>；</li>
+<li>但<strong>二叉排序树</strong>并不一定是折半查找判定树。——与数据输入的顺序有关，可能是一棵单支树</li>
+</ul>
+</li>
+<li>13
+<ul>
+<li>从二叉排序树的角度</li>
+</ul>
+</li>
+<li>14
+<ul>
+<li>从折半查找判定树的角度思考，失败查找次数就是失败结点的路径</li>
+</ul>
+</li>
+<li>15</li>
+<li>23
+<ul>
+<li>二叉判别树
+<ul>
+<li>任意结点的左右子树的结点数差值要统一</li>
+<li>全树左结点多：mid向上取整</li>
+<li>全树右结点多：mid向下取整</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>25
+<ul>
+<li>折半查找的两大条件
+<ul>
+<li>有序</li>
+<li>数组（随机访问）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>3
+<ul>
+<li>1</li>
+<li>4</li>
+<li>5
+<ul>
+<li>二叉排序树数字序列问题</li>
+<li>数字标上下一个数字是变大还是变小
+<ul>
+<li>若变大，上点，后面的都要更大</li>
+<li>若变小，反之</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>9
+<ul>
+<li><strong>二叉查找树</strong>=<strong>二叉排序树</strong>=<strong>二叉搜索树</strong></li>
+<li>≠<strong>折半查找判定树</strong></li>
+<li>绘制：当高度为4时，情况最复杂，又分为3小类共20种</li>
+<li>对应的数学模型：卡特兰数
+<ul>
+<li>相当于中序序列确定
+<ul>
+<li><strong>任何一棵二叉查找树的中序遍历（In-order Traversal）结果，必然是所有结点关键字按升序排列的有序序列。</strong></li>
+</ul>
+</li>
+<li>树的形态不确定-先序序列不确定</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>11
+<ul>
+<li>AVL的最少最高递推公式</li>
+</ul>
+</li>
+<li>17
+<ul>
+<li>AVL与RBT的查找、插入、删除的时间复杂度一样</li>
+</ul>
+</li>
+<li>18
+<ul>
+<li>2^h -1  全黑</li>
+<li>2^2h -1 红黑相间</li>
+</ul>
+</li>
+<li>26
+<ul>
+<li>最少最高递推公式：Cn=C(n-1)+C(n-2)+1</li>
+<li>由C(n-1)到C(n)需要度为1或0的结点都各加上1</li>
+</ul>
+</li>
+<li>28</li>
+<li>31</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>1</li>
+<li>3</li>
+<li>5</li>
+<li>6
+<ul>
+<li>B树高度与结点数都不包括失败结点</li>
+</ul>
+</li>
+<li>8
+<ul>
+<li>意识到关键字与孩子数间的关系</li>
+<li>n个关键字，则有n+1个孩子</li>
+<li>下一层共有nX(n+1)个关键字</li>
+</ul>
+</li>
+<li>10
+<ul>
+<li>B树一个结点的大小=一个磁盘块的大小</li>
+<li>每前往读取B树的下一层，就要进行一次IO</li>
+<li>注意细节——根节点已经读入</li>
+</ul>
+</li>
+<li>11
+<ul>
+<li>插入导致的IO次数最多为 3h+1
+<ul>
+<li>h    查找</li>
+<li>2h  分裂（h个变成2h个，每个是一个磁盘块的大小）</li>
+<li>1    新的根节点</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>12</li>
+<li>24
+<ul>
+<li>新插入的结点，分裂前位于叶结点
+<ul>
+<li>但是分裂后可能移动到父结点</li>
+</ul>
+</li>
+<li>删除操作一定会引起叶结点的变化
+<ul>
+<li>B树删除关键字，需要让前驱或后继关键字顶替
+<ul>
+<li>前驱关键字就是左子树最右下的关键字</li>
+<li>后继关键字就是右子树最左下的关键字</li>
+<li>它们都是叶结点的关键字</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>25
+<ul>
+<li>B树底平齐</li>
+<li>意识到关键字的个数与孩子数的等价关系</li>
+<li>分类讨论
+<ul>
+<li>h=2
+<ul>
+<li>根节点1个关键字</li>
+<li>2个</li>
+<li>3个</li>
+</ul>
+</li>
+<li>h=3</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>5
+<ul>
+<li>1
+<ul>
+<li>散列查找的拉链法是顺序表与链表的结合</li>
+<li>静态链表属于链表，不能随机存取</li>
+<li>折半查找两大条件
+<ul>
+<li>顺序表</li>
+<li>有序</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>3</li>
+<li>4</li>
+<li>6</li>
+<li>9</li>
+<li>21
+<ul>
+<li>散列查找的ASL失败与成功公式</li>
+<li>ASL失败=1/n Σ Ci
+<ul>
+<li>n=散列表达式的值域
+<ul>
+<li>例如 %7则取值为0~6 n=7</li>
+</ul>
+</li>
+<li>Ci为查找第i项时失败 的查找次数
+<ul>
+<li>例如 对于数组 0 1 2 3 4 5 6，若0 1 2均有数值，则对第0项的查找需要<del>比对关键字 3次</del> ，查找四次</li>
+<li><span class="ftc-color ftc-color-red">注意！ASL失败是从散列函数值域的角度，仅关注散列函数可以取得到的部分，如散列表有11项，而散列函数为%7，则ASL失败仅统计0~6项的查找长度</span></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>ASL成功=1/n Σ Ci
+<ul>
+<li>n=散列表里的元素个数</li>
+<li>Ci为成功查找第i项时 的查找次数
+<ul>
+<li>ASL成功是从现有元素的角度，若散列表有11项，现有元素为7项，则仅考虑这七项的查找长度</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>23</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>八-排序
+<ul>
+<li>1
+<ul>
+<li>3</li>
+</ul>
+</li>
+<li>2
+<ul>
+<li>3</li>
+<li>5
+<ul>
+<li>在现有序列的基础上</li>
+<li>各元素，从后向前比较</li>
+<li>最少一次——前面的的元素小于自己</li>
+<li>若前面的元素大于自己，则依次向前比较，直到前面的元素小于自己</li>
+</ul>
+</li>
+<li>13
+<ul>
+<li>比较次数O(nlogn)</li>
+<li>时间复杂度仍然是O(n^2)</li>
+</ul>
+</li>
+<li>16
+<ul>
+<li>直接插入排序、折半插入排序稳定</li>
+</ul>
+</li>
+<li>全部真题
+<ul>
+<li>19
+<ul>
+<li>希尔排序内部使用的是 直接插入排序</li>
+</ul>
+</li>
+<li>20
+<ul>
+<li>希尔排序的增量（间隔）</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>3
+<ul>
+<li>4
+<ul>
+<li>快速排序 一次划分结果——枢轴放到应该的位置，完成划分</li>
+<li>一趟——对待处理序列处理一次</li>
+</ul>
+</li>
+<li>9
+<ul>
+<li>冒泡排序提前结束的最后一次排序过程中无交换</li>
+</ul>
+</li>
+<li>全部真题
+<ul>
+<li>17
+<ul>
+<li>一次划分确认一个枢轴的位置</li>
+<li>两趟排序
+<ul>
+<li>第一趟排序进行一次划分，确认一个枢轴的位置</li>
+<li>若枢轴都不位于首/末端
+<ul>
+<li>第二趟排序进行两次划分(对整个目的序列进行一次处理),确认两个枢轴的位置——共确定三个枢轴的位置</li>
+</ul>
+</li>
+<li>若第一趟的枢轴位于首/末端
+<ul>
+<li>第二趟排序进行一次划分，确认一个枢轴的位置——共确定两个枢轴的位置</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>一趟可能两次划分也可能一次划分</li>
+</ul>
+</li>
+<li>19
+<ul>
+<li>确认位置的元素
+<ul>
+<li>与最终位置一致</li>
+<li>左边的元素都小于自己</li>
+<li>右边的元素都大于自己</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>20
+<ul>
+<li>快速排序一次划分，左右两块数量不一定相近，甚至有为空</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>4
+<ul>
+<li>6</li>
+<li>7</li>
+<li>13
+<ul>
+<li>比较次数</li>
+<li>虽然已知大根堆，</li>
+<li>但是由于代码复用</li>
+<li>仍按照
+<ul>
+<li>两个孩子-比较两次</li>
+<li>一个孩子-比较一次</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>全部真题
+<ul>
+<li>20
+<ul>
+<li>以序列  <strong>构建/建立堆</strong>” 或 “堆排序的<strong>初始建堆</strong></li>
+<li>不等于</li>
+<li>各个元素依次插入堆</li>
+<li>无论是从复杂度、实际过程还是最终堆的形态都不一致</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>5
+<ul>
+<li>3</li>
+<li>11
+<ul>
+<li>基数排序
+<ul>
+<li>MSD
+<ul>
+<li>先排高位</li>
+<li>低位的排序要分块进行</li>
+</ul>
+</li>
+<li>LSD
+<ul>
+<li>先排低位</li>
+<li>高位的排列可以全局进行</li>
+<li>并且要选择稳定的算法保证高位相等的元素之间低位的大小关系序列不被改变</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>14
+<ul>
+<li>归并排序要求的辅助空间最大</li>
+</ul>
+</li>
+<li>15</li>
+<li>17</li>
+</ul>
+</li>
+<li>6
+<ul>
+<li>1</li>
+<li>3</li>
+<li>4</li>
+<li>9</li>
+<li>10</li>
+<li>11
+<ul>
+<li>一般情况下，堆 查找效率低</li>
+<li>平衡二叉树一定是二叉排序树</li>
+</ul>
+</li>
+<li>12
+<ul>
+<li>堆排序可以并行</li>
+</ul>
+</li>
+<li>全部真题
+<ul>
+<li>17
+<ul>
+<li>若将顺序存储改为链式存储-适用于插入类、归并类</li>
+<li>希尔排序与堆排序的效率降低</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>7
+<ul>
+<li>4
+<ul>
+<li>logm n</li>
+</ul>
+</li>
+<li>10
+<ul>
+<li>败者树每次调整，必定从叶结点一直走到根结点，不可能中间停止—中间停止不就没有产生根结点吗</li>
+<li>堆每次调整，必定从根结点一直走到叶结点，中间可能停止—堆输出根结点后，直接将最末的结点提到根结点处，再自上而下调整</li>
+</ul>
+</li>
+<li>16</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></article><hr/><div class="page-footer"></div></div><div class="right sidebar"></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script src="../../../../postscript.js" type="module" data-persist="true"></script></html>
