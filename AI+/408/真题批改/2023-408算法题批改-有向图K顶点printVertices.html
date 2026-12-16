@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>2023-408算法题批改-有向图K顶点printVertices</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="2023-408算法题批改-有向图K顶点printVertices"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="2023-408算法题批改-有向图K顶点printVertices"/><meta name="twitter:description" content="2023 408 第 41 题批改复盘：有向图 K 顶点 printVertices ← 返回 00-408笔记总索引 | 02-数据结构与C语言索引 | 关联 41算法题考前10大必默通用模板 | 数据结构算法题 | 2026-408算法题批改-BST最近结点searchX 综合定档：FTC_OPEN:green10 ~ 11.5 / 13 分FTC_CLOSE（第 (1) 问 3.5 ~ 4/4，第 (2) 问 6.5 ~ 7.5/9） 思路完全正确（单次双循环同时统计出度 output[i]++ 与入度 input[j]++，2023 题不卡辅助空间，此做法零复杂度扣分），且此前..."/><meta property="og:description" content="2023 408 第 41 题批改复盘：有向图 K 顶点 printVertices ← 返回 00-408笔记总索引 | 02-数据结构与C语言索引 | 关联 41算法题考前10大必默通用模板 | 数据结构算法题 | 2026-408算法题批改-BST最近结点searchX 综合定档：FTC_OPEN:green10 ~ 11.5 / 13 分FTC_CLOSE（第 (1) 问 3.5 ~ 4/4，第 (2) 问 6.5 ~ 7.5/9） 思路完全正确（单次双循环同时统计出度 output[i]++ 与入度 input[j]++，2023 题不卡辅助空间，此做法零复杂度扣分），且此前..."/><meta property="og:image:alt" content="2023 408 第 41 题批改复盘：有向图 K 顶点 printVertices ← 返回 00-408笔记总索引 | 02-数据结构与C语言索引 | 关联 41算法题考前10大必默通用模板 | 数据结构算法题 | 2026-408算法题批改-BST最近结点searchX 综合定档：FTC_OPEN:green10 ~ 11.5 / 13 分FTC_CLOSE（第 (1) 问 3.5 ~ 4/4，第 (2) 问 6.5 ~ 7.5/9） 思路完全正确（单次双循环同时统计出度 output[i]++ 与入度 input[j]++，2023 题不卡辅助空间，此做法零复杂度扣分），且此前..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/AI+/408/真题批改/2023-408算法题批改-有向图K顶点printVertices"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/AI+/408/真题批改/2023-408算法题批改-有向图K顶点printVertices"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="2023 408 第 41 题批改复盘：有向图 K 顶点 printVertices ← 返回 00-408笔记总索引 | 02-数据结构与C语言索引 | 关联 41算法题考前10大必默通用模板 | 数据结构算法题 | 2026-408算法题批改-BST最近结点searchX 综合定档：FTC_OPEN:green10 ~ 11.5 / 13 分FTC_CLOSE（第 (1) 问 3.5 ~ 4/4，第 (2) 问 6.5 ~ 7.5/9） 思路完全正确（单次双循环同时统计出度 output[i]++ 与入度 input[j]++，2023 题不卡辅助空间，此做法零复杂度扣分），且此前..."/><meta name="generator" content="Quartz"/><link href="../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(data => data.json())</script><meta name="pwa-base" content="/study-notes/"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="冲刺复习笔记"><link rel="manifest" href="/study-notes/manifest.webmanifest"><link rel="apple-touch-icon" href="/study-notes/apple-touch-icon.png"></head><body data-slug="AI+/408/真题批改/2023-408算法题批改-有向图K顶点printVertices"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-9"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-9" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/">AI+</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/408/真题批改/">真题批改</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>2023 408算法题批改 有向图K顶点printVertices</a></div></nav><h1 class="article-title">2023-408算法题批改-有向图K顶点printVertices</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-16T00:00:00.000Z">2026年12月16日</time><span>8分钟阅读</span></p><ul class="tags"><li><a href="../../../tags/考研" class="internal tag-link">考研</a></li><li><a href="../../../tags/408" class="internal tag-link">408</a></li><li><a href="../../../tags/数据结构" class="internal tag-link">数据结构</a></li><li><a href="../../../tags/图" class="internal tag-link">图</a></li><li><a href="../../../tags/算法题" class="internal tag-link">算法题</a></li><li><a href="../../../tags/批改复盘" class="internal tag-link">批改复盘</a></li></ul></div></div><article class="popover-hint"><h1 id="2023-408-第-41-题批改复盘有向图-k-顶点-printvertices">2023 408 第 41 题批改复盘：有向图 K 顶点 <code>printVertices</code><a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2023-408-第-41-题批改复盘有向图-k-顶点-printvertices" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>← 返回 <a href="../../../AI+/408/知识索引/00-408笔记总索引" class="internal alias" data-slug="AI+/408/知识索引/00-408笔记总索引">00-408笔记总索引</a> | <a href="../../../AI+/408/知识索引/02-数据结构与C语言索引" class="internal alias" data-slug="AI+/408/知识索引/02-数据结构与C语言索引">02-数据结构与C语言索引</a> | 关联 <a href="../../../AI+/408/41算法题考前10大必默通用模板" class="internal alias" data-slug="AI+/408/41算法题考前10大必默通用模板">41算法题考前10大必默通用模板</a> | <a href="../../../考研🤑/学习/408/强化——大题/数据结构/数据结构算法题" class="internal alias" data-slug="考研🤑/学习/408/强化——大题/数据结构/数据结构算法题">数据结构算法题</a> | <a href="../../../AI+/408/真题批改/2026-408算法题批改-BST最近结点searchX" class="internal alias" data-slug="AI+/408/真题批改/2026-408算法题批改-BST最近结点searchX">2026-408算法题批改-BST最近结点searchX</a></p>
+<blockquote class="callout tip" data-callout="tip">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>综合定档：<span class="ftc-color ftc-color-green">10 ~ 11.5 / 13 分</span>（第 (1) 问 3.5 ~ 4/4，第 (2) 问 6.5 ~ 7.5/9） </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>思路完全正确（单次双循环同时统计出度 <code>output[i]++</code> 与入度 <code>input[j]++</code>，2023 题不卡辅助空间，此做法零复杂度扣分），且此前高频笔误（<code>cout</code>、结构体前缀 <code>G.</code>、关键注释）已全部达标。仅因<span class="ftc-color ftc-color-red">循环上界误写容量宏 <code>MAXV</code>（应为 <code>G.numVertices</code>）</span>与<span class="ftc-color ftc-color-red">三层嵌套漏 1 个右大括号 <code>}</code></span>丢掉 1.5 ~ 3 分，修掉即满分 13/13。</p>
+</div>
+</blockquote>
+<pre><button class="expand-button" aria-label="Expand mermaid diagram" data-view-component="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path fill-rule="evenodd" d="M3.72 3.72a.75.75 0 011.06 1.06L2.56 7h10.88l-2.22-2.22a.75.75 0 011.06-1.06l3.5 3.5a.75.75 0 010 1.06l-3.5 3.5a.75.75 0 11-1.06-1.06l2.22-2.22H2.56l2.22 2.22a.75.75 0 11-1.06 1.06l-3.5-3.5a.75.75 0 010-1.06l3.5-3.5z"></path></svg></button><code class="mermaid" data-clipboard="&quot;flowchart LR\n    A[\&quot;2023 T41 · 10~11.5/13分\&quot;] --> B[\&quot;循环上界写错 (-1~1.5)\&quot;]\n    A --> C[\&quot;三层嵌套漏括号 (-0.5~1)\&quot;]\n    A --> D[\&quot;大小写与空格细节 (-0.5)\&quot;]\n    B --> B1[\&quot;四处写 MAXV 而非 G.numVertices，扫入未初始化垃圾内存\&quot;]\n    C --> C1[\&quot;for-for-if 开3个{只闭2个}，底行挤写 } } return Knum; }\&quot;]\n    D --> D1[\&quot;初始化写大写 Output[i] / cout 未加空格分隔\&quot;]&quot;">flowchart LR
+    A[&quot;2023 T41 · 10~11.5/13分&quot;] --> B[&quot;循环上界写错 (-1~1.5)&quot;]
+    A --> C[&quot;三层嵌套漏括号 (-0.5~1)&quot;]
+    A --> D[&quot;大小写与空格细节 (-0.5)&quot;]
+    B --> B1[&quot;四处写 MAXV 而非 G.numVertices，扫入未初始化垃圾内存&quot;]
+    C --> C1[&quot;for-for-if 开3个{只闭2个}，底行挤写 } } return Knum; }&quot;]
+    D --> D1[&quot;初始化写大写 Output[i] / cout 未加空格分隔&quot;]
+</code><div id="mermaid-container" role="dialog"><div id="mermaid-space"><div class="mermaid-content"></div></div></div></pre>
+<hr/>
+<h2 id="一原题与手写作答实录">一、原题与手写作答实录<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一原题与手写作答实录" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="1-原题题干2023-年-408-第-41-题--13-分">1. 原题题干（2023 年 408 第 41 题 · 13 分）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-原题题干2023-年-408-第-41-题--13-分" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>已知有向图 <code>G</code> 采用邻接矩阵存储，类型定义如下：</p>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="c" data-theme="github-light github-dark"><code data-language="c" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">typedef</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;"> struct</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> {</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">                 // 图的类型定义</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> numVertices, numEdges;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">   // 图中顶点数和有向边数</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    char</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;"> VerticesList</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">[MAXV];</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">     // 顶点表，MAXV 为已定义常量</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    int</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;"> Edge</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">[MAXV][MAXV];</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">        // 邻接矩阵</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">} MGraph;</span></span></code></pre></figure>
+<p>将图中出度大于入度的顶点称为 K 顶点。设计算法 <code>int printVertices(MGraph G)</code>，对给定的任意非空有向图 <code>G</code>，输出 <code>G</code> 中所有的 K 顶点，并返回 K 顶点的个数。要求：</p>
+<ul>
+<li>(1) 给出算法的基本设计思想。（4 分）</li>
+<li>(2) 根据设计思想，采用 C 或 C++ 语言描述算法，关键之处给出注释。（9 分）</li>
+</ul>
+<h3 id="2-手写作答转录供复盘对照">2. 手写作答转录（供复盘对照）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-手写作答转录供复盘对照" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>第 (1) 问：
+<blockquote>
+<p>根据邻接矩阵，依次统计每个顶点的出度，记在数组 <code>output[MAXV]</code> 中，与此同时，每个被指向的顶点的 <code>input[MAXV]</code> 对应位置 <code>++</code>。遍历完成后，再次遍历与比较 <code>output[MAXV]</code> 与 <code>input[MAXV]</code> 中的值，若 <code>output</code> 中值大则为 K 顶点，输出之，这过程中统计输出个数，最后返回 K 顶点个数。</p>
+</blockquote>
+</li>
+<li>第 (2) 问：</li>
+</ul>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="cpp" data-theme="github-light github-dark"><code data-language="cpp" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> printVertices</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">MGraph</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;"> G</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> output[MAXV], input[MAXV];</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 分别存放顶点的出度、入度</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> Knum </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 存放K顶点的数量</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> MAXV; i</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        Output[i] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        input[i] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 对数组初始化</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> MAXV; i</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">        for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> j </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; j </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> MAXV; j</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (G.Edge[i][j]) {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">                output[i]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">                input[j]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 统计各顶点的出度、入度数量</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            }</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        }</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 少一个闭合 }</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> MAXV; i</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (output[i] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> input[i]) {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            cout </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> G.VerticesList[i];</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 输出K顶点</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            Knum</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        }</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> Knum;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 返回K顶点数量</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">}</span></span></code></pre></figure>
+<hr/>
+<h2 id="二逐项问题排查">二、逐项问题排查<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二逐项问题排查" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:center;">严重级</th><th style="text-align:left;">原代码片段</th><th style="text-align:left;">错误诊断</th><th style="text-align:left;">正确写法</th></tr></thead><tbody><tr><td style="text-align:center;"><span class="ftc-color ftc-color-red">逻辑错误</span></td><td style="text-align:left;"><code>i &lt; MAXV</code>、<code>j &lt; MAXV</code></td><td style="text-align:left;"><code>MAXV</code> 是数组最大容量，不是实际顶点数。<code>[G.numVertices .. MAXV-1]</code> 为未初始化垃圾内存，会把随机非零值当边统计并输出不存在的“幽灵顶点”</td><td style="text-align:left;">全部改为 <code>G.numVertices</code>（第 (1) 问同步写明“遍历实际顶点数 <code>G.numVertices</code>”）</td></tr><tr><td style="text-align:center;"><span class="ftc-color ftc-color-red">语法错误</span></td><td style="text-align:left;"><code>for i { for j { if { ... } }</code></td><td style="text-align:left;">3 个左大括号只闭合了 2 个，导致后续输出循环被吞进外层 <code>for i</code> 且整个函数缺闭合 <code>}</code></td><td style="text-align:left;">补齐第 3 个 <code>}</code>；每个 <code>}</code> 独占一行对齐，严禁把 <code>} } return Knum; }</code> 挤在同一行</td></tr><tr><td style="text-align:center;"><span class="ftc-color ftc-color-orange">大小写笔误</span></td><td style="text-align:left;"><code>Output[i] = 0;</code></td><td style="text-align:left;">定义为小写 <code>output</code>，初始化处误写大写 <code>O</code></td><td style="text-align:left;">定义时一行清零：<code>int output[MAXV] = {0}, input[MAXV] = {0};</code>（顺手省掉初始化循环）</td></tr><tr><td style="text-align:center;"><span class="ftc-color ftc-color-yellow">输出规范</span></td><td style="text-align:left;"><code>cout &lt;&lt; G.VerticesList[i];</code></td><td style="text-align:left;">多个顶点字符连续打印易粘连</td><td style="text-align:left;"><code>cout &lt;&lt; G.VerticesList[i] &lt;&lt; &quot; &quot;;</code></td></tr></tbody></table></div>
+<hr/>
+<h2 id="三13-分满分定稿版保留你的双数组思路--零-bug-规范版">三、13 分满分定稿版（保留你的双数组思路 + 零 bug 规范版）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三13-分满分定稿版保留你的双数组思路--零-bug-规范版" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="1-第-1-问满分模板4-分">1. 第 (1) 问满分模板（4 分）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-第-1-问满分模板4-分" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<blockquote>
+<p>开设两个长度为 <code>MAXV</code>、初值为 <code>0</code> 的数组 <code>output[]</code> 和 <code>input[]</code>，分别记录各顶点的出度与入度；设 <code>Knum = 0</code> 记录 K 顶点个数。</p>
+<ol>
+<li>两层循环遍历邻接矩阵的有效区域 <code>0 ~ G.numVertices - 1</code>，若 <code>G.Edge[i][j] != 0</code>，说明存在有向边 <code>&lt;i, j></code>，令 <code>output[i]++</code>、<code>input[j]++</code>。</li>
+<li>遍历所有有效顶点 <code>0 ~ G.numVertices - 1</code>，若 <code>output[i] > input[i]</code>，则输出 <code>G.VerticesList[i]</code> 并令 <code>Knum++</code>。</li>
+<li>遍历结束后返回 <code>Knum</code>。时间复杂度 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord"><span class="mord">∣</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span><span class="mclose">)</span></span></span></span>，空间复杂度 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">∣</span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord">∣</span><span class="mclose">)</span></span></span></span>。</li>
+</ol>
+</blockquote>
+<h3 id="2-第-2-问满分代码9-分">2. 第 (2) 问满分代码（9 分）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-第-2-问满分代码9-分" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<figure data-rehype-pretty-code-figure><pre tabindex="0" data-language="cpp" data-theme="github-light github-dark"><code data-language="cpp" data-theme="github-light github-dark" style="display:grid;"><span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;"> printVertices</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">(</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0;">MGraph</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70;"> G</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> output[MAXV] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">}, input[MAXV] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">};</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;"> // 分别存放各顶点的出度、入度并清零</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> Knum </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">                              // 存放K顶点的数量</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">    // 遍历有效邻接矩阵，同时统计各顶点的出度与入度</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> G.numVertices; i</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">        for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> j </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; j </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> G.numVertices; j</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">            if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (G.Edge[i][j] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">!=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">                output[i]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">                   // 第i行非零：顶点i出度+1</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">                input[j]</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">                    // 第j列非零：顶点j入度+1</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            }</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        }</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">    // 比较出度与入度，输出所有K顶点并计数</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">int</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">=</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF;"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">; i </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> G.numVertices; i</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">) {</span></span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">        if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> (output[i] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> input[i]) {</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            cout </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;&lt;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> G.VerticesList[i] </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">&lt;&lt;</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF;"> &quot; &quot;</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">  // 输出K顶点</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">            Knum</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">++</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">;</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">        }</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">    }</span></span>
+<span data-line> </span>
+<span data-line><span style="--shiki-light:#D73A49;--shiki-dark:#F97583;">    return</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;"> Knum;</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D;">                               // 返回K顶点总数</span></span>
+<span data-line><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8;">}</span></span></code></pre></figure>
+<h3 id="3-备选-o1-空间标答若题干限制辅助空间时用">3. 备选 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span> 空间标答（若题干限制辅助空间时用）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-备选-o1-空间标答若题干限制辅助空间时用" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>不建 <code>output</code>/<code>input</code> 数组，外层枚举顶点 <code>i</code>，内层直接分别累计第 <code>i</code> 行（出度 <code>outDeg</code>）和第 <code>i</code> 列（入度 <code>inDeg</code>），当场比较 <code>outDeg > inDeg</code> 即输出并计数。</p>
+<hr/>
+<h2 id="四沉淀进考前红灯区的两条铁律">四、沉淀进考前红灯区的两条铁律<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四沉淀进考前红灯区的两条铁律" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote class="callout warning" data-callout="warning">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>已同步写入 <a href="../../../AI+/408/41算法题考前10大必默通用模板" class="internal alias" data-slug="AI+/408/41算法题考前10大必默通用模板">41算法题考前10大必默通用模板</a> 第五节</p></div>
+                  
+                </div>
+<div class="callout-content">
+<ol>
+<li><span class="ftc-color ftc-color-red">容量宏只用于开数组，绝不当循环上界</span>：图题用 <code>G.numVertices</code>，顺序存储树用 <code>T.ElemNum</code>，绝不写 <code>i &lt; MAXV</code> / <code>i &lt; MAX_SIZE</code>。</li>
+<li><span class="ftc-color ftc-color-red">多层嵌套必数 <code>{</code> 与 <code>}</code> 个数，严禁挤行</span>：每个 <code>}</code> 独占一行对齐，底行写不下时宁可换栏/换页，绝不把 <code>} } return ...; }</code> 挤在一起。</li>
+</ol>
+</div>
+</blockquote></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-3" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#2023-408-第-41-题批改复盘有向图-k-顶点-printvertices" data-for="2023-408-第-41-题批改复盘有向图-k-顶点-printvertices">2023 408 第 41 题批改复盘：有向图 K 顶点 printVertices</a></li><li class="depth-1"><a href="#一原题与手写作答实录" data-for="一原题与手写作答实录">一、原题与手写作答实录</a></li><li class="depth-2"><a href="#1-原题题干2023-年-408-第-41-题--13-分" data-for="1-原题题干2023-年-408-第-41-题--13-分">1. 原题题干（2023 年 408 第 41 题 · 13 分）</a></li><li class="depth-2"><a href="#2-手写作答转录供复盘对照" data-for="2-手写作答转录供复盘对照">2. 手写作答转录（供复盘对照）</a></li><li class="depth-1"><a href="#二逐项问题排查" data-for="二逐项问题排查">二、逐项问题排查</a></li><li class="depth-1"><a href="#三13-分满分定稿版保留你的双数组思路--零-bug-规范版" data-for="三13-分满分定稿版保留你的双数组思路--零-bug-规范版">三、13 分满分定稿版（保留你的双数组思路 + 零 bug 规范版）</a></li><li class="depth-2"><a href="#1-第-1-问满分模板4-分" data-for="1-第-1-问满分模板4-分">1. 第 (1) 问满分模板（4 分）</a></li><li class="depth-2"><a href="#2-第-2-问满分代码9-分" data-for="2-第-2-问满分代码9-分">2. 第 (2) 问满分代码（9 分）</a></li><li class="depth-2"><a href="#3-备选-o1-空间标答若题干限制辅助空间时用" data-for="3-备选-o1-空间标答若题干限制辅助空间时用">3. 备选 O(1) 空间标答（若题干限制辅助空间时用）</a></li><li class="depth-1"><a href="#四沉淀进考前红灯区的两条铁律" data-for="四沉淀进考前红灯区的两条铁律">四、沉淀进考前红灯区的两条铁律</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2026</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script type="application/javascript" data-persist="true">
+(function () {
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+
+  var STATUS_KEY = "notes-offline-cache-status";
+  var CACHE_PREFIX = "notes-offline-";
+  var STABLE_CACHE_NAME = "notes-offline-v1";
+  var isRunning = false;
+
+  function getBasePath() {
+    var meta = document.querySelector('meta[name="pwa-base"]');
+    if (meta && meta.content) return meta.content;
+    var manifestLink = document.querySelector('link[rel="manifest"]');
+    if (manifestLink && manifestLink.href) {
+      try {
+        var u = new URL(manifestLink.href);
+        return u.pathname.replace(/manifest\.webmanifest$/, "");
+      } catch (e) {}
+    }
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      var segs = window.location.pathname.split("/").filter(Boolean);
+      if (segs.length > 0) return "/" + segs[0] + "/";
+    }
+    return "/";
+  }
+
+  function readStatus() {
+    try {
+      var raw = localStorage.getItem(STATUS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveStatus(obj) {
+    try {
+      localStorage.setItem(STATUS_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function setButtonState(mode, label, title) {
+    var btn = document.getElementById("offline-cache-btn");
+    if (!btn) return;
+    btn.dataset.state = mode;
+    btn.textContent = label;
+    if (title !== undefined) btn.title = title;
+  }
+
+  function renderIdleButton() {
+    if (isRunning) return;
+    var st = readStatus();
+    if (!navigator.onLine) {
+      if (st && st.count > 0) {
+        setButtonState("ready", "离线已就绪 (" + st.count + ")", "当前无网络，正在读取本地离线缓存");
+      } else {
+        setButtonState("idle", "当前离线", "请联网后点击此按钮缓存全站");
+      }
+      return;
+    }
+    if (st && st.count > 0) {
+      setButtonState("ready", "✓ 已离线 (" + st.count + ")", "已缓存全站资源，点击可重新同步最新笔记");
+    } else {
+      setButtonState("idle", "↓ 离线缓存", "点击将全部笔记、图片与公式缓存到本地，供无网阅读");
+    }
+  }
+
+  function extractCssAssetUrls(cssText, cssUrl) {
+    var urls = [];
+    var re = /url\((['"]?)([^)'"\s]+)\1\)/gi;
+    var m;
+    while ((m = re.exec(cssText)) !== null) {
+      var raw = m[2];
+      if (!raw || raw.indexOf("data:") === 0) continue;
+      try {
+        var resolved = new URL(raw, cssUrl).href;
+        if (/\.(?:eot|ttf)(?:[?#]|$)/i.test(resolved)) continue;
+        urls.push(resolved);
+      } catch (e) {}
+    }
+    return urls;
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  async function sanitizeResponse(res) {
+    if (!res || res.type === "opaque") return res;
+    var headers = new Headers(res.headers);
+    headers.delete("vary");
+    var buf = await res.arrayBuffer();
+    return new Response(buf, {
+      status: res.status,
+      statusText: res.statusText,
+      headers: headers,
+    });
+  }
+
+  async function cacheOneUrl(cache, url, isExternal, extraQueue) {
+    var maxAttempts = 3;
+    for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        var res;
+        if (isExternal) {
+          try {
+            res = await fetch(url, { mode: "cors", credentials: "omit" });
+          } catch (e) {
+            res = await fetch(url, { mode: "no-cors", credentials: "omit" });
+          }
+        } else {
+          res = await fetch(url, { credentials: "same-origin", cache: "reload" });
+        }
+
+        if (!res || (!res.ok && res.type !== "opaque")) {
+          if (attempt < maxAttempts) {
+            await sleep(350 * attempt);
+            continue;
+          }
+          return false;
+        }
+
+        if (isExternal && res.ok && /\.css(?:[?#]|$)/i.test(url)) {
+          try {
+            var cssText = await res.clone().text();
+            var fontUrls = extractCssAssetUrls(cssText, url);
+            for (var i = 0; i < fontUrls.length; i++) {
+              extraQueue.push({ url: fontUrls[i], external: true });
+            }
+          } catch (e) {}
+        }
+
+        var cleanRes = await sanitizeResponse(res);
+        var keyUrl = isExternal ? url : new URL(url, window.location.origin).href;
+        await cache.put(keyUrl, cleanRes);
+        return true;
+      } catch (e) {
+        if (attempt < maxAttempts) {
+          await sleep(350 * attempt);
+          continue;
+        }
+        return false;
+      }
+    }
+    return false;
+  }
+
+  async function runFullSiteCache() {
+    if (isRunning) return;
+    if (!navigator.onLine) {
+      var st = readStatus();
+      setButtonState("ready", st && st.count ? "离线已就绪 (" + st.count + ")" : "请先联网缓存", "");
+      return;
+    }
+
+    isRunning = true;
+    var basePath = getBasePath();
+    setButtonState("working", "准备清单...", "正在获取全站资源清单");
+
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+
+      var reg;
+      try {
+        reg = await navigator.serviceWorker.register(basePath + "sw.js", { scope: basePath });
+        if (reg && reg.update) {
+          reg.update().catch(function () {});
+        }
+      } catch (swErr) {
+        throw new Error("SW:" + (swErr && swErr.message ? swErr.message : swErr));
+      }
+      if (reg && reg.waiting) {
+        reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      }
+
+      var manifestRes = await fetch(basePath + "offline-assets.json", { cache: "no-store" });
+      if (!manifestRes.ok) throw new Error("清单HTTP" + manifestRes.status);
+      var manifest = await manifestRes.json();
+
+      var cacheName = manifest.cacheName || STABLE_CACHE_NAME;
+      var cache = await caches.open(cacheName);
+      var manifestFullUrl = new URL(basePath + "offline-assets.json", window.location.origin).href;
+      await cache.put(manifestFullUrl, new Response(JSON.stringify(manifest), {
+        headers: { "Content-Type": "application/json; charset=utf-8" }
+      }));
+
+      var queue = [];
+      var seen = new Set();
+      var validKeys = new Set([manifestFullUrl]);
+
+      function enqueue(u, ext) {
+        if (!u || seen.has(u)) return;
+        seen.add(u);
+        queue.push({ url: u, external: ext });
+        try {
+          validKeys.add(ext ? u : new URL(u, window.location.origin).href);
+        } catch (e) {}
+      }
+
+      (manifest.localUrls || []).forEach(function (u) { enqueue(u, false); });
+      (manifest.externalUrls || []).forEach(function (u) { enqueue(u, true); });
+
+      var done = 0;
+      var okCount = 0;
+      var localFailed = [];
+      var externalFailed = [];
+      var cursor = 0;
+      var concurrency = 4;
+
+      async function worker() {
+        while (cursor < queue.length) {
+          var item = queue[cursor++];
+          var discovered = [];
+          var ok = await cacheOneUrl(cache, item.url, item.external, discovered);
+          for (var j = 0; j < discovered.length; j++) {
+            enqueue(discovered[j].url, discovered[j].external);
+          }
+          done++;
+          if (ok) {
+            okCount++;
+          } else if (item.external) {
+            externalFailed.push(item.url);
+          } else {
+            localFailed.push(item.url);
+          }
+          if (done % 4 === 0 || done === queue.length) {
+            setButtonState("working", "缓存中 " + done + "/" + queue.length, "请保持网络畅通，稍候数秒");
+          }
+        }
+      }
+
+      var workers = [];
+      for (var w = 0; w < concurrency; w++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
+
+      // Prune stale URLs inside current cache & delete legacy versioned caches
+      try {
+        var existingReqs = await cache.keys();
+        await Promise.all(
+          existingReqs
+            .filter(function (req) { return !validKeys.has(req.url); })
+            .map(function (req) { return cache.delete(req); })
+        );
+      } catch (e) {}
+
+      var allKeys = await caches.keys();
+      await Promise.all(
+        allKeys
+          .filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== cacheName; })
+          .map(function (k) { return caches.delete(k); })
+      );
+
+      saveStatus({
+        version: manifest.version || "",
+        count: okCount,
+        total: queue.length,
+        localFailed: localFailed.length,
+        time: Date.now(),
+      });
+
+      if (localFailed.length === 0) {
+        var tip = externalFailed.length > 0
+          ? "全站笔记已缓存（" + externalFailed.length + " 项外部CDN暂未拉取，可稍后重试）"
+          : "全站已完整缓存，断网也可正常阅读";
+        setButtonState("ready", "✓ 已离线 (" + okCount + ")", tip);
+      } else {
+        var sample = localFailed[0].split("/").pop() || localFailed[0];
+        setButtonState(
+          "warn",
+          "已缓存 " + okCount + "/" + queue.length,
+          "未成功本地项(" + localFailed.length + ")，示例：" + decodeURIComponent(sample)
+        );
+      }
+    } catch (err) {
+      var msg = err && err.message ? err.message : String(err || "未知错误");
+      var shortMsg = msg.length > 18 ? msg.slice(0, 18) + "…" : msg;
+      setButtonState("warn", "失败(" + shortMsg + ") 重试", msg);
+    } finally {
+      isRunning = false;
+    }
+  }
+
+  function ensureOfflineButton() {
+    var btn = document.getElementById("offline-cache-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "offline-cache-btn";
+      btn.type = "button";
+      btn.addEventListener("click", runFullSiteCache);
+      document.body.appendChild(btn);
+    }
+    renderIdleButton();
+  }
+
+  if (!window.__notesOfflineEventsBound) {
+    window.__notesOfflineEventsBound = true;
+
+    var basePath = getBasePath();
+    navigator.serviceWorker.register(basePath + "sw.js", { scope: basePath }).catch(function () {});
+
+    document.addEventListener("nav", ensureOfflineButton);
+    window.addEventListener("online", renderIdleButton);
+    window.addEventListener("offline", renderIdleButton);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureOfflineButton);
+  } else {
+    ensureOfflineButton();
+  }
+})();
+</script><script src="../../../postscript.js" type="module" data-persist="true"></script></html>
