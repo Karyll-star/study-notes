@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>增量落地晚报 2026-12-29</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="增量落地晚报 2026-12-29"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="增量落地晚报 2026-12-29"/><meta name="twitter:description" content="概要 Vela、agent-wechat、Lusor、MAGI-2、pirouter 限免、Agent 框架实测；JEPA 板块 AlphaBrain 2.0 与 Coding-WAM 孪生预演。 关联名词：Vela · agent-wechat · Lusor · MAGI-2 · AGENTS.md · AlphaBrain 2.0 · SynapMem · Coding-WAM · 数字孪生 · INTACT-Zero 增量落地晚报 2026-12-29 Vela：Rust 轻量 Agent（L站今日新帖） Vela 是 2026-12-29 在 LINUX DO 发布的开源 AI A..."/><meta property="og:description" content="概要 Vela、agent-wechat、Lusor、MAGI-2、pirouter 限免、Agent 框架实测；JEPA 板块 AlphaBrain 2.0 与 Coding-WAM 孪生预演。 关联名词：Vela · agent-wechat · Lusor · MAGI-2 · AGENTS.md · AlphaBrain 2.0 · SynapMem · Coding-WAM · 数字孪生 · INTACT-Zero 增量落地晚报 2026-12-29 Vela：Rust 轻量 Agent（L站今日新帖） Vela 是 2026-12-29 在 LINUX DO 发布的开源 AI A..."/><meta property="og:image:alt" content="概要 Vela、agent-wechat、Lusor、MAGI-2、pirouter 限免、Agent 框架实测；JEPA 板块 AlphaBrain 2.0 与 Coding-WAM 孪生预演。 关联名词：Vela · agent-wechat · Lusor · MAGI-2 · AGENTS.md · AlphaBrain 2.0 · SynapMem · Coding-WAM · 数字孪生 · INTACT-Zero 增量落地晚报 2026-12-29 Vela：Rust 轻量 Agent（L站今日新帖） Vela 是 2026-12-29 在 LINUX DO 发布的开源 AI A..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/AI+/mind/Entries/2026-12-29-026-增量落地晚报-2026-12-29"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/AI+/mind/Entries/2026-12-29-026-增量落地晚报-2026-12-29"/><link rel="icon" href="../../../static/icon.png"/><meta name="description" content="概要 Vela、agent-wechat、Lusor、MAGI-2、pirouter 限免、Agent 框架实测；JEPA 板块 AlphaBrain 2.0 与 Coding-WAM 孪生预演。 关联名词：Vela · agent-wechat · Lusor · MAGI-2 · AGENTS.md · AlphaBrain 2.0 · SynapMem · Coding-WAM · 数字孪生 · INTACT-Zero 增量落地晚报 2026-12-29 Vela：Rust 轻量 Agent（L站今日新帖） Vela 是 2026-12-29 在 LINUX DO 发布的开源 AI A..."/><meta name="generator" content="Quartz"/><link href="../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../static/contentIndex.json").then(data => data.json())</script><meta name="pwa-base" content="/study-notes/"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="冲刺复习笔记"><link rel="manifest" href="/study-notes/manifest.webmanifest"><link rel="apple-touch-icon" href="/study-notes/apple-touch-icon.png"></head><body data-slug="AI+/mind/Entries/2026-12-29-026-增量落地晚报-2026-12-29"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-81"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-81" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/">AI+</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/mind/">mind</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../AI+/mind/Entries/">Entries</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>增量落地晚报 2026 12 29</a></div></nav><h1 class="article-title">增量落地晚报 2026-12-29</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-29T00:00:00.000Z">2026年12月29日</time><span>10分钟阅读</span></p><ul class="tags"><li><a href="../../../tags/knowledge-network" class="internal tag-link">knowledge-network</a></li><li><a href="../../../tags/news" class="internal tag-link">news</a></li><li><a href="../../../tags/晚报" class="internal tag-link">晚报</a></li><li><a href="../../../tags/增量落地" class="internal tag-link">增量落地</a></li></ul></div></div><article class="popover-hint"><blockquote class="callout abstract" data-callout="abstract">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>概要 </p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>Vela、agent-wechat、Lusor、MAGI-2、pirouter 限免、Agent 框架实测；JEPA 板块 AlphaBrain 2.0 与 Coding-WAM 孪生预演。</p>
+</div>
+</blockquote>
+<p>关联名词：<a href="../../../AI+/mind/Terms/Vela" class="internal" data-slug="AI+/mind/Terms/Vela">Vela</a> · <a href="../../../AI+/mind/Terms/agent-wechat" class="internal" data-slug="AI+/mind/Terms/agent-wechat">agent-wechat</a> · <a href="../../../AI+/mind/Terms/Lusor" class="internal" data-slug="AI+/mind/Terms/Lusor">Lusor</a> · <a href="../../../AI+/mind/Terms/MAGI-2" class="internal" data-slug="AI+/mind/Terms/MAGI-2">MAGI-2</a> · AGENTS.md · <a href="../../../AI+/mind/Terms/AlphaBrain-2.0" class="internal alias" data-slug="AI+/mind/Terms/AlphaBrain-2.0">AlphaBrain 2.0</a> · <a href="../../../AI+/mind/Terms/SynapMem" class="internal" data-slug="AI+/mind/Terms/SynapMem">SynapMem</a> · <a href="../../../AI+/mind/Terms/Coding-WAM" class="internal" data-slug="AI+/mind/Terms/Coding-WAM">Coding-WAM</a> · <a href="../../../AI+/mind/Terms/数字孪生" class="internal alias" data-slug="AI+/mind/Terms/数字孪生">数字孪生</a> · <a href="../../../AI+/mind/Terms/INTACT-Zero" class="internal" data-slug="AI+/mind/Terms/INTACT-Zero">INTACT-Zero</a></p>
+<h1 id="增量落地晚报-2026-12-29">增量落地晚报 2026-12-29<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#增量落地晚报-2026-12-29" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="velarust-轻量-agentl站今日新帖">Vela：Rust 轻量 Agent（L站今日新帖）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#velarust-轻量-agentl站今日新帖" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><a href="../../../AI+/mind/Terms/Vela" class="internal" data-slug="AI+/mind/Terms/Vela">Vela</a> 是 2026-12-29 在 LINUX DO 发布的开源 <a href="../../../AI+/mind/Terms/AI-Agent" class="internal alias" data-slug="AI+/mind/Terms/AI-Agent">AI Agent</a>，完全用 <a href="../../../AI+/mind/Terms/Rust" class="internal" data-slug="AI+/mind/Terms/Rust">Rust</a> 开发，作者称常规内存占用约 25MB，MIT 协议。安装走 npm：<code>npm install -g @vela-ai-agent/vela</code>，支持 Windows、macOS、Linux。</p>
+<p>避坑：目前只有 TUI，GUI 待开发；Windows 当前版本只支持 PowerShell 7；最好用现代终端，256 色终端显示效果打折；暂不支持 Codex 等账号登录，只能用 API Key 接入（作者在帖内回复下个版本补齐账号登录），帖内已有用户用 DeepSeek API 试用反馈不错。</p>
+<p>来源：<a href="https://linux.do/t/topic/3448534" class="external">https://linux.do/t/topic/3448534<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h2 id="agent-wechat开源微信客户端今日走红">agent-wechat：开源微信客户端今日走红<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#agent-wechat开源微信客户端今日走红" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><a href="../../../AI+/mind/Terms/agent-wechat" class="internal" data-slug="AI+/mind/Terms/agent-wechat">agent-wechat</a>（thisnick/agent-wechat）今日 GitHub 新增约 841 星。它是 Rust 写的开源微信客户端替代：桌面端、<code>wx</code> CLI、HTTP/WebSocket API 与 OpenClaw 插件共用同一后端，不装官方微信即可让 <a href="../../../AI+/mind/Terms/AI-Agent" class="internal alias" data-slug="AI+/mind/Terms/AI-Agent">AI Agent</a> 搜索历史、收发消息、管理联系人，MIT 协议，最新版 v4.18.0（12月26日）。</p>
+<p>避坑：它是非官方客户端，腾讯未背书，项目 README 明说使用非官方客户端可能被微信限制账号。与现有 iLink 桥相比是另一条路线，真要试只应使用小号，不要拿主号冒险。</p>
+<p>来源：<a href="https://github.com/thisnick/agent-wechat" class="external">https://github.com/thisnick/agent-wechat<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h2 id="lusor让-agent-操作真手机">Lusor：让 Agent 操作真手机<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#lusor让-agent-操作真手机" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p><a href="../../../AI+/mind/Terms/Lusor" class="internal" data-slug="AI+/mind/Terms/Lusor">Lusor</a>（lusor-ai/lusor）今日新增约 920 星，MIT 开源。它让 Claude、Codex、Cursor 等编程 Agent 操作真实 iPhone/Android 应用（非模拟器）：本地 <code>npx lusor-ai</code> 无需账号，Android 经 USB/Wi-Fi adb 连接、无需 Mac；iPhone 需要 Mac + Xcode 启动 WebDriverAgent。已知流程可写成确定性 <code>phone.*</code> 脚本，界面变化时由 Agent 接管；<code>--record</code> 本地保存视频与步骤日志。</p>
+<p>避坑：托管云手机 $40/月/台；项目宣称的 AndroidWorld 116/116（Mobilerun 评分口径）是其 11 月 9 日生产版成绩，开源 CLI 与本地 runner 本身未做基准测试，不要把生产版分数当开源版实测。</p>
+<p>来源：<a href="https://github.com/lusor-ai/lusor" class="external">https://github.com/lusor-ai/lusor<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h2 id="magi-2482b-音视频生成模型开源门槛-8-张-240gb-卡">MAGI-2：482B 音视频生成模型开源，门槛 8 张 240GB 卡<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#magi-2482b-音视频生成模型开源门槛-8-张-240gb-卡" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Sand.ai（三呆科技）12 月 28 日开源 <a href="../../../AI+/mind/Terms/MAGI-2" class="internal" data-slug="AI+/mind/Terms/MAGI-2">MAGI-2</a> 推理代码，权重同步上 <a href="../../../AI+/mind/Terms/Hugging-Face" class="internal alias" data-slug="AI+/mind/Terms/Hugging-Face">Hugging Face</a>（sand-ai/MAGI-2 与视频解码器 sand-ai/MAGI-2-TurboVAED）。总参数 482B、每 token 激活约 27B；一次前向同步生成画面与声音，支持文生视频、首帧图生视频与参考生视频（图/视频/音频作参考）；16 步去噪、无需 CFG，直出 540p/720p、25 或 12.5 fps，纯 PyTorch + FlashAttention。</p>
+<p>避坑：官方要求 8 张约 240GB 显存 GPU，每卡 bf16 权重约 146GB、峰值约 195GB，长 720p 片段可达约 233GB，80GB/141GB 卡无法装载；MAGI 社区许可下个人与学术免费，营利机构商用（含内部评估）须另行书面授权，且禁止用其训练或蒸馏其他模型。SGLang 已放适配（4×B300 比官方 bf16 快 2.34 倍）。定位是研究基座，不是个人本地部署选项。</p>
+<p>来源：<a href="https://github.com/SandAI-org/MAGI-2" class="external">https://github.com/SandAI-org/MAGI-2<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a> ；<a href="https://aifki.com/2026/12/29/oss-projects/" class="external">https://aifki.com/2026/12/29/oss-projects/<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h2 id="pirouterai-限免gpt-62-sol-免费到-12-月-31-日">pirouter.ai 限免：GPT-6.2 Sol 免费到 12 月 31 日<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#pirouterai-限免gpt-62-sol-免费到-12-月-31-日" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>pirouter.ai 官方博客 12 月 28 日宣布：12 月 29–31 日开放 GPT-6.2 Sol 免费调用，登录后账户余额 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0</span><span class="mord cjk_fallback">也可直接用、无需预充值。免费模型</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mord cjk_fallback">为</span><span class="mord">‘</span><span class="mord mathnormal">o</span><span class="mord mathnormal">p</span><span class="mord mathnormal">e</span><span class="mord mathnormal">nai</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">pt</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">so</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">ree</span><span class="mord">‘</span><span class="mord cjk_fallback">（别名</span><span class="mord">‘</span><span class="mord mathnormal" style="margin-right:0.03588em;">g</span><span class="mord mathnormal">pt</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">6.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">so</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mord mathnormal">ree</span><span class="mord">‘</span><span class="mord cjk_fallback">），接入地址</span><span class="mord">‘</span><span class="mord mathnormal">h</span><span class="mord mathnormal">ttp</span><span class="mord mathnormal">s</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">:</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">//</span><span class="mord mathnormal">a</span><span class="mord mathnormal">p</span><span class="mord mathnormal">i</span><span class="mord">.</span><span class="mord mathnormal">p</span><span class="mord mathnormal">i</span><span class="mord mathnormal">ro</span><span class="mord mathnormal">u</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.02778em;">er</span><span class="mord">.</span><span class="mord mathnormal">ai</span><span class="mord">/</span><span class="mord mathnormal" style="margin-right:0.03588em;">v</span><span class="mord">1‘</span><span class="mord cjk_fallback">，兼容</span><span class="mord mathnormal">Op</span><span class="mord mathnormal">e</span><span class="mord mathnormal">n</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mord mathnormal" style="margin-right:0.07153em;">DK</span><span class="mord cjk_fallback">；</span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span><span class="mord mathnormal">i</span><span class="mord mathnormal" style="margin-right:0.02778em;">er</span><span class="mord">2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord cjk_fallback">工作区另有</span><span class="mord mathnormal" style="margin-right:0.13889em;">GPT</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">6.3</span><span class="mord mathnormal">A</span><span class="mord mathnormal">s</span><span class="mord mathnormal">t</span><span class="mord mathnormal" style="margin-right:0.02778em;">r</span><span class="mord mathnormal">a</span><span class="mord cjk_fallback">免费（累计付费满</span></span></span></span>50 解锁 Tier 2 与 50 RPM）。同期 GPT-6 文本 30% OFF、DeepSeek V4/V4.1 40–50% OFF、Gemini Flash 50% OFF。</p>
+<p>避坑：Sol 免费道的调用次数、速率、并发上限官方均未公布，按随时可能收紧或提前结束的心态用；这是中转站，不要喂敏感代码，不要写进生产环境。</p>
+<p>来源：<a href="https://blog.8ooc.cn/posts/pirouter-gpt62-sol-free/" class="external">https://blog.8ooc.cn/posts/pirouter-gpt62-sol-free/<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h2 id="深读6-个开源-agent-框架同仓实测规则文件互通性">深读：6 个开源 Agent 框架同仓实测，规则文件互通性<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#深读6-个开源-agent-框架同仓实测规则文件互通性" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>Iconik 12 月 29 日发布实测：在同一台 Linux 机、空 home 目录下安装 Codex CLI 0.180.0、OpenCode 2.6.7、Pi 1.12.0、Gemini CLI 0.74.1、Goose 1.64.0、Cline CLI 3.0.77，用本地假模型记录每个 Agent 框架（harness）实际发给模型的内容，信任/不信任各跑多轮共 42 次、结果可复现。</p>
+<p>关键发现：5/6 加载 AGENTS.md（Gemini CLI 只读 GEMINI.md），6/6 都能找到 <code>.agents/skills</code>；但没有一个读取 Claude Code 的 <code>.mcp.json</code>，且跳过文件时都不警告——Codex 与 Gemini CLI 打开 Claude Code 仓库会以零规则、零技能启动。首请求开销差异大：Pi 约 1,400 token、Cline 约 2,900、Goose 约 4,400、OpenCode 约 6,300、Gemini CLI 约 10,900、Codex 约 11,900（空项目口径）。信任陌生仓库方面，只有 Gemini CLI 与 Cline CLI 拒绝未信任启动，OpenCode 与 Goose 直接加载规则与技能不询问——规则文件是模型会照做的话，跑别人仓库前先读。</p>
+<p>落地法：规则只维护一份 AGENTS.md（CLAUDE.md 里写 <code>@AGENTS.md</code> 导入），技能放 <code>.agents/skills</code> 并给 Claude Code 留 <code>.claude/skills</code> 副本，Gemini CLI 在 settings 里把 context fileName 加上 AGENTS.md，<a href="../../../AI+/mind/Terms/MCP" class="internal" data-slug="AI+/mind/Terms/MCP">MCP</a> 服务逐个框架单独配置（无共享文件）。注意该测试只测「发了什么」，没测写代码质量。</p>
+<p>来源：<a href="https://www.iconikai.com/blog/open-source-agent-harness" class="external">https://www.iconikai.com/blog/open-source-agent-harness<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h2 id="jepa-与具身智能alphabrain-20-与-coding-wam">JEPA 与具身智能：AlphaBrain 2.0 与 Coding-WAM<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#jepa-与具身智能alphabrain-20-与-coding-wam" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="智平方-alphabrain-20今日发布">智平方 AlphaBrain 2.0（今日发布）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#智平方-alphabrain-20今日发布" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>智平方（AI² Robotics）12 月 29 日发布类脑架构 具身大模型 AlphaBrain 2.0 技术报告并宣布开源。据 PChome 报道参数约 4.8B、80 维统一动作空间适配 20+ 种机器人本体，训练数据来自真机遥操作、手持 UMI、第一视角与仿真经 AlphaData 对齐。核心是 <a href="../../../AI+/mind/Terms/SynapMem" class="internal" data-slug="AI+/mind/Terms/SynapMem">SynapMem</a> 长程记忆：固定 850 万个数值（34MB）快权重 存任务历史，单步开销 O(1)，约 2.4 小时历史对照中多帧历史不到 1 分钟超实时预算、Token 记忆约 14 分钟超预算，SynapMem 连续运行数小时延迟与显存不增长。端侧脉冲控制模块延迟约 20ms、功耗 0.4W；风险预警九个设置平均检出率 0.69、真机双臂 0.94。榜单（截至 12 月 23 日）RoboCasa 64.7、RoboTwin 2.0 93.22%、RoboDojo 50.87 均为 XLab 内部测、对手取官方榜快照。</p>
+<p>避坑：「已开源」口径不一：36氪写已发布并开源，PChome 称论文已公开但 GitHub 与 Hugging Face 仍标注即将上线，且未找到智平方官方公告。想部署先等仓库与许可证落地。</p>
+<p>来源：<a href="https://www.openai-hub.com/news/3423/" class="external">https://www.openai-hub.com/news/3423/<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h3 id="coding-wam先在数字孪生里预演再让真机执行arxiv261242338">Coding-WAM：先在数字孪生里预演，再让真机执行（arXiv:2612.42338）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#coding-wam先在数字孪生里预演再让真机执行arxiv261242338" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><a href="../../../AI+/mind/Terms/世界动作模型" class="internal alias" data-slug="AI+/mind/Terms/世界动作模型">世界动作模型</a>（WAM）靠预测任务视频再行动，预测动作出错会传导到真机。Coding-WAM（Code2World2Action，12 月 29 日上 arXiv）换一条路：编码 Agent 先从单张 RGB-D 图像建场景的物理 <a href="../../../AI+/mind/Terms/数字孪生" class="internal alias" data-slug="AI+/mind/Terms/数字孪生">数字孪生</a>，把指令翻成程序、在孪生里反复修改直到仿真机器人完成任务，再把成功轨迹从机器人视角渲染成「孪生视频」，WAM 用实时观测闭环跟随。等于把测试时推理与物理验证前置到孪生预演。</p>
+<p>结果：7 个未见 RoboTwin 2.0 任务上，同一 WAM 用孪生视频平均成功率 61.6%，用人类示范视频 54.6%（同一批机器人数据微调）；真机把未见过的罐子放到指定位置， novel 布局下 24/30 成功。对毕设的启示：孪生预演验证 + 预测误差驱动的主动感知这条创新线，有了可引用的同类实证。</p>
+<p>来源：<a href="https://aigcnews.cn/papers/633ee158ec8ba62793ddf27cc2ebf6f6/read" class="external">https://aigcnews.cn/papers/633ee158ec8ba62793ddf27cc2ebf6f6/read<svg aria-hidden="true" class="external-icon" style="max-width:0.8em;max-height:0.8em;" viewBox="0 0 512 512"><path d="M320 0H288V64h32 82.7L201.4 265.4 178.7 288 224 333.3l22.6-22.6L448 109.3V192v32h64V192 32 0H480 320zM32 32H0V64 480v32H32 456h32V480 352 320H424v32 96H64V96h96 32V32H160 32z"></path></svg></a></p>
+<h3 id="intact-zero-跟踪">INTACT-Zero 跟踪<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#intact-zero-跟踪" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>浙大 <a href="../../../AI+/mind/Terms/INTACT-Zero" class="internal" data-slug="AI+/mind/Terms/INTACT-Zero">INTACT-Zero</a>：今日复核，论文、训练代码、权重、成功率统计、第三方复现五项仍无实质新进展，不凑旧闻。</p></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-25" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#增量落地晚报-2026-12-29" data-for="增量落地晚报-2026-12-29">增量落地晚报 2026-12-29</a></li><li class="depth-1"><a href="#velarust-轻量-agentl站今日新帖" data-for="velarust-轻量-agentl站今日新帖">Vela：Rust 轻量 Agent（L站今日新帖）</a></li><li class="depth-1"><a href="#agent-wechat开源微信客户端今日走红" data-for="agent-wechat开源微信客户端今日走红">agent-wechat：开源微信客户端今日走红</a></li><li class="depth-1"><a href="#lusor让-agent-操作真手机" data-for="lusor让-agent-操作真手机">Lusor：让 Agent 操作真手机</a></li><li class="depth-1"><a href="#magi-2482b-音视频生成模型开源门槛-8-张-240gb-卡" data-for="magi-2482b-音视频生成模型开源门槛-8-张-240gb-卡">MAGI-2：482B 音视频生成模型开源，门槛 8 张 240GB 卡</a></li><li class="depth-1"><a href="#pirouterai-限免gpt-62-sol-免费到-12-月-31-日" data-for="pirouterai-限免gpt-62-sol-免费到-12-月-31-日">pirouter.ai 限免：GPT-6.2 Sol 免费到 12 月 31 日</a></li><li class="depth-1"><a href="#深读6-个开源-agent-框架同仓实测规则文件互通性" data-for="深读6-个开源-agent-框架同仓实测规则文件互通性">深读：6 个开源 Agent 框架同仓实测，规则文件互通性</a></li><li class="depth-1"><a href="#jepa-与具身智能alphabrain-20-与-coding-wam" data-for="jepa-与具身智能alphabrain-20-与-coding-wam">JEPA 与具身智能：AlphaBrain 2.0 与 Coding-WAM</a></li><li class="depth-2"><a href="#智平方-alphabrain-20今日发布" data-for="智平方-alphabrain-20今日发布">智平方 AlphaBrain 2.0（今日发布）</a></li><li class="depth-2"><a href="#coding-wam先在数字孪生里预演再让真机执行arxiv261242338" data-for="coding-wam先在数字孪生里预演再让真机执行arxiv261242338">Coding-WAM：先在数字孪生里预演，再让真机执行（arXiv:2612.42338）</a></li><li class="depth-2"><a href="#intact-zero-跟踪" data-for="intact-zero-跟踪">INTACT-Zero 跟踪</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2027</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script type="application/javascript" data-persist="true">
+(function () {
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+
+  var STATUS_KEY = "notes-offline-cache-status";
+  var CACHE_PREFIX = "notes-offline-";
+  var STABLE_CACHE_NAME = "notes-offline-v1";
+  var isRunning = false;
+
+  function getBasePath() {
+    var meta = document.querySelector('meta[name="pwa-base"]');
+    if (meta && meta.content) return meta.content;
+    var manifestLink = document.querySelector('link[rel="manifest"]');
+    if (manifestLink && manifestLink.href) {
+      try {
+        var u = new URL(manifestLink.href);
+        return u.pathname.replace(/manifest\.webmanifest$/, "");
+      } catch (e) {}
+    }
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      var segs = window.location.pathname.split("/").filter(Boolean);
+      if (segs.length > 0) return "/" + segs[0] + "/";
+    }
+    return "/";
+  }
+
+  function readStatus() {
+    try {
+      var raw = localStorage.getItem(STATUS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveStatus(obj) {
+    try {
+      localStorage.setItem(STATUS_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function setButtonState(mode, label, title) {
+    var btn = document.getElementById("offline-cache-btn");
+    if (!btn) return;
+    btn.dataset.state = mode;
+    btn.textContent = label;
+    if (title !== undefined) btn.title = title;
+  }
+
+  function renderIdleButton() {
+    if (isRunning) return;
+    var st = readStatus();
+    if (!navigator.onLine) {
+      if (st && st.count > 0) {
+        setButtonState("ready", "离线已就绪 (" + st.count + ")", "当前无网络，正在读取本地离线缓存");
+      } else {
+        setButtonState("idle", "当前离线", "请联网后点击此按钮缓存全站");
+      }
+      return;
+    }
+    if (st && st.count > 0) {
+      setButtonState("ready", "✓ 已离线 (" + st.count + ")", "已缓存全站资源，点击可重新同步最新笔记");
+    } else {
+      setButtonState("idle", "↓ 离线缓存", "点击将全部笔记、图片与公式缓存到本地，供无网阅读");
+    }
+  }
+
+  function extractCssAssetUrls(cssText, cssUrl) {
+    var urls = [];
+    var re = /url\((['"]?)([^)'"\s]+)\1\)/gi;
+    var m;
+    while ((m = re.exec(cssText)) !== null) {
+      var raw = m[2];
+      if (!raw || raw.indexOf("data:") === 0) continue;
+      try {
+        var resolved = new URL(raw, cssUrl).href;
+        if (/\.(?:eot|ttf)(?:[?#]|$)/i.test(resolved)) continue;
+        urls.push(resolved);
+      } catch (e) {}
+    }
+    return urls;
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  async function sanitizeResponse(res) {
+    if (!res || res.type === "opaque") return res;
+    var headers = new Headers(res.headers);
+    headers.delete("vary");
+    var buf = await res.arrayBuffer();
+    return new Response(buf, {
+      status: res.status,
+      statusText: res.statusText,
+      headers: headers,
+    });
+  }
+
+  async function cacheOneUrl(cache, url, isExternal, extraQueue) {
+    var maxAttempts = 3;
+    for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        var res;
+        if (isExternal) {
+          try {
+            res = await fetch(url, { mode: "cors", credentials: "omit" });
+          } catch (e) {
+            res = await fetch(url, { mode: "no-cors", credentials: "omit" });
+          }
+        } else {
+          res = await fetch(url, { credentials: "same-origin", cache: "reload" });
+        }
+
+        if (!res || (!res.ok && res.type !== "opaque")) {
+          if (attempt < maxAttempts) {
+            await sleep(350 * attempt);
+            continue;
+          }
+          return false;
+        }
+
+        if (isExternal && res.ok && /\.css(?:[?#]|$)/i.test(url)) {
+          try {
+            var cssText = await res.clone().text();
+            var fontUrls = extractCssAssetUrls(cssText, url);
+            for (var i = 0; i < fontUrls.length; i++) {
+              extraQueue.push({ url: fontUrls[i], external: true });
+            }
+          } catch (e) {}
+        }
+
+        var cleanRes = await sanitizeResponse(res);
+        var keyUrl = isExternal ? url : new URL(url, window.location.origin).href;
+        await cache.put(keyUrl, cleanRes);
+        return true;
+      } catch (e) {
+        if (attempt < maxAttempts) {
+          await sleep(350 * attempt);
+          continue;
+        }
+        return false;
+      }
+    }
+    return false;
+  }
+
+  async function runFullSiteCache() {
+    if (isRunning) return;
+    if (!navigator.onLine) {
+      var st = readStatus();
+      setButtonState("ready", st && st.count ? "离线已就绪 (" + st.count + ")" : "请先联网缓存", "");
+      return;
+    }
+
+    isRunning = true;
+    var basePath = getBasePath();
+    setButtonState("working", "准备清单...", "正在获取全站资源清单");
+
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+
+      var reg;
+      try {
+        reg = await navigator.serviceWorker.register(basePath + "sw.js", { scope: basePath });
+        if (reg && reg.update) {
+          reg.update().catch(function () {});
+        }
+      } catch (swErr) {
+        throw new Error("SW:" + (swErr && swErr.message ? swErr.message : swErr));
+      }
+      if (reg && reg.waiting) {
+        reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      }
+
+      var manifestRes = await fetch(basePath + "offline-assets.json", { cache: "no-store" });
+      if (!manifestRes.ok) throw new Error("清单HTTP" + manifestRes.status);
+      var manifest = await manifestRes.json();
+
+      var cacheName = manifest.cacheName || STABLE_CACHE_NAME;
+      var cache = await caches.open(cacheName);
+      var manifestFullUrl = new URL(basePath + "offline-assets.json", window.location.origin).href;
+      await cache.put(manifestFullUrl, new Response(JSON.stringify(manifest), {
+        headers: { "Content-Type": "application/json; charset=utf-8" }
+      }));
+
+      var queue = [];
+      var seen = new Set();
+      var validKeys = new Set([manifestFullUrl]);
+
+      function enqueue(u, ext) {
+        if (!u || seen.has(u)) return;
+        seen.add(u);
+        queue.push({ url: u, external: ext });
+        try {
+          validKeys.add(ext ? u : new URL(u, window.location.origin).href);
+        } catch (e) {}
+      }
+
+      (manifest.localUrls || []).forEach(function (u) { enqueue(u, false); });
+      (manifest.externalUrls || []).forEach(function (u) { enqueue(u, true); });
+
+      var done = 0;
+      var okCount = 0;
+      var localFailed = [];
+      var externalFailed = [];
+      var cursor = 0;
+      var concurrency = 4;
+
+      async function worker() {
+        while (cursor < queue.length) {
+          var item = queue[cursor++];
+          var discovered = [];
+          var ok = await cacheOneUrl(cache, item.url, item.external, discovered);
+          for (var j = 0; j < discovered.length; j++) {
+            enqueue(discovered[j].url, discovered[j].external);
+          }
+          done++;
+          if (ok) {
+            okCount++;
+          } else if (item.external) {
+            externalFailed.push(item.url);
+          } else {
+            localFailed.push(item.url);
+          }
+          if (done % 4 === 0 || done === queue.length) {
+            setButtonState("working", "缓存中 " + done + "/" + queue.length, "请保持网络畅通，稍候数秒");
+          }
+        }
+      }
+
+      var workers = [];
+      for (var w = 0; w < concurrency; w++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
+
+      // Prune stale URLs inside current cache & delete legacy versioned caches
+      try {
+        var existingReqs = await cache.keys();
+        await Promise.all(
+          existingReqs
+            .filter(function (req) { return !validKeys.has(req.url); })
+            .map(function (req) { return cache.delete(req); })
+        );
+      } catch (e) {}
+
+      var allKeys = await caches.keys();
+      await Promise.all(
+        allKeys
+          .filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== cacheName; })
+          .map(function (k) { return caches.delete(k); })
+      );
+
+      saveStatus({
+        version: manifest.version || "",
+        count: okCount,
+        total: queue.length,
+        localFailed: localFailed.length,
+        time: Date.now(),
+      });
+
+      if (localFailed.length === 0) {
+        var tip = externalFailed.length > 0
+          ? "全站笔记已缓存（" + externalFailed.length + " 项外部CDN暂未拉取，可稍后重试）"
+          : "全站已完整缓存，断网也可正常阅读";
+        setButtonState("ready", "✓ 已离线 (" + okCount + ")", tip);
+      } else {
+        var sample = localFailed[0].split("/").pop() || localFailed[0];
+        setButtonState(
+          "warn",
+          "已缓存 " + okCount + "/" + queue.length,
+          "未成功本地项(" + localFailed.length + ")，示例：" + decodeURIComponent(sample)
+        );
+      }
+    } catch (err) {
+      var msg = err && err.message ? err.message : String(err || "未知错误");
+      var shortMsg = msg.length > 18 ? msg.slice(0, 18) + "…" : msg;
+      setButtonState("warn", "失败(" + shortMsg + ") 重试", msg);
+    } finally {
+      isRunning = false;
+    }
+  }
+
+  function ensureOfflineButton() {
+    var btn = document.getElementById("offline-cache-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "offline-cache-btn";
+      btn.type = "button";
+      btn.addEventListener("click", runFullSiteCache);
+      document.body.appendChild(btn);
+    }
+    renderIdleButton();
+  }
+
+  if (!window.__notesOfflineEventsBound) {
+    window.__notesOfflineEventsBound = true;
+
+    var basePath = getBasePath();
+    navigator.serviceWorker.register(basePath + "sw.js", { scope: basePath }).catch(function () {});
+
+    document.addEventListener("nav", ensureOfflineButton);
+    window.addEventListener("online", renderIdleButton);
+    window.addEventListener("offline", renderIdleButton);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureOfflineButton);
+  } else {
+    ensureOfflineButton();
+  }
+})();
+</script><script src="../../../postscript.js" type="module" data-persist="true"></script></html>

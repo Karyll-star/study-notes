@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>02-计算机组成原理-强化选择题知识点打印版</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="冲刺复习笔记"/><meta property="og:title" content="02-计算机组成原理-强化选择题知识点打印版"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="02-计算机组成原理-强化选择题知识点打印版"/><meta name="twitter:description" content="计算机组成原理 · 强化选择题知识点速览（打印版） 来源：计算机组成原理错题标记题-题号整理 一、计算机系统概述 FTC_OPEN:orange字长FTC_CLOSE影响运算精度与数据吞吐量。 编译优化主要通过减少指令条数降低执行时间：\text{执行时间} = \text{指令条数} \times \text{CPI} \times \text{时钟周期时长}。 二、数据的表示与运算 FTC_OPEN:orange补码快速转原码FTC_CLOSE：符号位为 0 直接解释真值；符号位为 1 从右向左找第一个 1，该位及其右边不变，其左所有数值位取反，符号位保持 1。特例：补码 ..."/><meta property="og:description" content="计算机组成原理 · 强化选择题知识点速览（打印版） 来源：计算机组成原理错题标记题-题号整理 一、计算机系统概述 FTC_OPEN:orange字长FTC_CLOSE影响运算精度与数据吞吐量。 编译优化主要通过减少指令条数降低执行时间：\text{执行时间} = \text{指令条数} \times \text{CPI} \times \text{时钟周期时长}。 二、数据的表示与运算 FTC_OPEN:orange补码快速转原码FTC_CLOSE：符号位为 0 直接解释真值；符号位为 1 从右向左找第一个 1，该位及其右边不变，其左所有数值位取反，符号位保持 1。特例：补码 ..."/><meta property="og:image:alt" content="计算机组成原理 · 强化选择题知识点速览（打印版） 来源：计算机组成原理错题标记题-题号整理 一、计算机系统概述 FTC_OPEN:orange字长FTC_CLOSE影响运算精度与数据吞吐量。 编译优化主要通过减少指令条数降低执行时间：\text{执行时间} = \text{指令条数} \times \text{CPI} \times \text{时钟周期时长}。 二、数据的表示与运算 FTC_OPEN:orange补码快速转原码FTC_CLOSE：符号位为 0 直接解释真值；符号位为 1 从右向左找第一个 1，该位及其右边不变，其左所有数值位取反，符号位保持 1。特例：补码 ..."/><meta property="og:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:url" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta name="twitter:image" content="https://Karyll-star.github.io/study-notes/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="Karyll-star.github.io/study-notes"/><meta property="og:url" content="https://karyll-star.github.io/study-notes/AI+/考研/408/强化选择题打印版/02-计算机组成原理-强化选择题知识点打印版"/><meta property="twitter:url" content="https://karyll-star.github.io/study-notes/AI+/考研/408/强化选择题打印版/02-计算机组成原理-强化选择题知识点打印版"/><link rel="icon" href="../../../../static/icon.png"/><meta name="description" content="计算机组成原理 · 强化选择题知识点速览（打印版） 来源：计算机组成原理错题标记题-题号整理 一、计算机系统概述 FTC_OPEN:orange字长FTC_CLOSE影响运算精度与数据吞吐量。 编译优化主要通过减少指令条数降低执行时间：\text{执行时间} = \text{指令条数} \times \text{CPI} \times \text{时钟周期时长}。 二、数据的表示与运算 FTC_OPEN:orange补码快速转原码FTC_CLOSE：符号位为 0 直接解释真值；符号位为 1 从右向左找第一个 1，该位及其右边不变，其左所有数值位取反，符号位保持 1。特例：补码 ..."/><meta name="generator" content="Quartz"/><link href="../../../../index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiL3RtcC9xdWFydHovcXVhcnR6L2NvbXBvbmVudHMvc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../../../prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../../../static/contentIndex.json").then(data => data.json())</script><meta name="pwa-base" content="/study-notes/"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="冲刺复习笔记"><link rel="manifest" href="/study-notes/manifest.webmanifest"><link rel="apple-touch-icon" href="/study-notes/apple-touch-icon.png"></head><body data-slug="AI+/考研/408/强化选择题打印版/02-计算机组成原理-强化选择题知识点打印版"><div id="quartz-root" class="page"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../../../..">冲刺复习笔记</a></h2><div class="spacer mobile-only"></div><div class="search"><button class="search-button"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索些什么" placeholder="搜索些什么"/><div class="search-layout" data-preview="true"></div></div></div></div><button class="darkmode"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button><div class="explorer" data-behavior="collapse" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a,b)=>!a.isFolder&amp;&amp;!b.isFolder||a.isFolder&amp;&amp;b.isFolder?a.displayName.localeCompare(b.displayName,void 0,{numeric:!0,sensitivity:\&quot;base\&quot;}):!a.isFolder&amp;&amp;b.isFolder?1:-1&quot;,&quot;filterFn&quot;:&quot;node=>node.slugSegment!==\&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;node=>node&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-517"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>笔记目录</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-517" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#"></a></li></template><template id="template-folder"><li><div class="folder-container"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../AI+/">AI+</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../AI+/考研/">考研</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../AI+/考研/408/">408</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../../../AI+/考研/408/强化选择题打印版/">强化选择题打印版</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>02 计算机组成原理 强化选择题知识点打印版</a></div></nav><h1 class="article-title">02-计算机组成原理-强化选择题知识点打印版</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-17T00:00:00.000Z">2026年12月17日</time><span>12分钟阅读</span></p><ul class="tags"><li><a href="../../../../tags/考研" class="internal tag-link">考研</a></li><li><a href="../../../../tags/408" class="internal tag-link">408</a></li><li><a href="../../../../tags/计算机组成原理" class="internal tag-link">计算机组成原理</a></li><li><a href="../../../../tags/强化选择题" class="internal tag-link">强化选择题</a></li><li><a href="../../../../tags/打印版" class="internal tag-link">打印版</a></li></ul></div></div><article class="popover-hint"><h1 id="计算机组成原理--强化选择题知识点速览打印版">计算机组成原理 · 强化选择题知识点速览（打印版）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#计算机组成原理--强化选择题知识点速览打印版" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<p>来源：<a href="../../../../考研🤑/学习/408/强化选择题整理/计算机组成原理错题标记题-题号整理" class="internal alias" data-slug="考研🤑/学习/408/强化选择题整理/计算机组成原理错题标记题-题号整理">计算机组成原理错题标记题-题号整理</a></p>
+<h2 id="一计算机系统概述">一、计算机系统概述<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#一计算机系统概述" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><span class="ftc-color ftc-color-orange">字长</span>影响运算精度与数据吞吐量。</li>
+<li>编译优化主要通过减少指令条数降低执行时间：<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">执行时间</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">指令条数</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">CPI</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">时钟周期时长</span></span></span></span></span>。</li>
+</ol>
+<h2 id="二数据的表示与运算">二、数据的表示与运算<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#二数据的表示与运算" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li><span class="ftc-color ftc-color-orange">补码快速转原码</span>：符号位为 0 直接解释真值；符号位为 1 从右向左找第一个 <code>1</code>，该位及其右边不变，其左所有数值位取反，符号位保持 1。特例：补码 <code>1000...00</code> 表示 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">n</span><span class="mbin mtight">−</span><span class="mord mtight">1</span></span></span></span></span></span></span></span></span></span></span></span>，无同位宽原码，直接写真值。</li>
+<li>C 语言数据位数与符号属性同时改变时（如 <code>short si = -32767; unsigned int ui = si;</code>）：<span class="ftc-color ftc-color-red">先按原类型扩充位数（符号扩展），再改变符号解释类型</span>。</li>
+<li>定点加减溢出判断：可转十进制对照表示范围；硬件上双符号位（<code>01</code> 正溢、<code>10</code> 负溢）与单符号位（符号位进位 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">⊕</span></span></span></span> 最高数值位进位）本质均为异或运算，相异即溢出。</li>
+<li>大小端存储仅影响内存、磁盘及机器指令中多字节数据的<span class="ftc-color ftc-color-orange">字节存放次序</span>，<span class="ftc-color ftc-color-red">不影响寄存器内机器数的二进制位序</span>（永远左高右低）。</li>
+<li>IEEE 754 单精度浮点数（<code>float</code>）：
+<ul>
+<li>阶码是偏置值为 <span class="ftc-color ftc-color-orange">127</span> 的移码（与常规偏置 128 移码不同）：<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">阶码无符号值</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">真值</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">127</span></span></span></span>，反算 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">真值</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">阶码无符号值</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">127</span></span></span></span>；</li>
+<li>规格化数阶码范围 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">254</span></span></span></span>（真值 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">126</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">∼</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">127</span></span></span></span>），最小规格化正数为 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">126</span></span></span></span></span></span></span></span></span></span></span></span>；</li>
+<li>非规格化数阶码全 0、尾数非 0，以 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">149</span></span></span></span></span></span></span></span></span></span></span></span> 为最小刻度，最大非规格化正数为 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8974em;vertical-align:-0.0833em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">126</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">149</span></span></span></span></span></span></span></span></span></span></span></span>；</li>
+<li>常用值：<code>2.0</code> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1.0</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">→</span></span></span></span> <code>4000 0000H</code>；<code>1.2</code> 不能由 <code>float</code> 精确表示。</li>
+</ul>
+</li>
+<li>机器数（有符号整数）通常用补码；整型运算远快于浮点型（浮点需对阶、规格化、舍入）。结构体中数组下标从 0 起算偏移。</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">C 类型转换方向</th><th style="text-align:center;">可能溢出？</th><th style="text-align:center;">可能丢精度？</th><th style="text-align:left;">考场结论</th></tr></thead><tbody><tr><td style="text-align:left;"><code>char</code>/<code>short</code> → <code>int</code></td><td style="text-align:center;">否</td><td style="text-align:center;">否</td><td style="text-align:left;">符号扩展，绝对安全</td></tr><tr><td style="text-align:left;"><code>int</code> → <code>float</code></td><td style="text-align:center;">否</td><td style="text-align:center;"><span class="ftc-color ftc-color-red">是</span></td><td style="text-align:left;"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">[</span><span class="mord">−</span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">24</span></span></span></span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">24</span></span></span></span></span></span></span></span></span><span class="mclose">]</span></span></span></span> 内精确，超出丢低位精度</td></tr><tr><td style="text-align:left;"><code>int</code> → <code>double</code></td><td style="text-align:center;">否</td><td style="text-align:center;">否</td><td style="text-align:left;">绝对安全（53 位尾数 > 32 位 <code>int</code>）</td></tr><tr><td style="text-align:left;"><code>float</code> → <code>double</code></td><td style="text-align:center;">否</td><td style="text-align:center;">否</td><td style="text-align:left;">低精度到高精度，绝对安全</td></tr><tr><td style="text-align:left;"><code>double</code> → <code>float</code></td><td style="text-align:center;"><span class="ftc-color ftc-color-red">是</span></td><td style="text-align:center;"><span class="ftc-color ftc-color-red">是</span></td><td style="text-align:left;">既可能超范围溢出，又可能截断丢精度</td></tr><tr><td style="text-align:left;">浮点型 → 整型</td><td style="text-align:center;"><span class="ftc-color ftc-color-red">是</span></td><td style="text-align:center;"><span class="ftc-color ftc-color-red">是</span></td><td style="text-align:left;">直接截断小数，且超整型范围时溢出</td></tr></tbody></table></div>
+<h2 id="三存储系统">三、存储系统<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三存储系统" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>CD-ROM <span class="ftc-color ftc-color-red">不可随机存取</span>。</li>
+<li>多模块交叉存储器：同时启动方式在一个存取周期内按模块号 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span></span></span></span> 同步读各模块同行数据，可能读入不需要的数据；当 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">模块数</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">单模块宽度</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">数据线宽度</span></span></span></span></span> 时可判定为同时启动。</li>
+<li>DRAM <span class="ftc-color ftc-color-orange">地址复用技术</span>：行列地址分时复用同一组引脚，地址引脚数减半（<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">÷</span><span class="mord">2</span></span></span></span>）。</li>
+<li>MAR 位数由 CPU 可寻址的<span class="ftc-color ftc-color-red">最大主存地址空间大小</span>决定，而非当前实际安装的物理内存条容量。</li>
+<li>存储器芯片扩展计算：地址范围用十六进制末地址 − 首地址 + 1 化为 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8491em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8491em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.03148em;">k</span></span></span></span></span></span></span></span></span></span></span>（如 <code>A000H</code> <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">6</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord">8</span><span class="mord text"><span class="mord">K</span></span></span></span></span>），再按“先位扩展、再字扩展”求芯片总数。</li>
+<li>磁盘响应时间 = 排队延迟 + 控制器时间 + 寻道时间 + 旋转等待时间 + 数据传输时间。</li>
+<li>RAID 0 仅条带化扩容提速（无容错）；RAID 1 及以上等级均增加容错能力。</li>
+<li>Cache 核心要点：
+<ul>
+<li>按某单位编址，则 1 个存储单元即为该单位大小；Cache 组号 = 主存块号 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mord"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span></span></span></span> Cache 组数；</li>
+<li>细算访存次数：如 <code>a[k] = a[k] + 32;</code> 中 <code>a[k]</code> 被访问 2 次（1 读 1 写）；</li>
+<li>时间局部性 = 短期多次重复调用；空间局部性 = 顺序访问连续存放单元；</li>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> 路组相联 Cache 需 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> 个比较器，用于并行比较同组内 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span> 个 Cache 行的标记位（Tag）。</li>
+</ul>
+</li>
+<li>缺失处理与 MMU：
+<ul>
+<li>Cache 缺失由<span class="ftc-color ftc-color-orange">纯硬件</span>处理；TLB 缺失由<span class="ftc-color ftc-color-orange">硬件或软件</span>处理；缺页异常由<span class="ftc-color ftc-color-orange">操作系统异常处理程序</span>处理；</li>
+<li>Cache 与 TLB 均为高速 SRAM（比 DRAM 更贵更快）；</li>
+<li>MMU 负责虚实地址转换与访问权限检查，位于获得物理地址之前，故 MMU 阶段<span class="ftc-color ftc-color-red">不会发生 Cache 缺失</span>。</li>
+</ul>
+</li>
+</ol>
+<h2 id="四指令系统">四、指令系统<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#四指令系统" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>按字节编址时，指令字长通常为 8 位（字节）的整数倍；加法器进位方式属硬件实现细节，<span class="ftc-color ftc-color-red">不属于 ISA 规定范围</span>。</li>
+<li>审题区分求有效地址 <code>EA</code> 还是操作数 <code>(EA)</code>；<span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">65536</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord">2</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">16</span></span></span></span></span></span></span></span></span></span></span></span>。</li>
+<li>基址寻址若有专用基址寄存器 <code>BR</code> 则不占寄存器编号位，若用通用寄存器作基址则需消耗寻址位数；基址寻址通常基址不变、形式地址 <code>A</code> 变，变址寻址通常变址寄存器变、形式地址 <code>A</code> 不变。</li>
+<li><span class="ftc-color ftc-color-red">内存地址都是无符号数</span>：补码形式地址先转带符号真值，再与无符号基址/PC 加减；大端存储下，4B 操作数的最低有效字节（LSB）地址为 <code>起始地址 + 3B</code>（而非起始地址或末端后一字节）。</li>
+</ol>
+<h2 id="五中央处理器">五、中央处理器<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#五中央处理器" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>审题先判两套 CPU 周期体系：
+<ul>
+<li><span class="ftc-color ftc-color-orange">传统 CISC/微程序体系</span>（题干提“指令周期四阶段/间址周期/中断隐指令”）：取指周期（结束 MDR 存指令）→ 间址周期（结束 MDR 存有效地址 EA）→ 执行周期（结束 MDR 存操作数/结果）→ 中断周期（执行周期后、下条取指前，保存断点 PC 并关中断）；</li>
+<li><span class="ftc-color ftc-color-orange">现代 RISC/五段流水线体系</span>（题干提“流水线/五段/冒险”）：<code>IF → ID → EX → MEM → WB</code>；访存指令在 ID 读寄存器为 EX 算 EA 做准备，MEM 才访问主存；算术/逻辑指令不访存。</li>
+</ul>
+</li>
+<li>CPU 各部件位数决定因素（32 位机为支持 <code>double</code>，浮点寄存器可为 64 位）：</li>
+</ol>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th style="text-align:left;">部件</th><th style="text-align:left;">决定其位数的因素</th><th style="text-align:center;">是否必等于机器字长</th></tr></thead><tbody><tr><td style="text-align:left;">ALU 宽度 / 通用寄存器（GPR）</td><td style="text-align:left;">机器字长（定点整数宽度）</td><td style="text-align:center;"><span class="ftc-color ftc-color-orange">一定等于</span></td></tr><tr><td style="text-align:left;">指令寄存器（IR）</td><td style="text-align:left;">指令字长（最大指令长度）</td><td style="text-align:center;">不一定</td></tr><tr><td style="text-align:left;">存储数据寄存器（MDR）</td><td style="text-align:left;">存储字长（访存数据线宽度）</td><td style="text-align:center;">不一定</td></tr><tr><td style="text-align:left;">MAR / 程序计数器（PC）</td><td style="text-align:left;">主存寻址范围（地址线宽度）</td><td style="text-align:center;">不一定</td></tr><tr><td style="text-align:left;">浮点寄存器</td><td style="text-align:left;">浮点数据格式（32/64/80 位）</td><td style="text-align:center;">不一定</td></tr></tbody></table></div>
+<ol start="3">
+<li>微程序控制器：全采用断定法时下地址写死在微指令中，除公共取指、异常处理微指令外一般<span class="ftc-color ftc-color-red">无法复用</span>；增量法可实现更多复用。</li>
+<li>异常与中断区分：
+<ul>
+<li>程序断点设置与单步跟踪依靠<span class="ftc-color ftc-color-orange">自陷（陷阱）指令</span>；</li>
+<li>异常（内中断，指令执行中检测）：自陷（主动）、故障（程序导致，多数修复后返回重执如缺页；特例除 0 属故障但处理方式为终止）、终止（硬件严重错误，终止程序）；</li>
+<li>外中断（外设引起，指令执行完毕后检测）。</li>
+</ul>
+</li>
+<li>超标量流水线（动态多发射）与超长指令字 VLIW（静态多发射）均属于 <span class="ftc-color ftc-color-orange">SISD</span>（执行同一指令流，挖掘指令级并行）。</li>
+</ol>
+<h2 id="六总线">六、总线<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#六总线" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>总线时钟频率常独立于 CPU 时钟频率；总线时钟周期对应总线时钟频率。</li>
+<li><span class="ftc-color ftc-color-orange">总线带宽</span>（数据传送阶段峰值速率，区别于一次完整总线事务时间）：
+<ul>
+<li><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">总线带宽</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">总线宽度</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">总线时钟频率</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">每周期传输次数</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">并发度</span></span></span></span></span>（全双工/双通道等 <span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">×</span><span class="mord">2</span></span></span></span>）；题目给出专属公式则严格按题给公式算。</li>
+</ul>
+</li>
+<li>PCIe（如 PCIe x16）虽多通道并行传数据，但在总线分类上<span class="ftc-color ftc-color-red">永远属于串行总线</span>。</li>
+<li>总线工作频率对应“完成一次总线事务”的速率；一次总线事务可能需多个时钟周期，故同步总线的时钟频率<span class="ftc-color ftc-color-red">不一定等于</span>工作频率。</li>
+</ol>
+<h2 id="七输入输出系统">七、输入输出系统<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#七输入输出系统" class="internal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>I/O 指令的数据传送通常发生在通用寄存器与 I/O 端口之间，I/O 端口与外设之间由 I/O 接口硬件及控制逻辑完成；“磁盘驱动器”指磁盘本身，“I/O 接口”即 I/O 控制器。</li>
+<li>DMA 三种方式：停止 CPU 访存、周期挪用、交替访存。在<span class="ftc-color ftc-color-orange">周期挪用</span>方式下，“每次 DMA 传送数据块 512B”指总传送量，而“32 位数据缓冲寄存器每满一次”才发一次总线挪用请求；仅“停止 CPU 访存”方式才在整个块传送期间一直独占总线。</li>
+<li><span class="ftc-color ftc-color-orange">多重中断</span>讨论的是外部多台 I/O 设备的可屏蔽中断（<code>INTR</code>）嵌套，不讨论不可屏蔽中断（<code>NMI</code>）。</li>
+<li>开中断状态下，CPU 检测到中断请求即会进行中断响应。</li>
+<li>中断优先级：中断判优电路决定<span class="ftc-color ftc-color-orange">响应优先级</span>（硬件固定）；中断屏蔽字决定<span class="ftc-color ftc-color-orange">处理优先级</span>（软件可调）。</li>
+</ol></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="toc desktop-only"><button type="button" class="toc-header" aria-controls="toc-240" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-1" class="toc-content overflow"><li class="depth-0"><a href="#计算机组成原理--强化选择题知识点速览打印版" data-for="计算机组成原理--强化选择题知识点速览打印版">计算机组成原理 · 强化选择题知识点速览（打印版）</a></li><li class="depth-1"><a href="#一计算机系统概述" data-for="一计算机系统概述">一、计算机系统概述</a></li><li class="depth-1"><a href="#二数据的表示与运算" data-for="二数据的表示与运算">二、数据的表示与运算</a></li><li class="depth-1"><a href="#三存储系统" data-for="三存储系统">三、存储系统</a></li><li class="depth-1"><a href="#四指令系统" data-for="四指令系统">四、指令系统</a></li><li class="depth-1"><a href="#五中央处理器" data-for="五中央处理器">五、中央处理器</a></li><li class="depth-1"><a href="#六总线" data-for="六总线">六、总线</a></li><li class="depth-1"><a href="#七输入输出系统" data-for="七输入输出系统">七、输入输出系统</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v4.5.2</a> © 2027</p><ul></ul></footer></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">
+(function () {
+  var STORAGE_KEY = "notes-desktop-sidebar-collapsed";
+  var TABLET_MAX = 1280;
+  var MOBILE_MAX = 800;
+
+  function isTabletWidth() {
+    return window.innerWidth > MOBILE_MAX && window.innerWidth <= TABLET_MAX;
+  }
+
+  function isDesktopWidth() {
+    return window.innerWidth > TABLET_MAX;
+  }
+
+  function applyState(collapsed, persistDesktop) {
+    var root = document.documentElement;
+    root.dataset.sidebarCollapsed = collapsed ? "true" : "false";
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (btn) {
+      btn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      btn.innerHTML = collapsed
+        ? '<span aria-hidden="true">☰</span><span>目录</span>'
+        : '<span aria-hidden="true">✕</span><span>收起</span>';
+    }
+    if (persistDesktop && isDesktopWidth()) {
+      try {
+        localStorage.setItem(STORAGE_KEY, collapsed ? "true" : "false");
+      } catch (e) {}
+    }
+  }
+
+  function getInitialCollapsed() {
+    if (isTabletWidth()) return true;
+    if (isDesktopWidth()) {
+      try {
+        return localStorage.getItem(STORAGE_KEY) === "true";
+      } catch (e) {
+        return false;
+      }
+    }
+    return false;
+  }
+
+  function ensureControls() {
+    var backdrop = document.getElementById("sidebar-backdrop");
+    if (!backdrop) {
+      backdrop = document.createElement("div");
+      backdrop.id = "sidebar-backdrop";
+      backdrop.addEventListener("click", function () {
+        applyState(true, false);
+      });
+      document.body.appendChild(backdrop);
+    }
+
+    var btn = document.getElementById("sidebar-toggle-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "sidebar-toggle-btn";
+      btn.type = "button";
+      btn.setAttribute("aria-label", "展开或收起左侧目录");
+      btn.addEventListener("click", function () {
+        var cur = document.documentElement.dataset.sidebarCollapsed === "true";
+        applyState(!cur, true);
+      });
+      document.body.appendChild(btn);
+    }
+
+    var curState = document.documentElement.dataset.sidebarCollapsed;
+    if (curState !== "true" && curState !== "false") {
+      applyState(getInitialCollapsed(), false);
+    } else {
+      applyState(curState === "true", false);
+    }
+  }
+
+  if (!window.__notesSidebarEventsBound) {
+    window.__notesSidebarEventsBound = true;
+
+    document.addEventListener("nav", function () {
+      ensureControls();
+      // Auto-close overlay drawer on tablet after navigating to a note
+      if (isTabletWidth()) {
+        applyState(true, false);
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && isTabletWidth() && document.documentElement.dataset.sidebarCollapsed === "false") {
+        applyState(true, false);
+      }
+    });
+
+    var lastMode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+    window.addEventListener("resize", function () {
+      var mode = isTabletWidth() ? "tablet" : isDesktopWidth() ? "desktop" : "mobile";
+      if (mode !== lastMode) {
+        lastMode = mode;
+        applyState(getInitialCollapsed(), false);
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureControls);
+  } else {
+    ensureControls();
+  }
+})();
+</script><script type="application/javascript" data-persist="true">
+(function () {
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+
+  var STATUS_KEY = "notes-offline-cache-status";
+  var CACHE_PREFIX = "notes-offline-";
+  var STABLE_CACHE_NAME = "notes-offline-v1";
+  var isRunning = false;
+
+  function getBasePath() {
+    var meta = document.querySelector('meta[name="pwa-base"]');
+    if (meta && meta.content) return meta.content;
+    var manifestLink = document.querySelector('link[rel="manifest"]');
+    if (manifestLink && manifestLink.href) {
+      try {
+        var u = new URL(manifestLink.href);
+        return u.pathname.replace(/manifest\.webmanifest$/, "");
+      } catch (e) {}
+    }
+    if (/\.github\.io$/i.test(window.location.hostname)) {
+      var segs = window.location.pathname.split("/").filter(Boolean);
+      if (segs.length > 0) return "/" + segs[0] + "/";
+    }
+    return "/";
+  }
+
+  function readStatus() {
+    try {
+      var raw = localStorage.getItem(STATUS_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function saveStatus(obj) {
+    try {
+      localStorage.setItem(STATUS_KEY, JSON.stringify(obj));
+    } catch (e) {}
+  }
+
+  function setButtonState(mode, label, title) {
+    var btn = document.getElementById("offline-cache-btn");
+    if (!btn) return;
+    btn.dataset.state = mode;
+    btn.textContent = label;
+    if (title !== undefined) btn.title = title;
+  }
+
+  function renderIdleButton() {
+    if (isRunning) return;
+    var st = readStatus();
+    if (!navigator.onLine) {
+      if (st && st.count > 0) {
+        setButtonState("ready", "离线已就绪 (" + st.count + ")", "当前无网络，正在读取本地离线缓存");
+      } else {
+        setButtonState("idle", "当前离线", "请联网后点击此按钮缓存全站");
+      }
+      return;
+    }
+    if (st && st.count > 0) {
+      setButtonState("ready", "✓ 已离线 (" + st.count + ")", "已缓存全站资源，点击可重新同步最新笔记");
+    } else {
+      setButtonState("idle", "↓ 离线缓存", "点击将全部笔记、图片与公式缓存到本地，供无网阅读");
+    }
+  }
+
+  function extractCssAssetUrls(cssText, cssUrl) {
+    var urls = [];
+    var re = /url\((['"]?)([^)'"\s]+)\1\)/gi;
+    var m;
+    while ((m = re.exec(cssText)) !== null) {
+      var raw = m[2];
+      if (!raw || raw.indexOf("data:") === 0) continue;
+      try {
+        var resolved = new URL(raw, cssUrl).href;
+        if (/\.(?:eot|ttf)(?:[?#]|$)/i.test(resolved)) continue;
+        urls.push(resolved);
+      } catch (e) {}
+    }
+    return urls;
+  }
+
+  function sleep(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  async function sanitizeResponse(res) {
+    if (!res || res.type === "opaque") return res;
+    var headers = new Headers(res.headers);
+    headers.delete("vary");
+    var buf = await res.arrayBuffer();
+    return new Response(buf, {
+      status: res.status,
+      statusText: res.statusText,
+      headers: headers,
+    });
+  }
+
+  async function cacheOneUrl(cache, url, isExternal, extraQueue) {
+    var maxAttempts = 3;
+    for (var attempt = 1; attempt <= maxAttempts; attempt++) {
+      try {
+        var res;
+        if (isExternal) {
+          try {
+            res = await fetch(url, { mode: "cors", credentials: "omit" });
+          } catch (e) {
+            res = await fetch(url, { mode: "no-cors", credentials: "omit" });
+          }
+        } else {
+          res = await fetch(url, { credentials: "same-origin", cache: "reload" });
+        }
+
+        if (!res || (!res.ok && res.type !== "opaque")) {
+          if (attempt < maxAttempts) {
+            await sleep(350 * attempt);
+            continue;
+          }
+          return false;
+        }
+
+        if (isExternal && res.ok && /\.css(?:[?#]|$)/i.test(url)) {
+          try {
+            var cssText = await res.clone().text();
+            var fontUrls = extractCssAssetUrls(cssText, url);
+            for (var i = 0; i < fontUrls.length; i++) {
+              extraQueue.push({ url: fontUrls[i], external: true });
+            }
+          } catch (e) {}
+        }
+
+        var cleanRes = await sanitizeResponse(res);
+        var keyUrl = isExternal ? url : new URL(url, window.location.origin).href;
+        await cache.put(keyUrl, cleanRes);
+        return true;
+      } catch (e) {
+        if (attempt < maxAttempts) {
+          await sleep(350 * attempt);
+          continue;
+        }
+        return false;
+      }
+    }
+    return false;
+  }
+
+  async function runFullSiteCache() {
+    if (isRunning) return;
+    if (!navigator.onLine) {
+      var st = readStatus();
+      setButtonState("ready", st && st.count ? "离线已就绪 (" + st.count + ")" : "请先联网缓存", "");
+      return;
+    }
+
+    isRunning = true;
+    var basePath = getBasePath();
+    setButtonState("working", "准备清单...", "正在获取全站资源清单");
+
+    try {
+      if (navigator.storage && navigator.storage.persist) {
+        navigator.storage.persist().catch(function () {});
+      }
+
+      var reg;
+      try {
+        reg = await navigator.serviceWorker.register(basePath + "sw.js", { scope: basePath });
+        if (reg && reg.update) {
+          reg.update().catch(function () {});
+        }
+      } catch (swErr) {
+        throw new Error("SW:" + (swErr && swErr.message ? swErr.message : swErr));
+      }
+      if (reg && reg.waiting) {
+        reg.waiting.postMessage({ type: "SKIP_WAITING" });
+      }
+
+      var manifestRes = await fetch(basePath + "offline-assets.json", { cache: "no-store" });
+      if (!manifestRes.ok) throw new Error("清单HTTP" + manifestRes.status);
+      var manifest = await manifestRes.json();
+
+      var cacheName = manifest.cacheName || STABLE_CACHE_NAME;
+      var cache = await caches.open(cacheName);
+      var manifestFullUrl = new URL(basePath + "offline-assets.json", window.location.origin).href;
+      await cache.put(manifestFullUrl, new Response(JSON.stringify(manifest), {
+        headers: { "Content-Type": "application/json; charset=utf-8" }
+      }));
+
+      var queue = [];
+      var seen = new Set();
+      var validKeys = new Set([manifestFullUrl]);
+
+      function enqueue(u, ext) {
+        if (!u || seen.has(u)) return;
+        seen.add(u);
+        queue.push({ url: u, external: ext });
+        try {
+          validKeys.add(ext ? u : new URL(u, window.location.origin).href);
+        } catch (e) {}
+      }
+
+      (manifest.localUrls || []).forEach(function (u) { enqueue(u, false); });
+      (manifest.externalUrls || []).forEach(function (u) { enqueue(u, true); });
+
+      var done = 0;
+      var okCount = 0;
+      var localFailed = [];
+      var externalFailed = [];
+      var cursor = 0;
+      var concurrency = 4;
+
+      async function worker() {
+        while (cursor < queue.length) {
+          var item = queue[cursor++];
+          var discovered = [];
+          var ok = await cacheOneUrl(cache, item.url, item.external, discovered);
+          for (var j = 0; j < discovered.length; j++) {
+            enqueue(discovered[j].url, discovered[j].external);
+          }
+          done++;
+          if (ok) {
+            okCount++;
+          } else if (item.external) {
+            externalFailed.push(item.url);
+          } else {
+            localFailed.push(item.url);
+          }
+          if (done % 4 === 0 || done === queue.length) {
+            setButtonState("working", "缓存中 " + done + "/" + queue.length, "请保持网络畅通，稍候数秒");
+          }
+        }
+      }
+
+      var workers = [];
+      for (var w = 0; w < concurrency; w++) {
+        workers.push(worker());
+      }
+      await Promise.all(workers);
+
+      // Prune stale URLs inside current cache & delete legacy versioned caches
+      try {
+        var existingReqs = await cache.keys();
+        await Promise.all(
+          existingReqs
+            .filter(function (req) { return !validKeys.has(req.url); })
+            .map(function (req) { return cache.delete(req); })
+        );
+      } catch (e) {}
+
+      var allKeys = await caches.keys();
+      await Promise.all(
+        allKeys
+          .filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== cacheName; })
+          .map(function (k) { return caches.delete(k); })
+      );
+
+      saveStatus({
+        version: manifest.version || "",
+        count: okCount,
+        total: queue.length,
+        localFailed: localFailed.length,
+        time: Date.now(),
+      });
+
+      if (localFailed.length === 0) {
+        var tip = externalFailed.length > 0
+          ? "全站笔记已缓存（" + externalFailed.length + " 项外部CDN暂未拉取，可稍后重试）"
+          : "全站已完整缓存，断网也可正常阅读";
+        setButtonState("ready", "✓ 已离线 (" + okCount + ")", tip);
+      } else {
+        var sample = localFailed[0].split("/").pop() || localFailed[0];
+        setButtonState(
+          "warn",
+          "已缓存 " + okCount + "/" + queue.length,
+          "未成功本地项(" + localFailed.length + ")，示例：" + decodeURIComponent(sample)
+        );
+      }
+    } catch (err) {
+      var msg = err && err.message ? err.message : String(err || "未知错误");
+      var shortMsg = msg.length > 18 ? msg.slice(0, 18) + "…" : msg;
+      setButtonState("warn", "失败(" + shortMsg + ") 重试", msg);
+    } finally {
+      isRunning = false;
+    }
+  }
+
+  function ensureOfflineButton() {
+    var btn = document.getElementById("offline-cache-btn");
+    if (!btn) {
+      btn = document.createElement("button");
+      btn.id = "offline-cache-btn";
+      btn.type = "button";
+      btn.addEventListener("click", runFullSiteCache);
+      document.body.appendChild(btn);
+    }
+    renderIdleButton();
+  }
+
+  if (!window.__notesOfflineEventsBound) {
+    window.__notesOfflineEventsBound = true;
+
+    var basePath = getBasePath();
+    navigator.serviceWorker.register(basePath + "sw.js", { scope: basePath }).catch(function () {});
+
+    document.addEventListener("nav", ensureOfflineButton);
+    window.addEventListener("online", renderIdleButton);
+    window.addEventListener("offline", renderIdleButton);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureOfflineButton);
+  } else {
+    ensureOfflineButton();
+  }
+})();
+</script><script src="../../../../postscript.js" type="module" data-persist="true"></script></html>
